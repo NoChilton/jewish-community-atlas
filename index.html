@@ -377,6 +377,81 @@ button,.mast button{font-variant-emoji:text}
 #map6{position:static;inset:auto;touch-action:auto;cursor:auto}
 #cell6{position:sticky;top:var(--top);background:var(--paper);z-index:5;padding:8px 0;margin:0;border-bottom:1px solid var(--line)}
 .reader6 .steps6 button,.reader6 .step6 button,.reader6 .choice6 button,.reader6 .list6 button{touch-action:manipulation}
+.edition8 select{display:block;width:100%;font:500 16px system-ui;margin:4px 0}
+.edition8 label{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.fields8,.grid8,.routeList8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.actions8,.legend8,.places8,.short8{display:flex;gap:2px 16px;flex-wrap:wrap;align-items:center}
+.actions8 button,.places8 button,.short8 button{font-size:14px;color:var(--pine);font-weight:600;min-height:40px}
+.edition8 .actions8 button{font-size:14px}
+.short8{margin-bottom:10px;border-bottom:1px solid var(--line)}
+.root8{color:white;background:#173f43;padding:13px 16px;font:23px Georgia,serif}
+.tree8{margin-left:16px;border-left:1px solid #849a97;padding:6px 0 6px 23px}
+.tree8 button{width:100%;position:relative;border-bottom:1px solid var(--line);padding:8px 14px}
+.tree8 button:before{content:'';position:absolute;left:-23px;width:23px;top:50%;border-top:2px solid var(--edge)}
+.tree8 button:after{content:'';position:absolute;left:-4px;top:calc(50% - 4px);width:9px;height:9px;border-radius:50%;background:var(--edge)}
+.tree8 small{color:var(--edge);font-size:11px;letter-spacing:.05em}
+.tree8 [aria-pressed=true]{background:#e6ede9;box-shadow:inset -3px 0 var(--edge)}
+#proof8 h2{margin-top:4px}
+.edition8 .split6{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);margin-top:15px}
+.record8,.routeList8>div{padding:12px 0 0;border-top:1px solid var(--line)}
+#world8,.mini8{display:block;width:100%;height:clamp(260px,42vw,470px);position:static;touch-action:pan-y;cursor:pointer;background:#d5e7ee;margin:12px 0}
+.mini8{height:180px;margin:6px 0}
+.legend8{font-size:14px;font-weight:600}
+.clock8{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;position:sticky;top:var(--top);background:var(--paper);z-index:4;gap:8px;padding:6px 0;margin-bottom:10px;box-shadow:0 1px 0 var(--line)}
+.clock8 button{background:var(--wash);font-size:22px;text-align:center;padding:0}
+.clock8 select{margin:0;text-align:center;color:var(--ink)}
+.sheet8{min-width:0;border-top:2px solid #38555b}
+.area8{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:60px}
+.area8 h2{font-size:24px;margin:6px 0}
+.area8 button{flex-shrink:0}
+.places8 b{color:#173c41;font-size:12px}
+.edition8 details{margin:0}
+.edition8 summary{display:block;padding:12px 0}
+.edition8 summary:after{content:' ＋';color:var(--rust)}
+.edition8 details[open] summary:after{content:' −'}
+.edition8 summary small{margin-bottom:4px}
+.grid8{align-items:start;gap:30px}
+.edition8 .facetRow{display:flex;flex-wrap:wrap;gap:6px}
+.edition8 .facet{white-space:normal}
+@media(max-width:760px){
+.grid8,.routeList8{grid-template-columns:minmax(0,1fr)}
+.fields8{gap:7px}
+.fields8:has(#who8){grid-template-columns:minmax(0,1fr)}
+.fields8:has(#who8) label:nth-child(2){display:flex;align-items:center;gap:10px}
+.tree8{max-height:220px;overflow:auto}
+#proof8{margin-top:15px}
+.edition8 .tree8 button{padding:6px 10px}
+.edition8 h1{margin-bottom:8px}
+.edition8 .clock8{gap:4px;grid-template-columns:42px minmax(0,1fr) 42px}
+.short8{gap:0 12px}
+.short8 button{font-size:13px}
+}
+.arcLayout8{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.arcGrid8{position:relative;margin-bottom:24px}
+.arcSide8{position:absolute;top:0;height:100%;width:27%;pointer-events:none}
+.reader6 .arcGrid8 button{margin:auto;width:46%;text-align:center;border-bottom:1px solid var(--line);height:44px;font-size:14px;line-height:1.13;padding:0 2px}
+.arcGrid8 .peer8{background:#dee9ec}
+.reader6 .arcGrid8 .self8{background:#193d40;color:white}
+#arcPanel8{position:sticky;top:calc(var(--top) + 14px);max-height:calc(100dvh - var(--top) - 30px);overflow:auto}
+#arcPanel8>button{width:100%;border-top:1px solid var(--line)}
+.fields8 label:has(#kind8){white-space:nowrap}
+.tree8 button[aria-pressed=true]{color:#153836}
+@media(max-width:760px){
+.arcLayout8{display:block}
+#arcPanel8{display:none}
+.reader6 .arcGrid8 button{width:54%;font-size:13px}
+.arcSide8{width:23%}
+.tree8{max-height:none}
+}
+.twin8{display:none}
+.sheet8,.grid8 details{scroll-margin-top:70px}
+@media(max-width:760px){
+.twin8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.edition8 .twin8 button{display:block;height:100%;text-align:left;font-size:14px;align-content:start;border-top:2px solid #38555b}
+.twin8 span{display:block;min-height:41px}
+.twin8 .mini8{height:140px;pointer-events:none}
+.twin8 small{font-size:11px;letter-spacing:0}
+}
 </style><body><noscript>Enable JavaScript to explore the maps and timelines of the Jewish Community Atlas.</noscript><a href="#main" class=skip>Skip to content</a><header class=mast><div class=mastin><div class=brand id=brand></div><nav id=nav aria-label="Atlas sections"></nav><div class=tools id=tools></div></div></header>
 <div class=layout><aside><div class=bar><small id=dirName></small><small id=count></small></div><div class=search id=searchBox></div><div id=list class=directory></div></aside><main id=main tabindex=-1></main></div>
 <dialog id=modal><div class=bar><h2 id=dialogTitle></h2><button class=square aria-label="Close" onclick="$('modal').close()" id=close></button></div><div id=inside></div></dialog>
@@ -509,7 +584,7 @@ function stageInfo(){
  return '<div class=opNav><button aria-label="Previous formation stage" onclick="showStage('+(stage-1)+')" '+(!stage?'disabled':'')+'>←</button><span>Formation · '+(stage+1)+' of '+list.length+'</span><button aria-label="Next formation stage or milestones" onclick="showStage('+(stage+1===list.length?-1:stage+1)+')">'+(stage+1===list.length?'Milestones ':'')+'→</button></div><div class=opText><small>'+contextTitle(o)+' · '+rangeName(o)+'</small><h3>'+o.title+'</h3><div class=opPath>'+where(o)+'</div><p>'+o.desc+'</p><div class=opActions><button onclick="traceGuide()">'+traceKey(o)+' ⓘ</button>'+link('Sources ↗','originSources('+o.key+')')+'</div></div>'
 }
 function opList(){
- return '<section class=opList><h2>How this community formed</h2>'+strandsOf(idx).map(o=>'<button class=opChoice aria-pressed="'+(o.step===stage)+'" onclick="showStage('+o.step+')"><span>'+ (o.step+1)+'</span><span><small>'+rangeName(o)+'</small>'+o.title+'</span></button>').join('')+'<button class=opPlay onclick="'+(idx===0?'journey()':'jump6('+P[idx].formation[0]+')')+'">Connected history →</button>'+evidence6(idx)+'<button class=opPlay onclick="openFilm(String(idx))">▶ Watch this history</button></section>'
+ return '<section class=opList><h2>How this community formed</h2>'+strandsOf(idx).map(o=>'<button class=opChoice aria-pressed="'+(o.step===stage)+'" onclick="showStage('+o.step+')"><span>'+ (o.step+1)+'</span><span><small>'+rangeName(o)+'</small>'+o.title+'</span></button>').join('')+'<button class=opPlay onclick="'+(idx===0?'journey()':'jump6('+P[idx].formation[0]+')')+'">Connected history →</button>'+link('Migration network →','net8('+idx+')')+evidence6(idx)+'<button class=opPlay onclick="openFilm(String(idx))">▶ Watch this history</button></section>'
 }
 function refreshStage(){
  if(!$('opStory'))return
@@ -895,7 +970,7 @@ async function loadPolities(){
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
  ;[records,lines]=await new Response(stream).json()
  }catch(e){failed=true;console.error(e)}
- syncDate();if(cv?.isConnected)draw();if($('movie').open)refreshFilm()
+ syncDate();if(pageMode==="snap"){fillShapes8();drawShots8()}if(cv?.isConnected)draw();if($('movie').open)refreshFilm()
 }
 
 let essayId=-1,libraryTopic=-1
@@ -1332,11 +1407,11 @@ let hasProfile=false,exploring=false,explored=false,when=1492,areaPick=-1,parall
 const presets=[-586,70,500,1000,1163,1264,1391,1492,1568,1654,1772,1881,1900,1943,1948,1950,1962,1984,1991,2024]
 const printYear=y=>y<0?-y+' BCE':String(y)
 const eventAreas=[1,1,1,1,1,2,2,0,0,0,2,2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,6,7,7,7,7,7,7,1,1]
-function matchesAt(t){
+function matchesAt(t,include=includeOrigins){
  let z=[]
  dated.forEach(({a,b,e,i,j})=>{if(t>=a&&t<=b)z.push({reg:eventAreas[i],a,b,point:e.places.at(-1),title:P[i].community,desc:e.description,profile:i,chapter:null,fixed:true,ev:j,trail:e.places.join(' → '),display:e.date})})
  strands.forEach(([reg,a,b,chapter,point,profile,title,desc,gen])=>{if(t>=a&&t<=b)z.push({reg,a,b,chapter:([36,37].includes(profile)||a===1201||a===1970||a===1881&&profile===19||a===1980||a===1500&&profile===25||a===1601||a===1772||a===1925)?null:chapter,point,profile,title,desc,gen,display:printYear(a)+'–'+printYear(b)})})
- return contextualize(z,t).concat(includeOrigins?origins.filter(o=>o.a<=t&&t<=o.b).map(originRecord):[])
+ return contextualize(z,t).concat(include?origins.filter(o=>o.a<=t&&t<=o.b).map(originRecord):[])
 }
 function openChooser(m){dialogMode=4+m;modal(['Choose a community','Choose a genetics topic','Choose a historical chapter'][m],'<div class=search>'+searchInput('q','filterDialog()')+'</div><div class=directory id=choices></div>');filterDialog();$('q').focus()}
 function startCompare(){dialogMode=8;modal('Choose the first community','<div class=search>'+searchInput('q','filterDialog()')+'</div><div class=directory id=choices></div>');filterDialog();$('q').focus()}
@@ -1581,7 +1656,7 @@ function saveState(){
 }
 function remember(push=false){
  if(restoring||!$('main').children.length)return
- if(pageMode==='lab'||pageMode==='walk'){
+ if(['lab','walk','snap','net'].includes(pageMode)){
  if(location.hash!==route6)history[push?'pushState':'replaceState'](null,'',route6)
  return
  }
@@ -1590,6 +1665,7 @@ function remember(push=false){
 }
 history.scrollRestoration='manual'
 function restore(){
+ if(restore8())return
  let u=location.hash.match(/^#genetics(?:\/(rank|matrix|models|ancient)\/(\d+)\/(\d+)\/([01])\/([012]))?$/),v=location.hash.match(/^#paths(?:\/(\d+)\/(\d+))?$/)
  if(u||v){
  restoring=true
@@ -1678,7 +1754,7 @@ function render(top=true){
 function indexPage(m){
  startPage('index');tab=m;navBar();if(!restoring)filterText=''
  document.title=names[m]+' · Jewish Histories'
- $('main').innerHTML='<div class=indexHead><div><small>'+sets[m].length+' '+['profiles by geography','research topics','chronological chapters'][m]+'</small><h1>'+names[m]+'</h1></div><input type=search id=filter aria-label="Filter this index" placeholder="Filter '+names[m].toLowerCase()+'…" oninput="filterText=this.value;fillIndex();delayedSave()"></div><div class=quick>'+(m===1?link('Genetics explorer · 120 pairs →','lab()'):link('Connected histories · 14 →','journey()'))+(!m&&resumeId>=0?link('Resume · '+P[resumeId].community+' →','visit(0,resumeId)'):'')+(m===2?link('Historical evidence · 53 →','paperIndex()')+link('Branching chronology ↓',"document.getElementById(&quot;branches&quot;).scrollIntoView()")+link('Migration in motion →','movieHere()'):link('Bene Israel & Cochin →','compareIndia()'))+link('Parallel histories · '+dateText(when),'explore()')+'</div><div id=directoryPage></div>'+(m===2?'<section id=branches><h2>Branching chronology</h2><p>Columns follow chapters of unequal length. The menu highlights one chapter at a time. Forks trace traditions and dotted links indicate contact. Choose a node or a tradition. See Historical evidence for place-by-place accounts.</p><div class=scroll><svg id=chart></svg></div></section>':'')
+ $('main').innerHTML='<div class=indexHead><div><small>'+sets[m].length+' '+['profiles by geography','research topics','chronological chapters'][m]+'</small><h1>'+names[m]+'</h1></div><input type=search id=filter aria-label="Filter this index" placeholder="Filter '+names[m].toLowerCase()+'…" oninput="filterText=this.value;fillIndex();delayedSave()"></div><div class=quick>'+(m===0?link('Migration network →','net8()'):m===2?link('World snapshots →','snap8(when)'):'')+(m===1?link('Genetics explorer · 120 pairs →','lab()'):link('Connected histories · 14 →','journey()'))+(!m&&resumeId>=0?link('Resume · '+P[resumeId].community+' →','visit(0,resumeId)'):'')+(m===2?link('Historical evidence · 53 →','paperIndex()')+link('Branching chronology ↓',"document.getElementById(&quot;branches&quot;).scrollIntoView()")+link('Migration in motion →','movieHere()'):link('Bene Israel & Cochin →','compareIndia()'))+link('Parallel histories · '+dateText(when),'explore()')+'</div><div id=directoryPage></div>'+(m===2?'<section id=branches><h2>Branching chronology</h2><p>Columns follow chapters of unequal length. The menu highlights one chapter at a time. Forks trace traditions and dotted links indicate contact. Choose a node or a tradition. See Historical evidence for place-by-place accounts.</p><div class=scroll><svg id=chart></svg></div></section>':'')
  $('filter').value=filterText;fillIndex()
  if(m===2){idx=periodDates.reduce((a,b,i)=>Math.abs(b-when)<Math.abs(periodDates[a]-when)?i:a,0);chart();$('chart').onclick=e=>{let g=e.target.closest('g');if(g?.dataset.r!=null)follow(g.dataset.r);else if(g?.dataset.i!=null)visit(2,+g.dataset.i)};$('chart').querySelectorAll('g[data-i],g[data-r]').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}})}
  remember(true)
@@ -1737,7 +1813,7 @@ function labelStops(){
 function explore(t=when){
  startPage('home');document.title='Parallel histories · Jewish Histories'
  $('main').innerHTML=`<div class="moment"><div><small>Parallel histories</small><h1>At the same time</h1><button class=jumpTracks onclick="document.querySelector('.tracks').scrollIntoView()">Parallel chronology ↓</button></div><p id=observation></p><div class=dateLine><button id=earlier onclick="jumpPeriod(-1)">−</button><button id=bigYear onclick="editYear()" aria-label="Enter a year"></button><button id=later onclick="jumpPeriod(1)">+</button><select id=moments aria-label="Jump to a historical moment" onchange="if(this.value)parallelAt(+this.value)"><option value="">Jump to a period</option>${moments.map(([d,t])=>'<option value="'+d+'">'+printYear(d)+' · '+t+'</option>').join('')}</select></div></div>
- <div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
+ <div class=short8><button onclick="net8()">Migration network →</button><button onclick="snap8(when)">World snapshots →</button></div><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
  <div class=opFilter><label><input type=checkbox id=incOrigins ${includeOrigins?'checked':''} onchange="toggleOrigins(this.checked)">Formation histories</label><select id=traceThis aria-label="Trace a formation history in this period" onchange="selectOriginHere(this.value)"></select><button onclick="traceGuide()">Route key ⓘ</button></div>
  <div class=work><div class=geoPanel><div class=glass><canvas id=cv tabindex=0 aria-label="Historical map. Pan with the arrow keys and zoom with plus and minus. Use Places below for a text list."></canvas><div class=controls>${icon('globe','World view','fit(true)')+icon('reset','Fit locations','fit()')+icon('minus','Zoom out','zoom(.67)')+icon('plus','Zoom in','zoom(1.5)')}</div><div id=pin class=pin></div></div><div class=key><label><input type=checkbox id=pol onchange="borders=this.checked;draw();politicalNote()"> Borders</label><button onclick="showKey()" id=politics></button><button id=reset hidden></button><button onclick="placesDialog()">Places <span id=nPlaces></span> →</button></div></div>
  <section class=reader><div class=readerHead><select id=area aria-label="Select region" onchange="chooseArea(+this.value)"><option value=-1>All regions</option>${areas.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('')}</select><button onclick="pinMenu()">+ Pin</button></div><div id=read tabindex=0></div></section></div>
@@ -2017,7 +2093,7 @@ function journey(j=0,k=0){
  <small>${p.community}</small><h2>${o.title}</h2><b>${where(o)}</b>
  ${bridge?`<p class=bridge6><strong>${bridge[0]}</strong> ${bridge[1]}</p>`:''}
  <p>${o.desc}</p>
- <div class=utility6>${go6('Period map · '+dateText(o.at),'traceProfile('+key+')')}${go6('Sources ↗','modal(&quot;Evidence for this step&quot;,sources(['+kin+']))')}${go6('Parallel histories','explore('+o.at+')')}</div>
+ <div class=utility6>${go6('Period map · '+dateText(o.at),'traceProfile('+key+')')}${go6('Sources ↗','modal(&quot;Evidence for this step&quot;,sources(['+kin+']))')}${go6('World snapshot','snap8('+o.at+')')}${go6('Network','net8('+o.profile+')')}${go6('Parallel histories','explore('+o.at+')')}</div>
  ${evidence6(o.profile)}<details><summary>Genetics, language and culture</summary><p>${p.ancestry}</p><p>${p.limits}</p><p>${p.culture}</p>${p.study!=null?go6('Research chapter →','visit(1,'+p.study+')'):''} ${go6('Community sources','modal(&quot;Sources&quot;,sources(['+p.sources+']))')}</details>
  </div><div><small>Steps in this history</small><div class=steps6>${ids.map((id,i)=>`<button aria-current="${i===k}" onclick="journey(${j},${i})"><small>${rangeName(origins[id])}</small>${origins[id].title}</button>`).join('')}</div>
  <p class=hint6>Steps may overlap or revisit a period. Only the movement shown in each step is mapped. A change of scene implies no family connection.</p>
@@ -2115,6 +2191,223 @@ function evidence6(id){
  if(id===30||id===31)return go6('Compare mixing dates →',"lab('models')")
  if(a<0)return ''
  return go6('Compare DNA · '+pop6[a]+' sample →',"lab('rank',"+a+","+(a===3?6:3)+")")
+}
+
+all.communityLinks=[[14, 2, "m", "Italy was one approach to the Rhine. The Roman captives cannot be identified as founders of the Rhine communities."], [4, 6, "r", "The Rhine towns shared decisions and institutions across a wider world of scholarship."], [4, 8, "r", "Look east from the Rhine schools to the different legal setting in Poland."], [6, 7, "m", "Prague supplies one documented departure for Poland. The record does not trace those families from the Rhine."], [8, 9, "r", "The privilege in Brest gives a separate landmark within the eastern Ashkenazi world."], [8, 11, "r", "Trade and urban life in Lviv preceded the later province of Galicia."], [10, 12, "p", "Compare how language and changes of government shaped two regional identities."], [14, 15, "p", "Separate early records survive in Italy and the Greek-speaking Mediterranean."], [16, 23, "m", "The Ottoman authorities resettled Greek-speaking Jews from Serres. Ioannina illustrates a wider tradition."], [16, 26, "r", "Iberian congregations entered a region with an older Greek-speaking Jewish history."], [18, 19, "m", "Some exiles from Spain found refuge in Portugal before the mass conversions there."], [20, 22, "m", "Some families later rebuilt public Jewish life in Amsterdam. Other families remained in Portugal."], [18, 24, "m", "The expulsion dispersed families among several Ottoman ports."], [18, 34, "m", "Iberian families helped build new congregations in northern Morocco."], [18, 36, "m", "Violence and expulsion produced separate waves of refuge on the Algerian coast."], [18, 53, "m", "In Aleppo, Iberian arrivals joined an established Syrian Jewish world."], [24, 26, "r", "Salonika’s congregational names preserved different places of origin."], [24, 28, "r", "In Istanbul, earlier state resettlement and later refugee arrivals overlapped."], [24, 30, "r", "Sofia brought several congregational traditions together in one city."], [32, 34, "r", "Compare established communities in Fez with the northern Sephardi tradition in Tétouan."], [32, 35, "p", "Local histories on both sides of the modern frontier predate the Iberian expulsions."], [36, 38, "p", "Compare the impact of Iberian exile in Algeria with the later Livornese presence in Tunis."], [38, 40, "p", "Mainland correspondence and island institutions offer different windows onto Jewish life in Tunisia."], [40, 42, "p", "Local institutions on Djerba and movement into Tripoli are separate regional histories."], [41, 44, "p", "Two Mediterranean settlements in the Ptolemaic period leave different kinds of evidence."], [37, 47, "t", "The Babylonian academies exchanged legal questions with Kairouan centuries after the exile."], [38, 45, "t", "Records preserved in Egypt illuminate family and commercial ties across North Africa."], [47, 49, "i", "Medieval accounts connect Isfahan with Babylonian exiles. The precise journey remains uncertain."], [47, 51, "t", "Much later, merchants from Zakho traded with Baghdad and Mosul."], [49, 56, "p", "An origin tradition and inscriptions answer different questions about settlement."], [49, 58, "i", "An Iranian connection is plausible. Neither a departure from Isfahan nor a single founding date is established."], [49, 61, "t", "Persian linguistic ties and later arrivals from Iran link distinct urban communities."], [57, 59, "p", "Compare Georgian-speaking communities with Juhuri speakers in the eastern Caucasus."], [60, 76, "p", "Persian elements in Kaifeng do not identify an itinerary from Bukhara."], [45, 55, "t", "Correspondence links Fustat and Aden across the Red Sea."], [55, 63, "p", "Maritime contact offers regional context. It cannot settle the origins of Beta Israel."], [55, 67, "t", "Merchants and letters connected Aden with Malabar."], [65, 68, "p", "The Konkan and Malabar coasts have separate settlement records and genetic studies."], [68, 70, "r", "Two accounts describe the same coastal relocation through different community histories."], [68, 72, "m", "Overseas families encountered established communities in Kerala."], [70, 72, "r", "Congregational boundaries developed within a shared coastal society."], [53, 73, "m", "A later merchant from Aleppo can be followed to Surat. His career illustrates one journey."], [47, 74, "p", "Families from Iraq and Syria both contributed to the Asian trading diaspora."], [65, 74, "p", "A village tradition on the Konkan and a merchant network in Bengal followed distinct trajectories."], [74, 76, "p", "Compare one named journey to India with the unresolved routes to China."], [14, 77, "m", "Asia Minor and Italy supplied separate streams into Kaffa. The record does not identify a route from Rome."], [78, 80, "r", "The dispute in Crimea records two traditions living alongside one another."], [79, 47, "p", "A much later religious movement arose in the region of the earlier exile. No single genealogy follows."]]
+const relation8={m:['Migration','#9b412c'],r:['Community life','#176759'],t:['Exchange','#26559b'],i:['Proposed link','#865706'],p:['Compare','#685581']}
+const graph8=all.communityLinks.map(([a,b,k,why],id)=>({id,a,b,k,why,u:origins[a].profile,v:origins[b].profile}))
+const lines8=origins.flatMap(o=>o.edges.map(e=>({...e,i:o.profile,key:o.key,date:rangeName(o),title:o.title})))
+P.forEach((p,i)=>p.events.forEach((e,j)=>{if(e.places.length>1)lines8.push({kind:'h',i,j,date:e.date,nodes:e.places,title:e.description})}))
+const hubs8=[...new Set(lines8.flatMap(e=>e.nodes))].sort((a,b)=>a.localeCompare(b))
+const network8={i:0,k:'a',id:-1,hub:-1}
+const shot8={t:1492,regs:[],list:[],mode:0}
+const opts8=(list,index)=>list.map((l,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+escapeText(l)+'</option>').join('')
+function shell8(type,url,name,content,push){
+ const same=pageMode===type,old=document.activeElement?.id
+ if(!same){tab=type==='net'?0:2;startPage(type);document.body.className='index'}
+ route6=url;document.title=name+' · Jewish Histories'
+ $('main').innerHTML='<section class="reader6 edition8">'+content+'</section>'
+ if(restoring||!same||push)window.scrollTo(0,0)
+ else if(old)$(old)?.focus({preventScroll:true})
+ remember(!same||push)
+}
+function top8(net){
+ return '<div class=utility6>'+go6('← Explore','explore()')+(net?go6('World snapshots →','snap8(when)'):go6('Migration network →','net8()'))+'</div>'
+}
+function net8(i=-1,k='a',id=-1,hub=-1,push=true){
+ const across=i===-1,place=hubs8[hub]
+ const related=graph8.filter(e=>(e.u===i||e.v===i)&&(k==='a'||k===e.k))
+ const chosen=related.find(x=>x.id===id)||related[0]
+ id=chosen?.id??-1
+ Object.assign(network8,{i,k,id,hub})
+ let other=e=>e.u===i?e.v:e.u
+ let rows=lines8.filter(e=>(across||i===e.i)&&(!place||e.nodes.includes(place)))
+ let name=across?'All communities':P[i].community
+ let branches=related.map(e=>`<button aria-pressed="${e===chosen}" style="--edge:${relation8[e.k][1]}" onclick="net8(${i},'${k}',${e.id},-1,false);$('proof8').scrollIntoView({block:'nearest'})"><small>${relation8[e.k][0]}</small>${P[other(e)].community}</button>`).join('')
+ let proof=chosen?`<div id=proof8 aria-live=polite><small>${relation8[chosen.k][0]}</small><h2>${P[other(chosen)].community}</h2><p>${chosen.why}</p>
+ ${[chosen.a,chosen.b].map(n=>{let o=origins[n];return `<div class=record8><small>${P[o.profile].community} · ${rangeName(o)}</small><b>${o.title}</b><div>${where(o)}</div><div class=actions8>${go6('Evidence','originSources('+n+')')}${go6('Map','traceProfile('+n+')')}${go6('World · '+printYear(o.at),'snap8('+o.at+')')}</div></div>`}).join('')}
+ <div class=actions8>${go6('Follow '+P[other(chosen)].community+' →','net8('+other(chosen)+')')}${go6('Compare profiles','compareNow('+i+','+other(chosen)+')')}</div></div>`:'<p>No links of this type for this community. Choose another connection type.</p>'
+ shell8('net','#network/'+[i,k,id,hub].join('/'),'Migration network',`
+ ${top8(true)}<h1>Migration network</h1>
+ <div class=fields8><label>Community<select id=who8 onchange="net8(+this.value)"><option value=-1 ${across?'selected':''}>All 38 communities</option>${opts8(P.map(p=>p.community),i)}</select></label>
+ ${across?'':`<label>Connection<select id=kind8 onchange="net8(${i},this.value,-1,-1,false)"><option value=a>All connections</option>${Object.entries(relation8).map(([v,[label]])=>'<option value="'+v+'" '+(k===v?'selected':'')+'>'+label+'</option>').join('')}</select></label>`}</div>
+ ${across?'':`<div class=actions8>${go6('All 38 branches','net8(-1)')}${go6('Profile','visit(0,'+i+')')}${go6('Formation','jump6('+P[i].formation[0]+')')}${go6('Places ↓',"$('atlas8').scrollIntoView()")}</div>
+ <p class=hint6>Choose a branch to see the two historical accounts. Lines link related histories. “Compare” marks a question, without proposing movement or descent.</p>
+ <div class=split6><div><div class=root8>${name}</div><div class=tree8>${branches}</div></div>${proof}</div>`}
+ ${across&&!place?arcs8():''}<div id=atlas8><h2>${across?'Routes across the diaspora':'Places in this history'}</h2>
+ <label>Explore a place<select id=hub8 onchange="net8(-1,'a',-1,+this.value,false);$('atlas8').scrollIntoView()"><option value=-1>All places</option>${opts8(hubs8,hub)}</select></label>
+ <canvas id=world8 aria-label="Select a marked place or use the place list"></canvas>
+ <div class=legend8><span>→ Recorded</span><span>➜ Regional</span><span>··· Contact</span><span>⇢ Proposed</span><span>○ Arrival unknown</span><span>● Local</span><span>– – Profile route</span></div>
+ <p class=hint6>All periods together. Select a marker to follow routes through that place across communities. Curves show endpoints schematically. A route may appear in multiple accounts. Profile routes use regional or city markers as examples, which may stand for wider movements. Line width carries no population estimate.</p>
+ <div class=routeList8>${rows.map(e=>`<div><small>${P[e.i].community} · ${e.date}</small><b>${edgeName(e)}</b><div>${e.title}</div><div class=actions8>${go6((originNames[e.kind]||'Profile route')+' ↗',e.key!=null?'traceProfile('+e.key+')':'openEvent('+e.i+','+e.j+')')}${go6('Network','net8('+e.i+')')}</div></div>`).join('')}</div></div>`,push)
+ drawNet8(rows);if(across&&!place)isolate8(-1)
+}
+function project8(c,points,min=9){
+ let w=c.clientWidth,h=c.clientHeight,g=c.getContext('2d')
+ c.width=w*2;c.height=h*2;g.scale(2,2)
+ const span=a=>Math.max(...a)-Math.min(...a),mid=a=>Math.min(...a)+span(a)/2
+ let xs=points.map(n=>loc[n][0]),ys=points.map(n=>loc[n][1]),x=mid(xs),y=mid(ys),r=Math.cos(y*Math.PI/180)
+ let z=Math.min((w-52)/Math.max(min,span(xs)*r),(h-54)/Math.max(min*.65,span(ys)))
+ const xy=n=>[w/2+(loc[n][0]-x)*r*z,h/2+(y-loc[n][1])*z]
+ g.save();g.translate(w/2-x*r*z,h/2+y*z);g.scale(r*z,z);g.fillStyle='#eeeade';g.fill(land,'evenodd');g.strokeStyle='#8d9f99';g.lineWidth=.8/z;g.stroke(land)
+ if(c!==$('world8')&&records){
+ g.clip(land,'evenodd');g.scale(.01,.01)
+ for(let [id,name,l,t,m,n] of shapes8){
+ if(m<x-w/2/r/z||l>x+w/2/r/z||n<y-h/2/z||t>y+h/2/z)continue
+ let p=pathAt(id);g.fillStyle=lens?'#eeecdf':polityColor(name);g.fill(p,'evenodd');g.strokeStyle='#806d5c88';g.lineWidth=77/z;g.stroke(p)
+ }}
+ g.restore();return {g,xy,w,h}
+}
+function drawNet8(rows){
+ const c=$('world8');if(!c)return
+ let names=[...new Set(rows.flatMap(e=>e.nodes))]
+ if(!names.length)return
+ let {g,xy,w,h}=project8(c,names)
+ let dense=rows.length>16
+ rows.forEach(e=>{
+ if(e.kind==='h'){
+ let [a,b]=xy(e.nodes[0]),[u,v]=xy(e.nodes[1]);g.save();g.strokeStyle='#365887';g.lineWidth=dense?1.1:2;g.setLineDash([6,4]);g.beginPath();g.moveTo(a,b);g.quadraticCurveTo((a+u)/2,(b+v)/2-Math.min(50,Math.abs(u-a)*.18),u,v);g.stroke();g.restore()
+ }else if(!dense||e.nodes.length>1)paintOrigin(g,e,xy,1,dense?.45:1)
+ })
+ let boxes=[]
+ names.sort((a,b)=>Number(b===hubs8[network8.hub])-Number(a===hubs8[network8.hub])||lines8.filter(e=>e.nodes.includes(b)).length-lines8.filter(e=>e.nodes.includes(a)).length)
+ for(let n of names){let [u,v]=xy(n);g.fillStyle='#163d42';g.strokeStyle='white';g.lineWidth=1.3;g.beginPath();g.arc(u,v,dense?3.5:5,0,7);g.fill();g.stroke()}
+ for(let n of names){if(dense&&boxes.length>=Math.max(6,w/60))break;let [u,v]=xy(n);g.font='600 13px system-ui';g.textAlign='center'
+ let s=g.measureText(n).width/2+3,t=Math.min(w-s,Math.max(s,u))
+ for(let d of [-9,19,-25,35]){
+ let b=v+d;if(b<14||b>h-3||boxes.some(([a,y,r])=>Math.abs(t-a)<s+r&&Math.abs(y-b)<16))continue
+ g.strokeStyle='#fcfbf6';g.lineWidth=4;g.strokeText(n,t,b);g.fillStyle='#14343b';g.fillText(n,t,b);boxes.push([t,b,s,n]);break
+ }}
+ c.onclick=e=>{let a=e.offsetX,b=e.offsetY,dist=n=>Math.hypot(xy(n)[0]-a,xy(n)[1]-b),n=names.slice().sort((l,r)=>dist(l)-dist(r))[0]
+ if(dist(n)>9)n=boxes.find(([x,y,r])=>Math.abs(a-x)<r&&Math.abs(b-y+5)<9)?.[3]
+ if(n){net8(-1,'a',-1,hubs8.indexOf(n),false);$('atlas8').scrollIntoView()}}
+}
+let shapes8=[]
+function fillShapes8(){
+ shapes8=[]
+ if(!records)return
+ for(let [a,b,name,,parts] of records){
+ if(a>shot8.t||b<shot8.t||name.startsWith('('))continue
+ for(let [id,size,l,t,m,n] of parts)shapes8.push([id,name,l,t,m,n,size])
+ }
+ shapes8.sort((a,b)=>b[6]-a[6])
+}
+function step8(dir){
+ let n=nextStop(dir)
+ if(n)snap8(n[0],shot8.regs,lens,false)
+}
+function pick8(i){
+ let a=shot8.regs
+ snap8(when,i<0?[]:a.includes(i)?a.filter(j=>j!==i):[...a,i],lens,false)
+}
+function snap8(t=1492,regs=[],layer=lens,push=true){
+ if(t< -597)t=-597
+ if(t>2024)t=2024
+ lens=layer;when=t
+ let list=matchesAt(t,true).filter(o=>loc[o.point])
+ if(t===1190)list.unshift({reg:1,point:'Norwich',profile:0,title:'The Norwich burial',display:'c. 1190',desc:P[0].events[1].description,ev:1,gen:3})
+ let rank=o=>o.a===t&&o.b===t?0:o.origin!=null?2:1
+ list.sort((a,b)=>rank(a)-rank(b))
+ const group=i=>list.filter(o=>o.reg===i)
+ Object.assign(shot8,{t,regs,list})
+ let shown=regs.length?regs:areas.map((_,i)=>i).filter(i=>group(i).length)
+ let options=moments.some(([n])=>n===t)?moments:[...moments,[t,'Selected year']].sort((a,b)=>a[0]-b[0])
+ let body=shown.map(i=>{
+ let items=group(i),names=[...new Set(items.map(o=>o.point))]
+ return `<section class=sheet8 id="sheet8-${i}"><div class=area8><h2>${areas[i]}</h2><button aria-pressed="${regs.includes(i)}" onclick="pick8(${i})">${regs.includes(i)?'Unpin':'+ Pin'}</button></div>
+ ${items.length?`<canvas class=mini8 data-reg="${i}" aria-label="${names.join(', ')}"></canvas>
+ <div class=places8>${names.map((n,j)=>go6('<b>'+(j+1)+'</b> '+n,'place8('+i+','+j+')')).join('')}</div>
+ ${items.map((o,j)=>`<details id="detail8-${list.indexOf(o)}" ${!j?'open':''}><summary><small>${names.indexOf(o.point)+1} · ${o.point} · ${o.display}</small>${o.origin==null?o.title:origins[o.origin].title}</summary>
+ ${o.origin!=null?'<div>'+P[o.profile].community+' · '+where(origins[o.origin])+'</div>':''}
+ ${facetText(o)}<p>${o.desc}</p>
+ <div class=actions8>${o.origin!=null?go6('Map','traceProfile('+o.origin+')')+go6('Evidence','originSources('+o.origin+')'):o.ev!=null?go6('Event map','openEvent('+o.profile+','+o.ev+')'):P[o.profile]?go6('Profile','visit(0,'+o.profile+')'):''}
+ ${(o.articles||[]).map(n=>go6('Read · '+papers[n].title,'essay('+n+')')).join('')}
+ ${o.chapter!=null&&chapters[o.chapter]?go6('Chapter','visit(2,'+o.chapter+')'):''}
+ ${P[o.profile]?go6('Network','net8('+o.profile+')'):''}
+ ${o.gen!=null?go6('Study','visit(1,'+o.gen+')'):''}</div></details>`).join('')}`:'<p>No entry for this period. The atlas cannot establish absence from a gap in coverage.</p>'}</section>`
+ }).join('')
+ shell8('snap','#snapshots/'+t+'/'+lens+'/'+(regs.join('-')||'all'),'World snapshots · '+dateText(t),`
+ ${top8(false)}<h1>World snapshots</h1>
+ <div class=clock8><button id=prev8 aria-label="Previous historical period" ${!nextStop(-1)?'disabled':''} onclick="step8(-1)">−</button>
+ <select id=date8 aria-label="Historical period" onchange="snap8(+this.value,shot8.regs,lens,false)">${options.map(([d,n])=>'<option value="'+d+'" '+(t===d?'selected':'')+'>'+dateText(d)+' · '+escapeText(n)+'</option>').join('')}</select>
+ <button id=next8 aria-label="Next historical period" ${!nextStop(1)?'disabled':''} onclick="step8(1)">+</button></div>
+ <div class=fields8><label>Map layer<select id=lens8 onchange="snap8(when,shot8.regs,+this.value,false)">${opts8(lenses,lens)}</select></label>
+ <label>Regions<select id=region8 onchange="pick8(+this.value)"><option value=-1>${regs.length?regs.length+' pinned':'Pin a region'}</option>${areas.map((a,i)=>'<option value="'+i+'">'+(regs.includes(i)?'Unpin':'Pin')+' · '+a+'</option>').join('')}</select></label></div>
+ <div class=actions8>${go6('Explore '+dateText(t)+' on one map','parallel8()')}${regs.length?go6('Clear pins','pick8(-1)'):''}${go6('Map key','guide8()')}</div>
+ <p class=hint6 aria-live=polite>${shown.length} ${shown.length===1?'region':'regions'} · ${list.filter(o=>shown.includes(o.reg)&&o.a===t&&o.b===t).length} ${list.filter(o=>shown.includes(o.reg)&&o.a===t&&o.b===t).length===1?'entry':'entries'} dated to this year. Longer ranges give context. Maps use separate scales. ${lens===4?'Genetics labels describe evidence, including modern samples.':''}</p>
+ ${regs.length===2?`<div class=twin8>${regs.map(i=>{let rows=group(i);return `<button onclick="$('sheet8-${i}').scrollIntoView()"><span>${areas[i]}</span>${rows.length?`<canvas class=mini8 data-reg="${i}" aria-label="${areas[i]}"></canvas><small>${rows[0].point} · ${rows[0].display}</small>${rows[0].origin!=null?origins[rows[0].origin].title:rows[0].title}`:'<p>No entry this period</p>'}</button>`}).join('')}</div>`:''}
+ <div class=grid8>${body||'<p>No entries at this date. Use the period controls to move through the atlas.</p>'}</div>`,push)
+ fillShapes8();drawShots8()
+}
+function guide8(){
+ modal('Reading the snapshots','<p>'+clarifications[lens]+'</p><p>Each panel groups accounts by their historical region. A numbered point identifies the place used to index an account. A journey may start or finish outside that region. Open its map to see both ends. Nearby markers may overlap. The numbered list includes them all.</p><p>Numbers restart in each panel. Select a place to read its entries. The date controls advance all panels together. Pins keep regions visible across periods. Entries can describe overlapping parts of the same event.</p><p>Approximate borders from Cliopatria. Coastal gaps, competing claims and representative points can affect labels.</p>'+chips(uniqueTags(shot8.list.flatMap(o=>classify(o)))))
+}
+function parallel8(){
+ focusId=areaPick=traceTarget=-1;includeOrigins=true;placeName='';explore(when)
+}
+function place8(i,j){
+ let entries=shot8.list.filter(o=>o.reg===i),name=[...new Set(entries.map(o=>o.point))][j]
+ for(let e of entries)$('detail8-'+shot8.list.indexOf(e)).open=e.point===name
+ $('detail8-'+shot8.list.indexOf(entries.find(o=>o.point===name))).scrollIntoView({block:'nearest'})
+}
+function drawShots8(){
+ document.querySelectorAll('.mini8').forEach(c=>{
+ if(!c.clientWidth)return
+ let i=+c.dataset.reg,arr=shot8.list.filter(o=>o.reg===i),names=[...new Set(arr.map(o=>o.point))]
+ let {g,xy,w,h}=project8(c,names,13),marks=[]
+ names.forEach((n,j)=>{
+ let [a,b]=xy(n),u=a,v=b
+ for(let q=1;q<160&&marks.some(([x,y])=>Math.hypot(u-x,v-y)<23);q++){
+ u=Math.max(13,Math.min(w-13,a+Math.cos(q*2.4)*Math.sqrt(q)*10))
+ v=Math.max(13,Math.min(h-13,b+Math.sin(q*2.4)*Math.sqrt(q)*10))
+ }
+ marks.push([u,v]);g.strokeStyle='#1d333a';g.beginPath();g.moveTo(a,b);g.lineTo(u,v);g.stroke()
+ g.fillStyle='#122d37';g.beginPath();g.arc(a,b,2.5,0,7);g.fill()
+ })
+ marks.forEach(([u,v],j)=>{
+ let o=arr.find(x=>x.point===names[j]),col=classify(o)[0]?.[1]||'#284956'
+ g.beginPath();g.arc(u,v,10.5,0,7);g.fillStyle='#153b43';g.fill();g.strokeStyle='white';g.lineWidth=2.5;g.stroke();g.lineWidth=2;g.strokeStyle=col;g.stroke()
+ g.fillStyle='white';g.font='bold 12px system-ui';g.textAlign='center';g.fillText(j+1,u,v+4)
+ })
+ if(c.closest(".twin8"))return
+ c.onclick=e=>{let j=marks.findIndex(([x,y])=>Math.hypot(x-e.offsetX,y-e.offsetY)<14);if(j>=0)place8(i,j)}
+ })
+}
+addEventListener('resize',()=>{
+ if(pageMode==='snap')drawShots8()
+ if(pageMode==='net')drawNet8(lines8.filter(e=>(network8.i<0||e.i===network8.i)&&(network8.hub<0||e.nodes.includes(hubs8[network8.hub]))))
+})
+function restore8(){
+ let m=location.hash.match(/^#network(?:\/(-?\d+)(?:\/([amrtip])\/(-?\d+)\/(-?\d+))?)?$/),s=location.hash.match(/^#snapshots(?:\/(-?\d+)(?:\/([01234])\/(all|[0-8](?:-[0-8])*))?)?$/)
+ if(!m&&!s)return false
+ restoring=true
+ for(let d of ['movie','modal'])if($(d).open)$(d).close()
+ if(m){let i=+m[1];net8(P[i]||i===-1?i:-1,m[2]||'a',+m[3],i===-1&&hubs8[+m[4]]?+m[4]:-1)}
+ else {let t=+s[1];snap8(t&&t>=-597&&t<=2024?t:1492,s[3]&&s[3]!=='all'?[...new Set(s[3].split('-').map(Number))]:[],+s[2]||0)}
+ restoring=false;return true
+}
+const ordering8=[3,2,4,1,0,5,6,36,37,11,10,12,13,8,9,7,15,14,16,17,18,19,20,25,29,31,32,33,30,34,24,35,28,22,26,27,21,23]
+function arcs8(){
+ const label=i=>P[i].community.split(' · ')[0].replace('Portuguese crypto-Jewish descendants','Portuguese descendants')
+ return `<div class=master8><div class=actions8>${go6('Routes by place ↓',"$('atlas8').scrollIntoView()")}<span>38 communities · 48 links</span></div>
+ <p class=hint6>Choose a name to follow its links. Solid arcs connect historical accounts. Dotted arcs mark comparisons or proposed links. The order groups related topics and carries no chronology or measure of ancestry.</p>
+ <div class=arcLayout8><div class=arcGrid8>
+ ${[0,1].map(side=>`<svg aria-hidden=true class=arcSide8 style="${side?'right:0;transform:scaleX(-1)':'left:0'}" viewBox="0 0 100 1672" preserveAspectRatio="none">${graph8.map(e=>{
+ let a=ordering8.indexOf(e.u),b=ordering8.indexOf(e.v),s=['p','i'].includes(e.k)
+ if(+s!==side)return ''
+ let start=22+44*a,end=22+44*b,depth=100-Math.min(126,18+23*Math.sqrt(Math.abs(a-b)))
+ return `<path data-link="${e.id}" d="M100 ${start} C${depth} ${start} ${depth} ${end} 100 ${end}" fill="none" stroke="${relation8[e.k][1]}" stroke-width="1.6" vector-effect="non-scaling-stroke" ${s?'stroke-dasharray="3 4"':''}/>`
+ }).join('')}</svg>`).join('')}
+ ${ordering8.map(i=>`<button data-profile="${i}" onclick="isolate8(${i},true)" onfocus="isolate8(${i})" onmouseenter="if(matchMedia('(hover:hover)').matches)isolate8(${i})">${label(i)}</button>`).join('')}</div>
+ <div id=arcPanel8></div></div></div>`
+}
+function isolate8(i,tap=false){
+ const p=$('arcPanel8');if(!p)return
+ const selected=graph8.filter(e=>e.u===i||e.v===i),peers=selected.map(e=>e.u===i?e.v:e.u)
+ document.querySelectorAll('[data-link]').forEach(el=>{let hit=i<0||selected.includes(graph8[+el.dataset.link]);el.style.opacity=hit?1:.12;el.setAttribute('stroke-width',i>=0&&hit?3:1.6)})
+ document.querySelectorAll('.arcGrid8 button').forEach(el=>{el.className=i===+el.dataset.profile?'self8':peers.includes(+el.dataset.profile)?'peer8':''})
+ p.innerHTML=i<0?'<h2>Read the connections</h2>'+Object.values(relation8).map(([name,color])=>'<div style="color:'+color+'">●　'+name+'</div>').join('')+'<p>Select a branch to see the two accounts and their sources.</p>':'<small>Selected community</small><h2>'+P[i].community+'</h2>'+selected.map((e,j)=>go6('<small style="color:'+relation8[e.k][1]+'">'+relation8[e.k][0]+'</small>'+P[peers[j]].community+' →','net8('+i+',&quot;a&quot;,'+e.id+')')).join('')+'<div class=actions8>'+go6('Open history','visit(0,'+i+')')+go6('Show all links','isolate8(-1)')+'</div>'
+ if(tap)net8(i)
 }
 
 restore();loadPolities()
