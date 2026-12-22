@@ -467,6 +467,17 @@ button,.mast button{font-variant-emoji:text}
 .edition8 .fields8:has(#scope9){grid-template-columns:1fr}
 .edition8 #scope9,.edition8 #route9{font-size:16px}
 }
+
+#cv{touch-action:none}
+.moving91{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+#halo91{position:absolute;top:-10px;left:-10px;border:2px solid #2449a0;border-radius:100%;width:20px;height:20px;pointer-events:none}
+.controls .fit91{width:auto!important;padding:0 9px;font:600 13px system-ui;color:var(--ink)}
+.period91{position:relative;display:flex;align-items:center;justify-content:center;padding:8px 28px 8px 10px;text-align:center;font:500 16px/1.28 system-ui;border:1px solid #96a8aa;border-radius:4px}
+.period91:after{content:'⌄';position:absolute;right:10px;top:calc(50% - 13px)}
+.period91:focus-within{outline:2px solid var(--pine)}
+.period91 #date8{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;z-index:1}
+.sheet8,.twin8{scroll-margin-top:96px}
+@media(max-width:480px){.short8{gap:0 10px}.short8 button{font-size:12px}.edition8 .fields8:has(#region8){grid-template-columns:1fr 1fr}}
 </style><body><noscript>Enable JavaScript to explore the maps and timelines of the Jewish Community Atlas.</noscript><a href="#main" class=skip>Skip to content</a><header class=mast><div class=mastin><div class=brand id=brand></div><nav id=nav aria-label="Atlas sections"></nav><div class=tools id=tools></div></div></header>
 <div class=layout><aside><div class=bar><small id=dirName></small><small id=count></small></div><div class=search id=searchBox></div><div id=list class=directory></div></aside><main id=main tabindex=-1></main></div>
 <dialog id=modal><div class=bar><h2 id=dialogTitle></h2><button class=square aria-label="Close" onclick="$('modal').close()" id=close></button></div><div id=inside></div></dialog>
@@ -764,9 +775,23 @@ if(global||(!exploring&&tab===2&&idx===20&&selected===-1)){x=0;y=10;r=1;k=Math.m
 else{x=(l+m)/2;y=(n+o)/2;r=Math.max(.62,Math.cos(y*Math.PI/180));k=Math.min((w- Math.min(130,w*.31))/Math.max(originScope()?.5:2,(m-l)*r),(h-130)/Math.max(originScope()?.5:1.7,o-n),originScope()?w/.75:w/5)}
 draw()}
 function xy([a,b]){return [w/2+(a-x)*k*r,h/2+(y-b)*k]}
+let coast91
+function coastline91(){
+ const key=[cv.width,cv.height,w,h,x,y,k,r].join(',')
+ if(coast91?.key!==key){
+ const layer=document.createElement('canvas')
+ layer.width=cv.width;layer.height=cv.height
+ const g=layer.getContext('2d')
+ g.scale(cv.width/w,cv.height/h);g.translate(...xy([0,0]));g.scale(k*r,k)
+ g.fillStyle='#e7e5dc';g.strokeStyle='#919e9f';g.lineWidth=.7/k;g.fill(land,'evenodd');g.stroke(land)
+ coast91={key,layer}
+ }
+ ctx.drawImage(coast91.layer,0,0,w,h)
+}
 function draw(){
+clear91();if($("halo91"))$("halo91").hidden=true
 ctx.setTransform(cv.width/w,0,0,cv.height/h,0,0);ctx.clearRect(0,0,w,h);hits=[]
-ctx.save();ctx.translate(...xy([0,0]));ctx.scale(k*r,k);ctx.fillStyle='#e7e5dc';ctx.strokeStyle='#919e9f';ctx.lineWidth=.7/k;ctx.fill(land,'evenodd');ctx.stroke(land);ctx.restore();drawBorders()
+coastline91();drawBorders()
 ctx.strokeStyle='#4c857519';ctx.lineWidth=.7;ctx.beginPath();let step=k>20?5:k>6?10:30
 for(let i=-180;i<=180;i+=step){ctx.moveTo(...xy([i,-90]));ctx.lineTo(...xy([i,90]));if(Math.abs(i)<=90){ctx.moveTo(...xy([-180,i]));ctx.lineTo(...xy([180,i]))}}ctx.stroke()
 let mapped=mapFormation(),drawn=new Set()
@@ -788,7 +813,7 @@ for(let [dx,dy] of [[10,0],[-10-len,0],[-len/2,-17],[-len/2,17],[9,15],[-len-9,-
 let l=a+dx,t=b+dy;if(l<3||l+len>w-3||t<10||t>h-10||boxes.some(([A,B,C,D])=>l<C&&l+len>A&&t-8<D&&t+8>B))continue
 boxes.push([l-3,t-9,l+len+3,t+9]);ctx.lineJoin='round';ctx.strokeStyle='#faf7ed';ctx.lineWidth=3.5;ctx.strokeText(n,l,t);ctx.fillStyle=exploring&&['#2449a0','#aa402b'].includes(points[n])?points[n]:'#202422';ctx.fillText(n,l,t);break}}
 drawNames(boxes)
-if(exploring&&hoverPoint&&points[hoverPoint]){ctx.save();ctx.beginPath();ctx.arc(...xy(loc[hoverPoint]),10,0,Math.PI*2);ctx.strokeStyle='#2449a0';ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+
 }
 
 function chart(){
@@ -826,22 +851,79 @@ S.querySelectorAll('g[data-i]').forEach(g=>g.setAttribute('aria-label',g.querySe
 
 }
 
-function zoom(f){k=Math.max(w/400,Math.min(480,k*f));draw()}
+let motion91=null,frame91=0,timer91=0,world91
+function clear91(){
+ clearTimeout(timer91);cancelAnimationFrame(frame91);frame91=0
+ if(motion91){motion91.layer.remove();motion91=null}
+}
+function move91(){
+ if(!motion91){
+ const layer=document.createElement('canvas')
+ layer.width=w;layer.height=h;layer.className='moving91';cv.after(layer)
+ motion91={layer,x,y,k,cv}
+ }
+ if(!frame91)frame91=requestAnimationFrame(()=>{
+ frame91=0
+ let a=motion91;if(!a||a.cv!==cv)return
+ let g=a.layer.getContext('2d'),s=k/a.k
+ g.fillStyle='#d9e7ec';g.fillRect(0,0,w,h)
+ if(world91)g.drawImage(world91,...xy([-180,90]),360*k*r,180*k)
+ g.fillStyle='#d9e7ec'
+ let [u,v]=xy([a.x,a.y])
+ g.fillRect(u-w*s/2,v-h*s/2,w*s,h*s)
+ g.drawImage(cv,u-w*s/2,v-h*s/2,w*s,h*s)
+ })
+ clearTimeout(timer91);timer91=setTimeout(()=>{if(motion91?.cv===cv&&cv.isConnected){draw();delayedSave()}else clear91()},155)
+}
+function zoom(f){k=Math.max(w/400,Math.min(480,k*f));move91()}
 function initMap(){
-cameraReady=false;syncDate()
+clear91();cameraReady=false;syncDate()
 selected=-1;$('reset').disabled=!originScope();cv=$('cv');ctx=cv.getContext('2d')
-function resize(){if(!cv.isConnected)return;let old=w;w=cv.clientWidth;h=cv.clientHeight;cv.width=w*devicePixelRatio;cv.height=h*devicePixelRatio;if(old===w&&cameraReady)draw();else fit();cameraReady=true}
+let owned=cv
+function resize(){
+ if(cv!==owned||!cv.isConnected)return
+ let old=w;w=cv.clientWidth;h=cv.clientHeight
+ let W=Math.round(w*devicePixelRatio),H=Math.round(h*devicePixelRatio)
+ if(cameraReady&&cv.width===W&&cv.height===H)return
+ cv.width=W;cv.height=H
+ if(cameraReady){k*=w/old;draw()}else fit()
+ cameraReady=true
+}
 resize();observer=new ResizeObserver(resize);observer.observe(cv)
-let drag=null,pts=new Map(),initial
-const distance=()=>{let [a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])}
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY,x,y];if(pts.size>1){initial=distance();drag=null}}
-cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size>1){let d=distance();if(initial>0)zoom(d/initial);initial=d;return}if(!drag)return;if(e.pointerType==='touch'&&pts.size===1&&Math.abs(e.clientY-drag[1])>Math.abs(e.clientX-drag[0]))return;x=drag[2]-(e.clientX-drag[0])/k/r;y=drag[3]+(e.clientY-drag[1])/k;draw()}
-cv.onpointercancel=e=>{pts.delete(e.pointerId);drag=null}
-cv.onpointerup=e=>{pts.delete(e.pointerId);if(!drag)return;let dist=Math.hypot(e.clientX-drag[0],e.clientY-drag[1]);drag=null;if(dist>6)return
+let pts=new Map(),tap,initial
+function pos(e){let b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+function span(){
+ let [a,b=a]=pts.values()
+ return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))]
+}
+function resetDrag(){
+ let [a,b,d]=span();initial={lon:x+(a-w/2)/k/r,lat:y-(b-h/2)/k,d,k}
+}
+cv.onpointerdown=e=>{
+ if(e.button!==0)return
+ cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,pos(e));tap=pts.size===1?pos(e):null;resetDrag()
+ if($('halo91'))$('halo91').hidden=true
+}
+cv.onpointermove=e=>{
+ if(!pts.has(e.pointerId))return
+ let z=pos(e);pts.set(e.pointerId,z)
+ if(tap&&Math.hypot(z[0]-tap[0],z[1]-tap[1])<4)return
+ tap=null
+ let [a,b,d]=span()
+ if(pts.size>1)k=Math.max(w/400,Math.min(480,initial.k*d/initial.d))
+ x=initial.lon-(a-w/2)/k/r;y=initial.lat+(b-h/2)/k
+ move91()
+}
+cv.onpointercancel=cv.onlostpointercapture=e=>{if(pts.delete(e.pointerId)){tap=null;if(pts.size)resetDrag()}}
+cv.onpointerup=e=>{
+ if(!pts.delete(e.pointerId))return
+ if(pts.size){resetDrag();return}
+ if(!tap)return
+ tap=null;if(motion91)draw()
 let a=e.offsetX,b=e.offsetY
 for(let n of (originScope()?nodesOf(strandsOf(idx)[stage]):Object.keys(points))){let [l,t]=xy(loc[n]);if(Math.hypot(a-l,b-t)<13){if(exploring){selectPlace(n);return}let country=territoryAt(a,b);$('pin').textContent=n+(country?' · '+country:'');return}}
 ctx.save();ctx.resetTransform();ctx.lineWidth=17;let hit=hits.find(([p])=>ctx.isPointInStroke(p,a,b));ctx.restore();if(hit&&exploring)selectPlace(routes[hit[1]].v);else if(hit)focusRoute(hit[1]);else $('pin').textContent=territoryAt(a,b)}
-cv.onkeydown=e=>{let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();x+=d[0]*42/k/r;y+=d[1]*42/k;draw()}if(e.key==='+')zoom(1.5);if(e.key==='-')zoom(.67)}
+cv.onkeydown=e=>{let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();x+=d[0]*42/k/r;y+=d[1]*42/k;move91()}if(e.key==='+')zoom(1.5);if(e.key==='-')zoom(.67)}
 }
 const eventDates=[
 [1000,1190,1350],[1000,1096,1220],[1264,1400,1900],[1600,1850,1890],[1750,1772,1890],[50,1100,1493],[1000,1500,1944],[950,1391,1492,1497],[1497,1600,2010],[1595,1635,1654],[1500,1550,1910],[1500,1912,1943],[1500,1650,1930],[1650,1943,1949],[1400,1500,1960],[1500,1650,1960],[1500,1870,1962],[1000,1650,1960],[1500,1900,1950],[1911,1945,1950],[1050,1880,1956],[-586,500,1941,1951],[-500,1100,1900],[1600,1920,1951],[1400,1520,1900],[500,1679,1950],[1000,1890,1990],[1500,1900,1990],[1300,1870,1990],[1450,1984,1991],[1650,1850,1960],[1000,1550,1960],[1000,1650,1960],[1550,1568,1960],[1820,1870,1900],[1163,1489,1850],[1400,1850,1941],[1300,1400,1850]]
@@ -1698,7 +1780,7 @@ function saveState(){
 function remember(push=false){
  if(restoring||!$('main').children.length)return
  if(['lab','walk','snap','net','audit'].includes(pageMode)){
- if(location.hash!==route6)history[push?'pushState':'replaceState'](null,'',route6)
+ if(location.hash!==route6||history.state?.top91!==scrollY)history[push&&location.hash!==route6?'pushState':'replaceState']({top91:scrollY},'',route6)
  return
  }
  let state=saveState(),url='#'+encodeURIComponent(JSON.stringify(state))
@@ -1750,7 +1832,7 @@ function restore(){
  }else explore()
  restoring=false;remember()
 }
-window.onpopstate=restore
+window.onpopstate=e=>{let top=e.state?.top91;restore();if(Number.isFinite(top))window.scrollTo(0,top)}
 let deferred
 function delayedSave(){clearTimeout(deferred);deferred=setTimeout(()=>remember(),160)}
 addEventListener('scroll',delayedSave,true)
@@ -1776,7 +1858,7 @@ let homeState
 function homeAgain(){
  if(homeState&&homeState.when===when){history.pushState(homeState,'','#'+encodeURIComponent(JSON.stringify(homeState)));restore()}else explore()
 }
-function startPage(mode){
+function startPage(mode){clear91()
  if(exploring&&mode!=='home'&&!restoring)homeState={...saveState(),second:-1,film:null}
  observer?.disconnect();pause();clearFind();pageMode=mode;exploring=mode==='home'
  document.body.className=mode;navBar();if(mode!=='article'){selected=-1;sourceContext=false;second=-1}
@@ -1850,9 +1932,9 @@ function labelStops(){
 function explore(t=when){
  startPage('home');document.title='Parallel histories · Jewish Histories'
  $('main').innerHTML=`<div class="moment"><div><small>Parallel histories</small><h1>At the same time</h1><button class=jumpTracks onclick="document.querySelector('.tracks').scrollIntoView()">Parallel chronology ↓</button></div><p id=observation></p><div class=dateLine><button id=earlier onclick="jumpPeriod(-1)">−</button><button id=bigYear onclick="editYear()" aria-label="Enter a year"></button><button id=later onclick="jumpPeriod(1)">+</button><select id=moments aria-label="Jump to a historical moment" onchange="if(this.value)parallelAt(+this.value)"><option value="">Jump to a period</option>${moments.map(([d,t])=>'<option value="'+d+'">'+printYear(d)+' · '+t+'</option>').join('')}</select></div></div>
- <div class=short8><button onclick="net8()">Migration network →</button><button onclick="snap8(when)">World snapshots →</button></div><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
+ <div class=short8><button onclick="net8()">Migration network →</button><button onclick="snap8(when)">World snapshots →</button><button onclick="audit9()">Evidence →</button></div><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
  <div class=opFilter><label><input type=checkbox id=incOrigins ${includeOrigins?'checked':''} onchange="toggleOrigins(this.checked)">Formation histories</label><select id=traceThis aria-label="Trace a formation history in this period" onchange="selectOriginHere(this.value)"></select><button onclick="traceGuide()">Route key ⓘ</button></div>
- <div class=work><div class=geoPanel><div class=glass><canvas id=cv tabindex=0 aria-label="Historical map. Pan with the arrow keys and zoom with plus and minus. Use Places below for a text list."></canvas><div class=controls>${icon('globe','World view','fit(true)')+icon('reset','Fit locations','fit()')+icon('minus','Zoom out','zoom(.67)')+icon('plus','Zoom in','zoom(1.5)')}</div><div id=pin class=pin></div></div><div class=key><label><input type=checkbox id=pol onchange="borders=this.checked;draw();politicalNote()"> Borders</label><button onclick="showKey()" id=politics></button><button id=reset hidden></button><button onclick="placesDialog()">Places <span id=nPlaces></span> →</button></div></div>
+ <div class=work><div class=geoPanel><div class=glass><canvas id=cv tabindex=0 aria-label="Historical map. Pan with the arrow keys and zoom with plus and minus. Use Places below for a text list."></canvas><div class=controls>${icon('globe','World view','fit(true)')+'<button class=fit91 onclick="fit()">Fit events</button>'+icon('minus','Zoom out','zoom(.67)')+icon('plus','Zoom in','zoom(1.5)')}</div><div id=pin class=pin></div></div><div class=key><label><input type=checkbox id=pol onchange="borders=this.checked;draw();politicalNote()"> Borders</label><button onclick="showKey()" id=politics></button><button id=reset hidden></button><button onclick="placesDialog()">Places <span id=nPlaces></span> →</button></div></div>
  <section class=reader><div class=readerHead><select id=area aria-label="Select region" onchange="chooseArea(+this.value)"><option value=-1>All regions</option>${areas.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('')}</select><button onclick="pinMenu()">+ Pin</button></div><div id=read tabindex=0></div></section></div>
  <section class=tracks><div class=trackHead><h2>Parallel chronology</h2><div class=markKey><span>● Dated</span><span>━ Period</span><span>┄ Approximate or reference</span><button onclick="dates9()">Dates ⓘ</button><button onclick="showLens()">Colors →</button></div>${layerPicker('trackLens')}<select id=scale aria-label="Timeline span" onchange="spanYears=+this.value;drawTracks();remember(true)"><option value=2620>Full timeline</option><option value=500>500 years</option><option value=100>100 years</option></select></div><div id=trackTools></div><p id=trackSummary></p><div id=chrono></div></section>
  <footer class=quick>${link('Evidence &amp; coverage →','audit9()')+link('Connected histories →','journey()')+link('Genetics explorer →','lab()')+link('Historical evidence · 53 →','paperIndex()')+link('Branching chronology →','branchIndex()')+link('Migration in motion →','movieHere()')+link('Guide & sources','help()')}</footer>`
@@ -1870,14 +1952,14 @@ function parallelAt(t,reset=false,push=true){
 
  $('bigYear').innerHTML=Math.abs(t)+' <em>'+(t<0?'BCE':'CE')+'</em>'
  if($('incOrigins'))$('incOrigins').checked=includeOrigins;labelStops();$('moments').value='';$('scale').value=spanYears
- fillReader();drawTracks();mapNow()
+ fillReader();drawTracks();mapNow(true)
  if(push)remember(true)
 }
 function politicalNote(){
  if($('politics'))$('politics').textContent=failed?'Borders unavailable':!borders?'About borders →':'Reconstruction · '+dateText(year)+' →'
 }
 function current(o){if(placeName&&o.origin!=null)return nodesOf(origins[o.origin]).includes(placeName);return placeName?o.point===placeName||o.trail?.split(' → ').includes(placeName):focusId>=0?o.profile===focusId:areaPick===-1||o.reg===areaPick}
-function mapNow(){hoverPoint=''
+function mapNow(keep=false){hoverPoint=''
  points={};routes=[]
  for(let o of allResults){
  if(!showOnParallel(o))continue
@@ -1888,12 +1970,17 @@ function mapNow(){hoverPoint=''
  }
  for(let mark of nearbyMarks())points[mark.point]='#2449a0';if(placeName&&!points[placeName])points[placeName]='#999993'
  $('nPlaces').textContent=Object.keys(points).length
- $('pin').textContent='';observer?.disconnect();initMap()
+ $('pin').textContent=''
+ if(keep&&cv&&cv===$('cv')&&cameraReady){syncDate();draw();return}
+ observer?.disconnect();initMap()
  cv.onpointermove=wrapMove(cv.onpointermove)
  cv.onpointerleave=()=>preview('')
 }
 function wrapMove(old){return e=>{old?.(e);if(e.buttons||e.pointerType==='touch')return;let n=Object.keys(points).find(n=>{let [l,t]=xy(loc[n]);return Math.hypot(l-e.offsetX,t-e.offsetY)<12});preview(n||'')}}
-function preview(n){document.querySelectorAll('[data-point]').forEach(el=>el.classList.toggle('preview',!!n&&el.dataset.point===n));if(exploring&&hoverPoint!==n){hoverPoint=n;draw()}if(n&&loc[n]){$('pin').textContent=n+' · '+(allResults.find(o=>o.point===n)?.title||'')}else if($('pin'))$('pin').textContent=''}
+function preview(n){if(exploring&&hoverPoint===n)return;document.querySelectorAll('[data-point]').forEach(el=>el.classList.toggle('preview',!!n&&el.dataset.point===n));if(exploring&&hoverPoint!==n){hoverPoint=n;let halo=$('halo91')
+ if(!halo){halo=document.createElement('span');halo.id='halo91';cv.after(halo)}
+ halo.hidden=!n||!loc[n]||!!motion91
+ if(!halo.hidden){let [u,v]=xy(loc[n]);halo.style.transform='translate('+u+'px,'+v+'px)'}}if(n&&loc[n]){$('pin').textContent=n+' · '+(allResults.find(o=>o.point===n)?.title||'')}else if($('pin'))$('pin').textContent=''}
 function chooseArea(i){areaPick=i;focusId=-1;placeName='';refreshFocus()}
 function selectPlace(n){$('modal').close();placeName=n;focusId=areaPick=-1;refreshFocus()}
 function selectPerson(i){traceTarget=-1;focusId=i;areaPick=-1;placeName='';refreshFocus()}
@@ -2105,12 +2192,15 @@ let route6='',book6=0,stop6=0,current6='rank',left6=3,right6=6,metric6=0,site6=0
 const go6=(text,action)=>'<button type=button onclick="'+action+'">'+text+'</button>'
 const cite6=(name,id)=>'<a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC'+id+'/">'+name+' ↗</a>'
 function open6(type,url,title6,html6){
- const same=pageMode===type
+ const same=pageMode===type,el=document.activeElement,group91=el.closest('.step6,.choice6,.steps6,.stats6'),slot=group91?[...group91.querySelectorAll('button')].indexOf(el):-1
  if(!same){tab=+(type==='lab');startPage(type);document.body.className='index'}
  route6=url;document.title=title6+' · Jewish Histories'
  $('main').innerHTML='<section class="reader6">'+html6+'</section>'
  if(!same||restoring)window.scrollTo(0,0)
  remember(!same);draw6()
+ if(same&&slot>=0){let group=document.querySelector('.'+group91.classList[0]),btn=group?.querySelectorAll('button')[slot]
+ if(btn?.disabled)btn=group.querySelector('button:not(:disabled)')
+ btn?.focus({preventScroll:true})}
 }
 function jump6(n){
  const j=walks.findIndex(w=>w.ids.includes(n))
@@ -2338,11 +2428,16 @@ function step8(dir){
 }
 function pick8(i){
  let a=shot8.regs
+ let adding=i>=0&&!a.includes(i)
  snap8(when,i<0?[]:a.includes(i)?a.filter(j=>j!==i):[...a,i],lens,false)
+ let target=adding?$('sheet8-'+i):null
+ if(innerWidth<=760&&shot8.regs.length===2)target=document.querySelector('.twin8')
+ if(scrollY>100){if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0)}
 }
 function snap8(t=1492,regs=[],layer=lens,push=true){
  if(t< -597)t=-597
  if(t>2024)t=2024
+ const states=pageMode==='snap'&&when===t&&!restoring?new Map([...document.querySelectorAll('.sheet8 details')].map(d=>[d.id,d.open])):null
  lens=layer;when=t
  let list=matchesAt(t,true).filter(o=>loc[o.point])
 
@@ -2360,16 +2455,16 @@ function snap8(t=1492,regs=[],layer=lens,push=true){
  ${items.map((o,j)=>`<details id="detail8-${list.indexOf(o)}" ${!j?'open':''}><summary><small>${names.indexOf(o.point)+1} · ${o.point} · ${o.display}</small>${o.origin==null?o.title:origins[o.origin].title}</summary>
  ${o.origin!=null?'<div>'+P[o.profile].community+' · '+where(origins[o.origin])+'</div>':''}
  ${facetText(o)}<p>${o.desc}</p>
- <div class=actions8>${o.origin!=null?go6('Map','traceProfile('+o.origin+')')+go6('Evidence','originSources('+o.origin+')'):o.ev!=null?go6('Event map','openEvent('+o.profile+','+o.ev+')'):P[o.profile]?go6('Profile','visit(0,'+o.profile+')'):''}
+ <div class=actions8>${o.origin!=null?go6('Map','traceProfile('+o.origin+')')+go6('Stage sources','originSources('+o.origin+')'):o.ev!=null?go6('Event map','openEvent('+o.profile+','+o.ev+')'):P[o.profile]?go6('Profile','visit(0,'+o.profile+')'):''}
  ${(o.articles||[]).map(n=>go6('Read · '+papers[n].title,'essay('+n+')')).join('')}
  ${o.chapter!=null&&chapters[o.chapter]?go6('Chapter','visit(2,'+o.chapter+')'):''}
- ${P[o.profile]?go6('Network','net8('+o.profile+')')+go6('Evidence','audit9('+o.profile+')'):''}
+ ${P[o.profile]?go6('Network','net8('+o.profile+')')+go6('Community evidence','audit9('+o.profile+')'):''}
  ${o.gen!=null?go6('Study','visit(1,'+o.gen+')'):''}</div></details>`).join('')}`:'<p>No entry for this period. The atlas cannot establish absence from a gap in coverage.</p>'}</section>`
  }).join('')
  shell8('snap','#snapshots/'+t+'/'+lens+'/'+(regs.join('-')||'all'),'World snapshots · '+dateText(t),`
  ${top8(false)}<h1>World snapshots</h1>
  <div class=clock8><button id=prev8 aria-label="Previous historical period" ${!nextStop(-1)?'disabled':''} onclick="step8(-1)">−</button>
- <select id=date8 aria-label="Historical period" onchange="snap8(+this.value,shot8.regs,lens,false)">${options.map(([d,n])=>'<option value="'+d+'" '+(t===d?'selected':'')+'>'+dateText(d)+' · '+escapeText(n)+'</option>').join('')}</select>
+ <div class=period91><span aria-hidden=true>${dateText(t)} · ${escapeText(options.find(([d])=>d===t)[1])}</span><select id=date8 aria-label="Historical period" onchange="snap8(+this.value,shot8.regs,lens,false)">${options.map(([d,n])=>'<option value="'+d+'" '+(t===d?'selected':'')+'>'+dateText(d)+' · '+escapeText(n)+'</option>').join('')}</select></div>
  <button id=next8 aria-label="Next historical period" ${!nextStop(1)?'disabled':''} onclick="step8(1)">+</button></div>
  <div class=fields8><label>Map layer<select id=lens8 onchange="snap8(when,shot8.regs,+this.value,false)">${opts8(lenses,lens)}</select></label>
  <label>Regions<select id=region8 onchange="pick8(+this.value)"><option value=-1>${regs.length?regs.length+' pinned':'Pin a region'}</option>${areas.map((a,i)=>'<option value="'+i+'">'+(regs.includes(i)?'Unpin':'Pin')+' · '+a+'</option>').join('')}</select></label></div>
@@ -2377,6 +2472,7 @@ function snap8(t=1492,regs=[],layer=lens,push=true){
  <p class=hint6 aria-live=polite>${shown.length} ${shown.length===1?'region':'regions'} · ${list.filter(o=>shown.includes(o.reg)&&o.fixed).length} ${list.filter(o=>shown.includes(o.reg)&&o.fixed).length===1?'entry':'entries'} dated to this year. Ranges provide context. A map reference places a broad account in time. Maps use separate scales. ${lens===4?'Genetics labels describe evidence, including modern samples.':''}</p>
  ${regs.length===2?`<div class=twin8>${regs.map(i=>{let rows=group(i);return `<button onclick="$('sheet8-${i}').scrollIntoView()"><span>${areas[i]}</span>${rows.length?`<canvas class=mini8 data-reg="${i}" aria-label="${areas[i]}"></canvas><small>${rows[0].point} · ${rows[0].display}</small>${rows[0].origin!=null?origins[rows[0].origin].title:rows[0].title}`:'<p>No entry this period</p>'}</button>`}).join('')}</div>`:''}
  <div class=grid8>${body||'<p>No entries at this date. Use the period controls to move through the atlas.</p>'}</div>`,push)
+ if(states)for(let [n,open] of states)if($(n))$(n).open=open
  fillShapes8();drawShots8()
 }
 function guide8(){
@@ -2517,5 +2613,9 @@ function restore9(){
 
 P.forEach((p,i)=>{p.coverage=scope9[bucket9(i)][0];p.geneticReferences=source9[i]})
 restore();loadPolities()
+;(window.requestIdleCallback||window.setTimeout)(()=>{
+ const c=document.createElement('canvas');c.width=1440;c.height=720
+ const g=c.getContext('2d');g.translate(720,360);g.scale(4,4);g.fillStyle='#e7e5dc';g.fill(land,'evenodd');world91=c
+})
 
 </script></body></html>
