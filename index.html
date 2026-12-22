@@ -478,6 +478,36 @@ button,.mast button{font-variant-emoji:text}
 .period91 #date8{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;z-index:1}
 .sheet8,.twin8{scroll-margin-top:96px}
 @media(max-width:480px){.short8{gap:0 10px}.short8 button{font-size:12px}.edition8 .fields8:has(#region8){grid-template-columns:1fr 1fr}}
+#invite92{background:#e6ede9;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin:16px 0 4px;border-top:2px solid #205249}
+#invite92 h2{font:normal clamp(25px,3vw,36px) Georgia;margin:6px 0}
+#invite92 p{max-width:62ch;margin:0;line-height:1.45}
+#invite92 div:last-child,.nav92,.pick92,.progress92{display:flex;gap:7px}
+#invite92 div:last-child{flex-direction:column}
+#invite92 button,.reader6 .nav92 button,.reader6 .pick92 button{padding:10px 14px;min-height:44px;font-weight:600;text-align:center;font-size:14px}
+#invite92 button{white-space:nowrap}
+#invite92 .primary92,.reader6 .nav92 button:last-child,.reader6 .pick92 [aria-pressed=true]{background:#174942;color:white;border-radius:3px}
+.progress92 i{height:3px;flex:1;background:var(--line)}
+.progress92 .done92{background:#a44929}
+.walk92,.choices92{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px 36px}
+.pick92{margin-bottom:10px}
+.reader6 .pick92 button{flex:auto;border:1px solid var(--line);padding:7px}
+.tip92{padding:20px;background:var(--wash)}
+.nav92{margin-top:12px;justify-content:flex-end}
+.choices92 button{border-top:1px solid var(--line)}
+.choices92 span{display:block;color:var(--ink);font-weight:400;margin-top:5px}
+#title92{outline:none;margin:16px 0 8px}
+.walk92 #map6{height:clamp(172px,26vh,285px)}
+@media(max-width:760px){
+#invite92,.walk92,.choices92{display:block}
+#invite92{padding:14px;margin:10px 0;font-size:15px}
+#invite92 div:last-child{flex-direction:row;margin-top:12px;flex-wrap:wrap}
+#invite92 button{padding:8px;font-size:13px}
+.walk92 .key6{margin-bottom:0}
+.walk92 .nav92{position:sticky;bottom:0;background:var(--paper);padding:6px 0}
+.walk92>div:last-child{display:contents}
+.choices92 button{width:100%}
+.short8{justify-content:space-between}
+}
 </style><body><noscript>Enable JavaScript to explore the maps and timelines of the Jewish Community Atlas.</noscript><a href="#main" class=skip>Skip to content</a><header class=mast><div class=mastin><div class=brand id=brand></div><nav id=nav aria-label="Atlas sections"></nav><div class=tools id=tools></div></div></header>
 <div class=layout><aside><div class=bar><small id=dirName></small><small id=count></small></div><div class=search id=searchBox></div><div id=list class=directory></div></aside><main id=main tabindex=-1></main></div>
 <dialog id=modal><div class=bar><h2 id=dialogTitle></h2><button class=square aria-label="Close" onclick="$('modal').close()" id=close></button></div><div id=inside></div></dialog>
@@ -1536,7 +1566,7 @@ function searchAll(){
  if(!term){r.innerHTML='';return}
  let a=term.match(/^(\d{1,4})\s*(BCE|BC|CE|AD)?$/i),n=a?+a[1]*(/^b/i.test(a[2])?-1:1):0
  let text=n&&n>=-597&&n<=2024?btn('Show histories in '+dateText(n),'goYear('+n+')','globe','primary'):''
- const tools9=[['Migration network','net8()'],['World snapshots','snap8(when)'],['Evidence and coverage','audit9()'],['Genetics explorer','lab()'],['Connected histories','journey()'],['Animation','parallel8();movieHere()'],['Parallel chronology','parallel8();document.querySelector(&quot;.tracks&quot;).scrollIntoView()']]
+ const tools9=[['Guided tour · Start here','tour92()'],['Migration network','net8()'],['World snapshots','snap8(when)'],['Evidence and coverage','audit9()'],['Genetics explorer','lab()'],['Connected histories','journey()'],['Animation','parallel8();movieHere()'],['Parallel chronology','parallel8();document.querySelector(&quot;.tracks&quot;).scrollIntoView()']]
  if(!a&&term.length>=3)text+=tools9.filter(([label])=>words.every(w=>fold(label).includes(w))).map(([label,fn])=>link(label+' →',fn)).join('')
  const relevant=paperHits(term)
  const steps=origins.filter(o=>words.every(w=>fold(P[o.profile].community+' '+o.title+' '+where(o)+' '+o.desc).includes(w)))
@@ -1779,7 +1809,7 @@ function saveState(){
 }
 function remember(push=false){
  if(restoring||!$('main').children.length)return
- if(['lab','walk','snap','net','audit'].includes(pageMode)){
+ if(['lab','walk','snap','net','audit','tour'].includes(pageMode)){
  if(location.hash!==route6||history.state?.top91!==scrollY)history[push&&location.hash!==route6?'pushState':'replaceState']({top91:scrollY},'',route6)
  return
  }
@@ -1788,7 +1818,7 @@ function remember(push=false){
 }
 history.scrollRestoration='manual'
 function restore(){
- if(restore9()||restore8())return
+ if(restore92()||restore9()||restore8())return
  let u=location.hash.match(/^#genetics(?:\/(rank|matrix|models|ancient)\/(\d+)\/(\d+)\/([01])\/([012]))?$/),v=location.hash.match(/^#paths(?:\/(\d+)\/(\d+))?$/)
  if(u||v){
  restoring=true
@@ -1932,13 +1962,13 @@ function labelStops(){
 function explore(t=when){
  startPage('home');document.title='Parallel histories · Jewish Histories'
  $('main').innerHTML=`<div class="moment"><div><small>Parallel histories</small><h1>At the same time</h1><button class=jumpTracks onclick="document.querySelector('.tracks').scrollIntoView()">Parallel chronology ↓</button></div><p id=observation></p><div class=dateLine><button id=earlier onclick="jumpPeriod(-1)">−</button><button id=bigYear onclick="editYear()" aria-label="Enter a year"></button><button id=later onclick="jumpPeriod(1)">+</button><select id=moments aria-label="Jump to a historical moment" onchange="if(this.value)parallelAt(+this.value)"><option value="">Jump to a period</option>${moments.map(([d,t])=>'<option value="'+d+'">'+printYear(d)+' · '+t+'</option>').join('')}</select></div></div>
- <div class=short8><button onclick="net8()">Migration network →</button><button onclick="snap8(when)">World snapshots →</button><button onclick="audit9()">Evidence →</button></div><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
+ <div class=short8><button onclick="tour92()">Start here →</button><button onclick="net8()">Network →</button><button onclick="snap8(when)">Snapshots →</button><button onclick="audit9()">Evidence →</button></div><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
  <div class=opFilter><label><input type=checkbox id=incOrigins ${includeOrigins?'checked':''} onchange="toggleOrigins(this.checked)">Formation histories</label><select id=traceThis aria-label="Trace a formation history in this period" onchange="selectOriginHere(this.value)"></select><button onclick="traceGuide()">Route key ⓘ</button></div>
  <div class=work><div class=geoPanel><div class=glass><canvas id=cv tabindex=0 aria-label="Historical map. Pan with the arrow keys and zoom with plus and minus. Use Places below for a text list."></canvas><div class=controls>${icon('globe','World view','fit(true)')+'<button class=fit91 onclick="fit()">Fit events</button>'+icon('minus','Zoom out','zoom(.67)')+icon('plus','Zoom in','zoom(1.5)')}</div><div id=pin class=pin></div></div><div class=key><label><input type=checkbox id=pol onchange="borders=this.checked;draw();politicalNote()"> Borders</label><button onclick="showKey()" id=politics></button><button id=reset hidden></button><button onclick="placesDialog()">Places <span id=nPlaces></span> →</button></div></div>
  <section class=reader><div class=readerHead><select id=area aria-label="Select region" onchange="chooseArea(+this.value)"><option value=-1>All regions</option>${areas.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('')}</select><button onclick="pinMenu()">+ Pin</button></div><div id=read tabindex=0></div></section></div>
  <section class=tracks><div class=trackHead><h2>Parallel chronology</h2><div class=markKey><span>● Dated</span><span>━ Period</span><span>┄ Approximate or reference</span><button onclick="dates9()">Dates ⓘ</button><button onclick="showLens()">Colors →</button></div>${layerPicker('trackLens')}<select id=scale aria-label="Timeline span" onchange="spanYears=+this.value;drawTracks();remember(true)"><option value=2620>Full timeline</option><option value=500>500 years</option><option value=100>100 years</option></select></div><div id=trackTools></div><p id=trackSummary></p><div id=chrono></div></section>
  <footer class=quick>${link('Evidence &amp; coverage →','audit9()')+link('Connected histories →','journey()')+link('Genetics explorer →','lab()')+link('Historical evidence · 53 →','paperIndex()')+link('Branching chronology →','branchIndex()')+link('Migration in motion →','movieHere()')+link('Guide & sources','help()')}</footer>`
- parallelAt(t,false,false);remember(true)
+ invite92();parallelAt(t,false,false);remember(true)
 }
 function branchIndex(){indexPage(2);$('branches').scrollIntoView()}
 function placesDialog(){modal('Places · '+dateText(when),'<p>Locations are representative. Select one to read its history and inspect journeys.</p><div class=directory>'+Object.keys(points).sort().map(n=>link(n,'selectPlace(&quot;'+n+'&quot;)')).join('')+'</div>')}
@@ -2179,7 +2209,7 @@ function movieHere(){openFilm();seekFilm(tickYear(when));remember()}
 function resumeMovie(){let [s,t]=filmReturn;openFilm(s);seekFilm(t);remember()}
 function fromFilm(){includeOrigins=true;let n=fromTick(clock);stopFilm();$('movie').close();goYear(n)}
 $('movie').addEventListener('close',()=>remember())
-function help(){modal('Reader’s guide',`<button onclick="$('modal').close();audit9()">Evidence &amp; coverage →</button><h3>How communities formed</h3><p>Select a community and step through its formation map. Use Milestones to see the older event overview. In Explore, formation periods appear beside other histories. The dates on a formation map identify historical context and can predate the community name.</p><button onclick="traceGuide()">Read the route key →</button><h3>Reading the graphics</h3><p>In Explore, choose Parallel chronology. The blue rule marks the selected year. The color label names the category at that date. Open Jurisdictions below a multicolored political bar to read each mapped interval. Compare the rows vertically, or choose All periods in view for the wider regional pattern. Bar length represents time covered in the atlas. Neither the number of rows nor the width of a route measures population. Gaps can reflect missing records.</p><p>Compare uses the same time scale for both communities and keeps loosely dated accounts below the plot. The branching diagram organizes chapters by topic. Its horizontal spacing carries no measure of time, and its forks cannot establish genetic descent.</p><h3>Historical evidence</h3><p>In History, choose Historical evidence to browse 53 accounts. Each includes a source trail, a limit on interpretation and a link back to the map. Periods are reading windows. A mapped point can represent a wider area. Related profiles do not imply descent. Some publishers restrict full-text access.</p><h3>Parallel histories</h3><p>Tap the year to enter a date. The − and + beside it step through chapter reference years and named moments in chronological order. These are reading stops, not precise period boundaries. The Color by menu changes both the map and the chronology. Use ≡ to read a track as a list and open its entries. Use + beside a region to expand it, then pin communities. Arrows on the time slider step one year. Select a row name to keep the date, or select its track to change the date. Blank space indicates limited coverage.</p>${dateMethods}<p>A solid point or dark segment marks a recorded date or bounded interval. Bands show editorial reading periods. Gray signals missing classification. Dashed lines mark centuries and rings mark approximate years. The regional rows combine overlapping records. Simultaneity alone tells us nothing about causation.</p><h3>Reading the map</h3><p>Select a marker or use Places. Arrows trace schematic journeys. Dotted lines on chapter maps indicate contact. Forks in the branching chronology trace traditions. Regional markers are approximate. Drag to pan. Use + and − to zoom. Tap a territory to see its recorded period. A polygon’s period describes the geographic record and can be shorter than a state’s existence.</p><h3>Reading genetic studies</h3><p>Admixture is ancestry from populations that mixed. A founder effect is the lasting influence of a small ancestral group. A bottleneck is a sharp reduction in population size. Reference groups help a model estimate ancestry. They do not establish membership or identity.</p><p>Use Back to restore your reading position. A link fragment stores your selection and requires the same HTML file. Export saves the original research data. External source links require internet access.</p>${credit}${link('Full research notes','oldGuide()')}`)}
+function help(){modal('Reader’s guide',`<button onclick="$('modal').close();tour92()">Start the guided tour →</button><br><button onclick="$('modal').close();audit9()">Evidence &amp; coverage →</button><h3>How communities formed</h3><p>Select a community and step through its formation map. Use Milestones to see the older event overview. In Explore, formation periods appear beside other histories. The dates on a formation map identify historical context and can predate the community name.</p><button onclick="traceGuide()">Read the route key →</button><h3>Reading the graphics</h3><p>In Explore, choose Parallel chronology. The blue rule marks the selected year. The color label names the category at that date. Open Jurisdictions below a multicolored political bar to read each mapped interval. Compare the rows vertically, or choose All periods in view for the wider regional pattern. Bar length represents time covered in the atlas. Neither the number of rows nor the width of a route measures population. Gaps can reflect missing records.</p><p>Compare uses the same time scale for both communities and keeps loosely dated accounts below the plot. The branching diagram organizes chapters by topic. Its horizontal spacing carries no measure of time, and its forks cannot establish genetic descent.</p><h3>Historical evidence</h3><p>In History, choose Historical evidence to browse 53 accounts. Each includes a source trail, a limit on interpretation and a link back to the map. Periods are reading windows. A mapped point can represent a wider area. Related profiles do not imply descent. Some publishers restrict full-text access.</p><h3>Parallel histories</h3><p>Tap the year to enter a date. The − and + beside it step through chapter reference years and named moments in chronological order. These are reading stops, not precise period boundaries. The Color by menu changes both the map and the chronology. Use ≡ to read a track as a list and open its entries. Use + beside a region to expand it, then pin communities. Arrows on the time slider step one year. Select a row name to keep the date, or select its track to change the date. Blank space indicates limited coverage.</p>${dateMethods}<p>A solid point or dark segment marks a recorded date or bounded interval. Bands show editorial reading periods. Gray signals missing classification. Dashed lines mark centuries and rings mark approximate years. The regional rows combine overlapping records. Simultaneity alone tells us nothing about causation.</p><h3>Reading the map</h3><p>Select a marker or use Places. Arrows trace schematic journeys. Dotted lines on chapter maps indicate contact. Forks in the branching chronology trace traditions. Regional markers are approximate. Drag to pan. Use + and − to zoom. Tap a territory to see its recorded period. A polygon’s period describes the geographic record and can be shorter than a state’s existence.</p><h3>Reading genetic studies</h3><p>Admixture is ancestry from populations that mixed. A founder effect is the lasting influence of a small ancestral group. A bottleneck is a sharp reduction in population size. Reference groups help a model estimate ancestry. They do not establish membership or identity.</p><p>Use Back to restore your reading position. A link fragment stores your selection and requires the same HTML file. Export saves the original research data. External source links require internet access.</p>${credit}${link('Full research notes','oldGuide()')}`)}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('modal').open||$('movie').open)return;if(!$('globalHits').hidden)clearFind();else if(exploring)chooseArea(-1)})
 function syncSticky(){document.body.classList.toggle('scrolled',exploring&&window.scrollY>105)}
 addEventListener('scroll',syncSticky)
@@ -2240,7 +2270,7 @@ const sites6=[
 ]
 function draw6(){
  const cv=$('map6');if(!cv)return
- let ancient=pageMode==='lab',o=ancient?null:origins[walks[book6].ids[stop6]],points=ancient?sites6[site6][7]:nodesOf(o).map(n=>[n,...loc[n]])
+ let ancient=pageMode==='lab',o=ancient?null:pageMode==='tour'?origins[tourKey92]:origins[walks[book6].ids[stop6]],points=ancient?sites6[site6][7]:nodesOf(o).map(n=>[n,...loc[n]])
  let w=cv.clientWidth,h=cv.clientHeight,g=cv.getContext('2d')
  cv.width=w*2;cv.height=h*2;g.scale(2,2)
  let xs=points.map(q=>q[1]),ys=points.map(q=>q[2])
@@ -2334,7 +2364,7 @@ const shot8={t:1492,regs:[],list:[],mode:0}
 const opts8=(list,index)=>list.map((l,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+escapeText(l)+'</option>').join('')
 function shell8(type,url,name,content,push){
  const same=pageMode===type,old=document.activeElement?.id
- if(!same){tab=type==='net'||type==='audit'?0:2;startPage(type);document.body.className='index'}
+ if(!same){tab=type==='tour'?0:type==='net'||type==='audit'?0:2;startPage(type);document.body.className='index'}
  route6=url;document.title=name+' · Jewish Histories'
  $('main').innerHTML='<section class="reader6 edition8">'+content+'</section>'
  if(restoring||!same||push)window.scrollTo(0,0)
@@ -2612,6 +2642,75 @@ function restore9(){
 }
 
 P.forEach((p,i)=>{p.coverage=scope9[bucket9(i)][0];p.geneticReferences=source9[i]})
+let introSeen=false
+try{introSeen=localStorage.getItem('atlas.intro.1')==='yes'}catch{}
+function dismissIntro(){
+ introSeen=true
+ try{localStorage.setItem('atlas.intro.1','yes')}catch{}
+ $('invite92')?.remove()
+}
+function invite92(){
+ if(introSeen||location.hash)return
+ $('main').insertAdjacentHTML('afterbegin',`<section id=invite92><div><small>New to Jewish Histories?</small><h2>How did communities take shape?</h2><p>Follow a migration, meet the people already there and see how historians and geneticists piece together the story.</p></div><div><button class=primary92 onclick="tour92()">Start the guided tour →</button><button onclick="dismissIntro()">Skip to the map</button></div></section>`)
+}
+const examples92=[
+ ['Salonika',25,26,'A synagogue named for a hometown is a clue to migration. Can it tell you who else lived in the city?','A sample drawn from Greek Jewish communities cannot identify the ancestors of a particular Salonikan congregation.'],
+ ['Istanbul',27,28,'How did the new congregations fit into a city that already had Jewish residents?','A modern Turkish Jewish sample cannot tell you which families were brought to the city by the Ottoman state.'],
+ ['Tétouan',33,34,'The language Haketia preserves a trace of contact. Did all movement begin in 1492?','Regional Moroccan data cannot tell you what share of one northern family’s ancestry came from Iberia.']
+]
+let tourKey92=26
+function tour92(step=0,branch=0,variant=0,push=true){
+ dismissIntro()
+ let [city,before,after,question,limit]=examples92[branch],o=origins[after],id=o.profile,p=P[id]
+ let key=[after,variant?after:before,variant?76:66][step],m=origins[key]
+ tourKey92=key
+ const pick=(labels,active,fn)=>'<div class=pick92>'+labels.map((v,i)=>`<button id="pick92-${i}" aria-pressed="${active===i}" onclick="${fn(i)}">${v}</button>`).join('')+'</div>'
+ const next=(n,label)=>go6(label,'tour92('+n+','+branch+')')
+ let title=['Where did people go?','Who was there before?','What else was happening?','What can DNA tell us?','Where would you like to start?'][step]
+ let lead=[
+ 'In 1492, the expulsion from Spain scattered Jewish families across the Mediterranean. Choose a destination to follow one branch of the dispersal.',
+ 'Return to '+city+' before the expulsion. Switch between the two periods to see what changed.',
+ 'Keep 1492 in view and turn to Asia. Choose a region to see what survives in its records. These histories overlap in time without implying a migration between them.',
+ 'Return to '+city+'. Could a genetic study prove that one family followed the route you just traced?',
+ 'Take the same approach to your own question. Start with a place or community, look for an earlier record, then check which people the evidence actually represents.'
+ ][step]
+ let controls=step===0?pick(examples92.map(e=>e[0]),branch,i=>'tour92(0,'+i+',0,false)'):step===1?pick(['Earlier history','After 1492'],variant,i=>'tour92(1,'+branch+','+i+',false)'):step===2?pick(['Malabar coast','Kaifeng'],variant,i=>'tour92(2,'+branch+','+i+',false)'):''
+ if(step===2&&!variant){key=68;tourKey92=key;m=origins[key]}
+ let example=step<3?`<canvas id=map6 aria-label="${where(m)}"></canvas><div class=key6>${traceKey(m)} ${go6('Map key','traceGuide()')}</div><small>${rangeName(m)} · ${where(m)}</small><h2>${m.title}</h2><p>${m.desc}</p>${go6('Read sources ↗','originSources('+key+')')}`:
+ step===3?`<div class=limit9><small>${p.community}</small><h2>${scope9[bucket9(id)][0]}</h2><b>${p.sample}</b><p>${limit}</p><p>To trace a specific family, look for records that connect each generation, such as marriages, births and burials.</p>${go6('Inspect the study sources ↗','modal(&quot;Study sources&quot;,sources(source9['+id+']))')}</div>`:''
+ const tips=[
+ ['Migration network','From Explore, choose Network, select a community and open a branch. A wide arrow shows a regional route. The exact itinerary may be unknown.'],
+ ['Connected histories','From Communities, open Connected histories. Use the arrows to move between records. The earliest surviving account may come long after a community formed.'],
+ ['World snapshots','From Explore, choose Snapshots. Pin two regions and use + or − to move both through time. A date range gives context. It need not mark an event in the selected year.'],
+ ['Evidence & coverage','From Explore, choose Evidence and select a community. Check who was sampled. Shared language, religious practice and biological descent can follow different paths.']
+ ]
+ const choices=[
+ ['Continue in '+city,'Open the formation map you just studied.','traceProfile('+after+')'],
+ ['Follow a community','Choose a profile and step through its formation.','indexPage(0)'],
+ ['Trace connections','Follow branches across the migration network.','net8()'],
+ ['Compare places in 1492','See '+city+'’s region alongside South and East Asia.','snap8(1492,['+o.reg+',7],0)'],
+ ['Investigate ancestry','See the samples, findings and limits for '+city+'.','audit9('+id+')'],
+ ['Explore the map','Pan, zoom and change dates. Fit events brings all locations back into view.','parallel8()']
+ ]
+ shell8('tour','#start/'+step+'/'+branch+'/'+variant,'Guided tour',`
+ <div class=utility6><small>${step<4?'Guided tour · '+(step+1)+' of 4':'Tour complete'}</small>${go6('Explore on my own →','explore()')}</div>
+ <div class=progress92 aria-hidden=true>${[0,1,2,3].map(n=>'<i class="'+(n<=step?'done92':'')+'"></i>').join('')}</div>
+ <h1 tabindex=-1 id=title92>${title}</h1><p>${lead}</p>
+ ${step===4?'<div class=choices92>'+choices.map(([t,d,f])=>go6(t+' →<span>'+d+'</span>',f)).join('')+'</div>'+next(0,'Restart tour'):
+ `<div class=walk92><div>${controls}${example}</div><div><div class=tip92><small>Try it in · ${tips[step][0]}</small><p>${tips[step][1]}</p>${step===0?'<b>'+question+'</b>':''}</div>
+ <div class=nav92>${step?next(step-1,'← Back'):''}${next(step+1,['Look back','Compare regions','Check the DNA','Choose a starting point'][step]+' →')}</div></div></div>`}`,push)
+ draw6()
+ if(push&&!restoring)$('title92').focus({preventScroll:true})
+}
+function restore92(){
+ const m=location.hash.match(/^#start(?:\/([0-4])\/([0-2])\/([01]))?$/)
+ if(!m)return false
+ restoring=true
+ for(let n of ['modal','movie'])if($(n).open)$(n).close()
+ tour92(+m[1]||0,+m[2]||0,+m[3]||0)
+ restoring=false;scrollTo(0,0);return true
+}
+
 restore();loadPolities()
 ;(window.requestIdleCallback||window.setTimeout)(()=>{
  const c=document.createElement('canvas');c.width=1440;c.height=720
