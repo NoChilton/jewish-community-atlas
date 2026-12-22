@@ -842,6 +842,42 @@ button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{
 #dir19{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:6px}
 #dir19 button{text-align:left;padding:10px 4px;border-bottom:1px solid var(--line);color:var(--pine)}
 #filter19{width:100%;padding:10px;margin:8px 0;font:16px system-ui}
+.pair20,.twins21,.spots21{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 26px}
+.pair20>div,.lang21,.spots21>div{border-top:3px solid #16625b;background:#e9f0ec;padding:15px}
+.pair20>div+div,.lang21+.lang21,.spots21>div+div{border-color:#95511f;background:#f5ebdf}
+.limit20{padding:12px 15px;border-left:3px solid #95511f;margin:14px 0}
+#world18 .list20>*{display:grid;grid-template-columns:1.2fr 1fr 1fr;width:100%;padding:11px 4px;gap:8px;border-bottom:1px solid #bac8c2;text-align:left;font:500 14px/1.36 system-ui}
+.list20 small{display:block;font-size:10px;letter-spacing:.03em}
+.list20 [aria-pressed=true]{background:#dfede8;box-shadow:inset 3px 0 #16625b}
+#world18 .list20 span:first-child{padding-left:6px;font-weight:700}
+.list20 span:nth-child(3){color:#84441e}
+#world18 .head18 .actions18{max-width:100%}
+#world18 .head18 .actions18 label{flex:1 1 145px}
+#world18 .head18 .actions18 select{width:100%}
+#world18 .track21{padding-bottom:14px;color:#16625b}
+.track21>div{height:15px;position:relative;background:#dee4df;margin-top:6px}
+.track21 i,.track21 em{position:absolute;top:0;bottom:0;background:#16625b;min-width:3px}
+#world18 .track21+.track21{color:#88451c}
+.track21+.track21 i{background:#aa6638}
+.track21 em{background:#ae3029;top:-6px;bottom:-6px;min-width:2px;box-shadow:0 0 0 1px white}
+#range21{width:100%;margin:5px 0;accent-color:var(--pine)}
+.stop21{padding:10px;border-bottom:1px solid var(--rule)}
+.on21{background:#e7efeb}
+.twins21>section+section .on21{background:#f5ebdf}
+.twins21:has(>:only-child),.spots21:has(>:only-child){grid-template-columns:1fr}
+#world18 a{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.twins21{grid-template-columns:1fr}.pair20,.spots21{gap:7px}.pair20>div,.spots21>div{padding:9px}#world18 .pair20 p{font-size:14px}#world18 .pair20 h3{font-size:19px}#world18 .list20>*{font-size:13px}#world18 .clock18>div:has(+select:last-child){width:100%;justify-content:space-between}}
+.graph20{margin:16px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.graph20 .title18{margin:0 6px 4px 34%}
+#world18 .graph20 button,.line20{display:grid;grid-template-columns:34% 1fr;align-items:center;width:100%;padding:6px;color:#126459;font-weight:600}
+#world18 .graph20 button[aria-pressed=true]{background:#e7efeb}
+.graph20 .line20:last-of-type,#world18 .graph20 button+button{color:#914919}
+.graph20 :is(.line20,button)>span{position:relative;background:#d9dfdd;height:2px}
+.graph20 i{position:absolute;top:-4px;height:10px;min-width:10px;border-radius:8px;background:currentColor}
+.graph20 i[style*="width:0%"]{transform:translateX(-50%)}
+#world18 .graph20 button{grid-template-columns:49% 1fr}
+.graph20:has(button) .title18{margin-left:50%}
+@media(max-width:460px){.graph20,#world18 .graph20 button{font-size:12px}}
 </style><body><noscript>Enable JavaScript to explore the maps and timelines of the Jewish Community Atlas.</noscript><a href="#main" class=skip>Skip to content</a><header class=mast><div class=mastin><div class=brand id=brand></div><nav id=nav aria-label="Atlas sections"></nav><div class=tools id=tools></div></div></header>
 <div class=layout><aside><div class=bar><small id=dirName></small><small id=count></small></div><div class=search id=searchBox></div><div id=list class=directory></div></aside><main id=main tabindex=-1></main></div>
 <dialog id=modal><div class=bar><h2 id=dialogTitle></h2><button class=square aria-label="Close" onclick="$('modal').close()" id=close></button></div><div id=inside></div></dialog>
@@ -1548,7 +1584,7 @@ function essay(j){
  startPage('essay');tab=2;navBar();essayId=j
  document.title=o.title+' · Jewish Histories'
  let date=when>=o.a&&when<=o.b?when:o.at
- $('main').innerHTML='<div class=backline>'+link('← All accounts','paperIndex()')+(filmReturn?link('Resume animation →','resumeMovie()'):'')+link('History','indexPage(2)')+link('Parallel histories · '+dateText(when),'homeAgain()')+'</div><article class=paper><small>'+o.point+'　/　'+stampPaper(o)+'　/　'+(o.a===o.b?'Dated record':'Period context')+'</small><h1>'+o.title+'</h1><div class=paperTools16>'+evidence16(j,true)+'　'+placeBtn19(o.point,date,'Explore '+o.point+' →')+'</div><p class=storyBody>'+o.body+'</p><section class=boundary><h2>What remains uncertain</h2><p>'+o.limit+'</p></section><div class=quick>'+link('Locate '+o.point+(o.a===o.b?' · ':' · Representative year ')+dateText(date)+' →','locateEssay('+j+','+date+')','btn primary')+link('Follow this reading path','paperIndex('+path+')')+'</div><div class=pathSteps><small>'+title+' · '+(position+1)+' / '+order.length+'</small>'+(prev!=null?link('← '+papers[prev].title,'essay('+prev+')'):'')+(next!=null?link(papers[next].title+' →','essay('+next+')'):'')+'</div><section class=paperRefs><h2>Sources for this account</h2>'+sources(o.sources)+'</section><h2>Read alongside</h2><div class=actions>'+o.chapters.map(i=>link(chapters[i][1],'visit(2,'+i+')')).join('')+o.profiles.map(i=>link(P[i].community,'visit(0,'+i+')')).join('')+o.studies.map(i=>link('Genetics · '+G[i][1],'visit(1,'+i+')')).join('')+'</div></article>'
+ $('main').innerHTML='<div class=backline>'+link('← All accounts','paperIndex()')+(filmReturn?link('Resume animation →','resumeMovie()'):'')+link('History','indexPage(2)')+link('Parallel histories · '+dateText(when),'homeAgain()')+'</div><article class=paper><small>'+o.point+'　/　'+stampPaper(o)+'　/　'+(o.a===o.b?'Dated record':'Period context')+'</small><h1>'+o.title+'</h1><div class=paperTools16>'+evidence16(j,true)+links20(o.point)+langLinks21(o.point)+'　'+placeBtn19(o.point,date,'Explore '+o.point+' →')+'</div><p class=storyBody>'+o.body+'</p><section class=boundary><h2>What remains uncertain</h2><p>'+o.limit+'</p></section><div class=quick>'+link('Locate '+o.point+(o.a===o.b?' · ':' · Representative year ')+dateText(date)+' →','locateEssay('+j+','+date+')','btn primary')+link('Follow this reading path','paperIndex('+path+')')+'</div><div class=pathSteps><small>'+title+' · '+(position+1)+' / '+order.length+'</small>'+(prev!=null?link('← '+papers[prev].title,'essay('+prev+')'):'')+(next!=null?link(papers[next].title+' →','essay('+next+')'):'')+'</div><section class=paperRefs><h2>Sources for this account</h2>'+sources(o.sources)+'</section><h2>Read alongside</h2><div class=actions>'+o.chapters.map(i=>link(chapters[i][1],'visit(2,'+i+')')).join('')+o.profiles.map(i=>link(P[i].community,'visit(0,'+i+')')).join('')+o.studies.map(i=>link('Genetics · '+G[i][1],'visit(1,'+i+')')).join('')+'</div></article>'
  remember(true)
 }
 function locateEssay(j,t){
@@ -1970,6 +2006,9 @@ function searchAll(){
  let a=term.match(/^(\d{1,4})\s*(BCE|BC|CE|AD)?$/i),n=a?+a[1]*(/^b/i.test(a[2])?-1:1):0
  let text=n&&n>=-597&&n<=2024?btn('Show histories in '+dateText(n),'goYear('+n+')','globe','primary'):''
  if(!a&&term.length>=2){
+ let lx=lex21.map((l,k)=>fold(l[0]+' '+l[2]+' '+l[1]+(['ladino','judezmo'].includes(fold(term))&&k===1?' '+fold(term):'')).includes(fold(term))?button18(l[0]+' · Language →','go21('+k+',-1,null)'):'').filter(Boolean)
+ if(lx.length)text+='<small>Languages</small>'+lx.slice(0,4).join('')
+ text+=cases20.map((c,k)=>fold(c[1]+' '+c[3]+' '+c[4]+' '+c[0].replace('-',' ')).includes(fold(term))?button18(c[1]+' · Evidence dates →','go20('+k+')'):'').join('')
  let cityHits=sites19.filter(n=>fold(n).includes(query15)||aka15[n]?.some(x=>fold(x).includes(fold(term)))).sort((a,b)=>Number(fold(b)===query15)-Number(fold(a)===query15))
  if(cityHits.length)text+='<small>Place histories</small>'+cityHits.slice(0,6).map(n=>placeBtn19(n,when,routeName15(n)+' →')).join('')
  }
@@ -1977,7 +2016,7 @@ function searchAll(){
  let matches=all.accounts12.map((q,i)=>[q,i]).filter(([q])=>words.every(w=>fold(q.title+' '+q.body).includes(w)))
  if(matches.length)text+='<small>Investigations</small>'+matches.map(([q,i])=>link(q.title+' →','chapter12('+i+')')).join('')
  }
- const tools9=[['Parallel chronology · Subjects','section18(when)'],['Place histories','directory19()'],['Population formation network','enter17()'],['Community lineages','line11()'],['Investigation trail','history11()'],['Guided tour · Start here','tour92()'],['Migration network','net8()'],['World snapshots','snap8(when)'],['Evidence and coverage','audit9()'],['Genetics explorer','lab()'],['Connected histories','journey()'],['Animation','parallel8();movieHere()'],['Parallel chronology','parallel8();document.querySelector(&quot;.tracks&quot;).scrollIntoView()']]
+ const tools9=[['History and evidence dates','go20()'],['Language histories','go21()'],['Parallel chronology · Subjects','section18(when)'],['Place histories','directory19()'],['Population formation network','enter17()'],['Community lineages','line11()'],['Investigation trail','history11()'],['Guided tour · Start here','tour92()'],['Migration network','net8()'],['World snapshots','snap8(when)'],['Evidence and coverage','audit9()'],['Genetics explorer','lab()'],['Connected histories','journey()'],['Animation','parallel8();movieHere()'],['Parallel chronology','parallel8();document.querySelector(&quot;.tracks&quot;).scrollIntoView()']]
  if(!a&&term.length>=3)text+=tools9.filter(([label])=>words.every(w=>fold(label).includes(w))).map(([label,fn])=>link(label+' →',fn)).join('')
  if(query15==='lviv')text+='<small>Lviv · Львів</small><p>Lemberg (German) · Lwów (Polish) · Lvov (Russian) · Lemberik (Yiddish). These names refer to the same city.</p><a href="https://cdp.jewishgen.org/eastern-europe/ukraine/lvov" target="_blank" rel="noopener">JewishGen · names ↗</a>'
  else if(aka15[Object.keys(aka15).find(n=>fold(n)===query15)])text+='<small>'+routeName15(Object.keys(aka15).find(n=>fold(n)===query15))+'</small>'
@@ -2223,7 +2262,7 @@ function saveState(){
 }
 function remember(push=false){
  if(restoring||!$('main').children.length)return
- if(['lab','walk','snap','net','audit','tour','tree','formation','cross','places'].includes(pageMode)){
+ if(['lab','walk','snap','net','audit','tour','tree','formation','cross','places','dates','speech'].includes(pageMode)){
  if(location.hash!==route6||history.state?.top91!==scrollY)history[push&&location.hash!==route6?'pushState':'replaceState']({top91:scrollY},'',route6)
  save11();return
  }
@@ -2239,7 +2278,7 @@ function restore(){
 function restoreBody11(){
  if(location.hash==='#visual-key'){restoring=true;explore(1492);restoring=false;traceGuide();return}
  if(location.hash==='#investigations'){restoring=true;indexPage(2);restoring=false;catalog12();return}
- if(restore18()||restore17()||restore11())return
+ if(restore21()||restore18()||restore17()||restore11())return
  if(restore92()||restore9()||restore8())return
  let u=location.hash.match(/^#genetics(?:\/(rank|matrix|models|ancient)\/(\d+)\/(\d+)\/([01])\/([012]))?$/),v=location.hash.match(/^#paths(?:\/(\d+)\/(\d+))?$/)
  if(u||v){
@@ -2356,7 +2395,7 @@ return '<p class=opening>'+questions[idx]+'</p>'+link('Open genetics explorer �
 function studyLimit(i){return '<div class=note><h3>Limits of inference</h3>'+(i===2?'Historical accounts describe communities and institutions. They cannot assign ancestry to individual families.':'A sample represents the individuals studied. It cannot define a community or determine cultural affiliation. ')+(i>=13?'Admixture means ancestors from different populations had children together. The estimated timing depends on which populations researchers use for comparison.':'')+' '+link('Terms & methods','help()')+'</div>'}
 function indiaStory(pairMode){
  let ids=pairMode?[idx,second]:[30,31],cols=(a,b)=>ids.map(i=>'<div>'+(i===30?a:b)+'</div>').join('')
- return '<section class=india><h2>Two coasts of western India</h2>'+(pairMode?'<p>Long shared DNA segments suggest possible recent contact between the two coasts. Shared ancestry also contributes.</p>'+go6('What connects the two communities? ↓','document.getElementById(&quot;relation15&quot;).scrollIntoView()'):'')+'<canvas class=locator width=1100 height=390 role=img aria-label="The Konkan coast lies north of the Malabar coast on the Arabian Sea."></canvas><div class=duo>'+cols('<h3>Bene Israel</h3>Konkan · Marathi','<h3>Cochin Jews</h3>Malabar · Judeo-Malayalam')+'<div class=cap>Recorded presence</div>'+cols('Settlement dates remain uncertain. In the 18th and 19th centuries families moved from coastal villages to Bombay.','Copper plates from around 1000 record privileges for Joseph Rabban. New arrivals joined established congregations in the 16th century.')+'<div class=cap>Genome-wide samples · Waldman and colleagues</div>'+cols(link('18 participants →','visit(1,13)'),link('21 participants →','visit(1,14)'))+'</div><h3>When did ancestors mix?</h3><p>ALDER uses patterns of inherited DNA to estimate how many generations passed since populations mixed. Each bar spans estimates using different reference groups.</p><div class=timebars>'+ids.map((i,j)=>'<div class=bar><b>'+P[i].community+'</b> '+(i===30?'33–19':'22–13')+' generations ago</div><div class=axis><i style="background:'+pair16[j]+';left:'+(i===30?'5.714%;width:40%':'37.143%;width:25.714%')+'"></i></div>').join('')+'<div class=ticks><b>35</b><b>30</b><b>25</b><b>20</b><b>15</b><b>10</b><b>5</b><b>0</b></div><div class=bar><span>Older</span>Sampling</div></div><p>The hatched overlap covers 22–19 generations ago. The ranges describe variation between models. They give neither confidence intervals nor the duration of migration.</p><details><summary>Reference groups and modeled ancestry</summary><p>GLOBETROTTER assigned 55% to Indian and 45% to Jewish reference populations for the Bene Israel sample. The Cochin study reported 79% and 21% respectively. Each estimate depends on its reference populations. They cannot measure cultural identity.</p><p>The model matches stretches of DNA to combinations of sampled groups. For Bene Israel, the Jewish component drew chiefly on Greek, Yemenite and other Middle Eastern Jewish groups. The Indian component favored groups with higher Ancestral South Indian ancestry. The authors caution that some Indian ancestry may be assigned to the Jewish component. In the Cochin model, Yemenite Jews account for about 49% of the Jewish component, with Greek and Moroccan Jews together accounting for about 33% of that component. Those fractions refer to one part of the model, not the whole genome.</p></details>'+(!pairMode?india15():'')+'<p class=note>Both samples show ancestry shared with Indian and Jewish populations. Kerala’s documentary record predates the modeled contact. Neither estimate establishes when a community began or whether the same journeys connected the two coasts.</p>'+(!pairMode?link('Compare full profiles →','compareIndia()'):'')+link('View movements →','indiaFilm()')+$('illustrations').content.querySelector('#indiaPanel p.sub').outerHTML+'</section>'
+ return '<section class=india><h2>Two coasts of western India</h2><div class=actions18><button onclick="go20(6)">Compare ancestry dates →</button><button onclick="go21(16,17,1850)">Marathi and Jewish Malayalam →</button></div>'+(pairMode?'<p>Long shared DNA segments suggest possible recent contact between the two coasts. Shared ancestry also contributes.</p>'+go6('What connects the two communities? ↓','document.getElementById(&quot;relation15&quot;).scrollIntoView()'):'')+'<canvas class=locator width=1100 height=390 role=img aria-label="The Konkan coast lies north of the Malabar coast on the Arabian Sea."></canvas><div class=duo>'+cols('<h3>Bene Israel</h3>Konkan · Marathi','<h3>Cochin Jews</h3>Malabar · Judeo-Malayalam')+'<div class=cap>Recorded presence</div>'+cols('Settlement dates remain uncertain. In the 18th and 19th centuries families moved from coastal villages to Bombay.','Copper plates from around 1000 record privileges for Joseph Rabban. New arrivals joined established congregations in the 16th century.')+'<div class=cap>Genome-wide samples · Waldman and colleagues</div>'+cols(link('18 participants →','visit(1,13)'),link('21 participants →','visit(1,14)'))+'</div><h3>When did ancestors mix?</h3><p>ALDER uses patterns of inherited DNA to estimate how many generations passed since populations mixed. Each bar spans estimates using different reference groups.</p><div class=timebars>'+ids.map((i,j)=>'<div class=bar><b>'+P[i].community+'</b> '+(i===30?'33–19':'22–13')+' generations ago</div><div class=axis><i style="background:'+pair16[j]+';left:'+(i===30?'5.714%;width:40%':'37.143%;width:25.714%')+'"></i></div>').join('')+'<div class=ticks><b>35</b><b>30</b><b>25</b><b>20</b><b>15</b><b>10</b><b>5</b><b>0</b></div><div class=bar><span>Older</span>Sampling</div></div><p>The hatched overlap covers 22–19 generations ago. The ranges describe variation between models. They give neither confidence intervals nor the duration of migration.</p><details><summary>Reference groups and modeled ancestry</summary><p>GLOBETROTTER assigned 55% to Indian and 45% to Jewish reference populations for the Bene Israel sample. The Cochin study reported 79% and 21% respectively. Each estimate depends on its reference populations. They cannot measure cultural identity.</p><p>The model matches stretches of DNA to combinations of sampled groups. For Bene Israel, the Jewish component drew chiefly on Greek, Yemenite and other Middle Eastern Jewish groups. The Indian component favored groups with higher Ancestral South Indian ancestry. The authors caution that some Indian ancestry may be assigned to the Jewish component. In the Cochin model, Yemenite Jews account for about 49% of the Jewish component, with Greek and Moroccan Jews together accounting for about 33% of that component. Those fractions refer to one part of the model, not the whole genome.</p></details>'+(!pairMode?india15():'')+'<p class=note>Both samples show ancestry shared with Indian and Jewish populations. Kerala’s documentary record predates the modeled contact. Neither estimate establishes when a community began or whether the same journeys connected the two coasts.</p>'+(!pairMode?link('Compare full profiles →','compareIndia()'):'')+link('View movements →','indiaFilm()')+$('illustrations').content.querySelector('#indiaPanel p.sub').outerHTML+'</section>'
 }
 function drawIndia(c){
  let t=c.getContext('2d'),u=c.clientWidth||360,v=215;c.width=u*2;c.height=v*2;t.scale(2,2);t.fillStyle='#dfebef';t.fillRect(0,0,u,v);t.save();t.translate(u/2-75*13,14*13+v/2);t.scale(13,13);t.fillStyle='#e7e5dc';t.fill(land,'evenodd');t.strokeStyle='#889699';t.lineWidth=.07;t.stroke(land);t.restore()
@@ -2384,7 +2423,7 @@ function labelStops(){
 function explore(t=when){
  startPage('home');document.title='Parallel histories · Jewish Histories'
  $('main').innerHTML=`<div class="moment"><div><small>Parallel histories</small><h1>At the same time</h1><button class=jumpTracks onclick="document.querySelector('.tracks').scrollIntoView()">Parallel chronology ↓</button></div><p id=observation></p><div class=dateLine><button id=earlier onclick="jumpPeriod(-1)">−</button><button id=bigYear onclick="editYear()" aria-label="Enter a year"></button><button id=later onclick="jumpPeriod(1)">+</button><select id=moments aria-label="Jump to a historical moment" onchange="if(this.value)parallelAt(+this.value)"><option value="">Jump to a period</option>${moments.map(([d,t])=>'<option value="'+d+'">'+printYear(d)+' · '+t+'</option>').join('')}</select></div></div>
- <div class=tools16><div class=short8><button onclick="tour92()">Guided tour →</button><button onclick="enter17()">Formation →</button><button onclick="net8(thread11.i)">Network →</button><button onclick="section18(when)">Chronology →</button><button onclick="directory19()">Places →</button><button onclick="snap8(when)">Snapshots →</button><button onclick="audit9(thread11.i)">Evidence →</button></div><details class=options15><summary>Map layers &amp; routes</summary><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div>
+ <div class=tools16><div class=short8><button onclick="tour92()">Guided tour →</button><button onclick="enter17()">Formation →</button><button onclick="net8(thread11.i)">Network →</button><button onclick="section18(when)">Chronology →</button><button onclick="directory19()">Places →</button><button onclick="go20()">Evidence dates →</button><button onclick="go21()">Languages →</button><button onclick="snap8(when)">Snapshots →</button><button onclick="audit9(thread11.i)">Evidence →</button></div><details class=options15><summary>Map layers &amp; routes</summary><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div>
  <div class=opFilter><label><input type=checkbox id=incOrigins ${includeOrigins?'checked':''} onchange="toggleOrigins(this.checked)">Formation histories</label><select id=traceThis aria-label="Trace a formation history in this period" onchange="selectOriginHere(this.value)"></select><button onclick="traceGuide()">Route key ⓘ</button></div></details></div><div class=mobileDate id=live></div>
  <div class=work><div class=geoPanel><div class=glass><canvas id=cv tabindex=0 aria-label="Historical map. Pan with the arrow keys and zoom with plus and minus. Use Places below for a text list."></canvas><div class=controls>${icon('globe','World view','fit(true)')+'<button class=fit91 onclick="fit()">Fit events</button>'+icon('minus','Zoom out','zoom(.67)')+icon('plus','Zoom in','zoom(1.5)')}</div><div id=pin class=pin></div></div><div class=key><label><input type=checkbox id=pol onchange="borders=this.checked;draw();politicalNote()"> Borders</label><button onclick="showKey()" id=politics></button><button id=reset hidden></button><button onclick="placesDialog()">Places <span id=nPlaces></span> →</button></div></div>
  <section class=reader><div class=readerHead><select id=area aria-label="Select region" onchange="chooseArea(+this.value)"><option value=-1>All regions</option>${areas.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('')}</select><button onclick="pinMenu()">+ Pin</button></div><div id=read tabindex=0></div></section></div>
@@ -2793,7 +2832,7 @@ function shell8(type,url,name,content,push){
  $('main').innerHTML='<section class="reader6 edition8">'+content+'</section>'
  if(restoring||!same||push)window.scrollTo(0,0)
  else if(old)$(old)?.focus({preventScroll:true})
- remember(['formation','cross','places'].includes(type)||!same||push)
+ remember(['formation','cross','places','dates','speech'].includes(type)||!same||push)
 }
 function top8(net){
  return '<div class=utility6>'+go6('← Explore','explore()')+(net?go6('World snapshots →','snap8(when)'):go6('Migration network →','net8()'))+'</div>'
@@ -3180,7 +3219,7 @@ function save11(){
  if(pageMode==='tour'||!location.hash||$('modal').open)return
  let c={...thread11}
  try{if(JSON.stringify(history.state?.context11)!==JSON.stringify(c))history.replaceState({...history.state,context11:c},'',location.href)}catch{}
- let name=({home:'Map',cross:'Parallel chronology',places:'Place history',formation:view17?.hub!=null&&!$('hub17')?.hidden?'Place connections · '+hubs8[view17.hub]:'Formation network',tree:'Lineages · '+perspectives11[c.mode],lab:'Genetics · '+current6,net:'Network',snap:'World snapshots',walk:'Connected history',audit:'Evidence',article:sets[tab]?.[idx]?title(tab,idx):'Profile',index:names[tab],essay:papers[essayId]?.title,collection:'Historical accounts'})[pageMode]||'Atlas'
+ let name=({home:'Map',dates:'Evidence dates',speech:'Languages',cross:'Parallel chronology',places:'Place history',formation:view17?.hub!=null&&!$('hub17')?.hidden?'Place connections · '+hubs8[view17.hub]:'Formation network',tree:'Lineages · '+perspectives11[c.mode],lab:'Genetics · '+current6,net:'Network',snap:'World snapshots',walk:'Connected history',audit:'Evidence',article:sets[tab]?.[idx]?title(tab,idx):'Profile',index:names[tab],essay:papers[essayId]?.title,collection:'Historical accounts'})[pageMode]||'Atlas'
  let label=[name,P[c.i]?.community,c.place,printYear(c.t)].filter((s,j,a)=>s&&a.indexOf(s)===j).join(' · ')
  let last=trail11[0]
  if(last?.url===location.hash&&last.label===label)return
@@ -3673,7 +3712,7 @@ const selected18=(a,b)=>a===b?' selected':''
 let state18=null,marks18=[]
 function open19(i,t=when,mode=0){
  if(!sites19[i])return
- const v=['cross','places'].includes(pageMode)?state18:null
+ const v=['cross','places','speech'].includes(pageMode)?state18:null
  section18(t,v?.z??2,v?.r??-1,v?.d??0,i,mode,true)
 }
 function step18(dir){
@@ -3747,7 +3786,7 @@ function timeline18(rows){
 function map18(){return '<div class=map18><canvas id=mini18 aria-label="Historical setting. Choose a numbered place below."></canvas><div id=legend18></div><p class=fine18>Approximate political boundaries · '+dateText(state18.t)+' · '+button18('Full map →','full18()')+'</p></div>'}
 function full18(){
  let {t,i,r}=state18
- areaPick=i<0?r:-1;placeName=sites19[i]||'';traceTarget=focusId=-1;includeOrigins=true;explore(t)
+ if(pageMode==='speech')lens=2;areaPick=i<0?r:-1;placeName=sites19[i]||'';traceTarget=focusId=-1;includeOrigins=true;explore(t)
 }
 function draw18(){
  let c=$('mini18');if(!c||!c.clientWidth)return
@@ -3810,7 +3849,7 @@ function cross18(){
  <div class="filters18"><label>Region<select onchange="change18({r:+this.value})"><option value="-1">All regions</option>${opts8(areas,r)}</select></label>
  <label>Subject<select onchange="change18({d:+this.value})">${opts8(dims18,d)}</select></label>
  <label>Time scale<select onchange="change18({z:+this.value})">${opts8(['Full history','500 years','100 years','25 years','One year'],z)}</select></label></div>
- <div class="columns18"><section><div class=title18><h2>${themed?areas[r]:'Across nine regions'}</h2>${themed?button18('All regions ↑','change18({r:-1})'):''}</div>
+ ${d===3?'<div class=actions18>'+button18('Compare two languages →','go21(1,6,'+t+')')+'</div>':''}<div class="columns18"><section><div class=title18><h2>${themed?areas[r]:'Across nine regions'}</h2>${themed?button18('All regions ↑','change18({r:-1})'):''}</div>
  <p class=fine18>${themed?'Select a subject to filter the accounts. Rows can share records.':'Choose a region to compare subjects on the same time scale.'}${z===4?'':' Drag the year marker to change the date.'}${d===2||themed?' Political matches use the boundaries at the selected year.':''}</p>
  ${timeline18(bands)}
  </section><section><small>Selected places · ${dateText(t)}</small>${marks18.length?map18():'<p>No locations match this year and selection.</p>'}
@@ -3872,7 +3911,7 @@ function profile19(){
  <p class=fine18>${list.length} linked ${list.length===1?'entry':'entries'} · ${here.length} covering this year. Names are selected historical conventions. Several names could coexist.</p>
  ${lang.length||cult.length?'<p class=fine18>Across periods · '+unique18([...lang,...cult]).join(' · ')+'</p>':''}</section>
  <section><small>Political setting · ${dateText(t)}</small><h3>${pol.map(escapeText).join(' / ')||'Boundary unavailable'}</h3>${map18()}</section></div>
- <div class="nav19">${['History','Movements','Communities','Political rule'].map((label,j)=>tab18(label,'change18({m:'+j+'})',j===m)).join('')}</div>
+ <div class=actions18>${links20(n)}${langLinks21(n)}</div><div class="nav19">${['History','Movements','Communities','Political rule'].map((label,j)=>tab18(label,'change18({m:'+j+'})',j===m)).join('')}</div>
  <div class="body19">${body}</div>`
 }
 function directory19(){
@@ -3882,6 +3921,123 @@ function directory19(){
 function filterPlaces19(value){
  const term=fold(value)
  $('dir19').innerHTML=sites19.filter(n=>[n,now13[n],name13(n,when),...(aka15[n]||[])].some(x=>x&&fold(x).includes(term))).map(n=>placeBtn19(n,when,routeName15(n))).join('')||'<p>No matching place. Try a shorter spelling.</p>'
+}
+
+const cases20=[
+['kaifeng','Kaifeng',29,'A synagogue remembered in stone','Inscription',1163,'1163','The congregation attributed its synagogue’s construction to this year.',1489,'1489','The congregation erected a stone that looked back 326 years.','The inscription directly attests to what people chose to commemorate in 1489. The earlier building date comes through that later account.','Compare accounts of the community’s origins. Neither the building date nor the language of ritual texts supplies an itinerary.'],
+['elephantine','Elephantine',1,'A letter after the destruction','Petition',-410,'410 BCE','The writers say their temple was destroyed.',-407,'407 BCE','The community appealed to the governor of Judah for permission to rebuild.','An Aramaic petition preserves a community’s description of events three years earlier. Its authors wanted an official decision.','The request reveals the writers’ priorities. It cannot by itself establish what happened to the building afterward.','Posen Library · Petition for rebuilding','https://www.posenlibrary.com/entry/request-about-rebuilding-elephantine-temple'],
+['persian','Dandan Uiliq',7,'A Persian letter in Hebrew script','Manuscript',780,'Late 8th century','A writer used Persian for correspondence.',780,'Late 8th century','The letter itself survives. Scholars use its paper to help date it.','The words and the characters answer different questions. A reader can identify Persian even when the alphabet is Hebrew.','The findspot locates the surviving letter. It cannot establish the size or origin of a settled community.'],
+['worms','Worms',14,'Two languages in one book','Manuscript',1272,'1272–73','A blessing addressed the person carrying a prayer book to the synagogue.',1272,'1272–73','A Yiddish line survives within the Hebrew festival prayer book.','The object preserves a vernacular alongside a liturgical language. Both were useful to the people who handled this volume.','An early written example gives a point by which a language was in use. Spoken use could go back much further.'],
+['norwich','Norwich',13,'A well and a possible historical link','Ancient DNA',1190,'1190 · possible link','A documented attack on Norwich’s Jews offers one possible context for the deaths.',2022,'2022','Brace and colleagues published results for six people from the well.','The remains came to light in 2004. Revised radiocarbon dating is compatible with the attack. Four of the six people were close relatives.','The genetic affinities and date range cannot identify the precise circumstances of death. York’s attack belongs to a separate local history.','Brace et al. · Current Biology','https://pubmed.ncbi.nlm.nih.gov/36044903/'],
+['erfurt','Erfurt',16,'Whose past does a cemetery preserve?','Ancient DNA',1350,'14th century','The burials preserve a sample of a medieval Jewish community.',2022,'2022','Waldman and colleagues published genome-wide data for 33 individuals.','Variation in ancestry within the cemetery coexisted with evidence of an earlier population bottleneck. The study places that reduction before these people lived.','The burial dates, earlier demographic change and modern publication are distinct. The sample cannot establish later regional identities or a particular route to Germany.','Waldman et al. · Cell','https://pubmed.ncbi.nlm.nih.gov/36455558/'],
+['bene-israel','Konkan',null,'Bene Israel and the timing of admixture','Population model',null,'19–33 generations earlier','Researchers estimated when ancestry from two broad source populations mixed.',2016,'2016','Waldman and colleagues reported results from 18 Bene Israel participants.','The researchers compared genetic patterns in the sample with those in Jewish and South Asian reference groups. The model estimates the time since mixing.','Some families could have arrived long before mixing. The model cannot identify the first ship, port or founding family.','Waldman et al. · PLOS ONE','https://pubmed.ncbi.nlm.nih.gov/27010569/',30],
+['cochin','Kochi',null,'Cochin and a later contribution','Population model',null,'13–22 generations earlier','The model identifies a relatively recent contribution of Jewish ancestry.',2016,'2016','Waldman and colleagues published their analysis of Cochin Jews.','Compare the estimate with the copper plates associated with Joseph Rabban on the Malabar Coast. A record of privileges and an estimate of gene flow describe different developments.','Kinship with reference populations does not reconstruct a specific voyage. The estimate cannot date the beginning of Jewish life in Kerala.','Waldman et al. · Human Genetics','https://pubmed.ncbi.nlm.nih.gov/27377974/',31],
+['warsaw','Warsaw',null,'An archive hidden underground','Archive',1942,'August 1942','Members of Oneg Shabbat buried ten boxes of documentation in the Warsaw ghetto.',1946,'September 1946','Searchers recovered the first cache. A second came to light in 1950.','Writers gathered accounts of life under occupation as events unfolded. The recovery date tells us when later readers could access this part of the collection.','The documents have individual dates. Their burial and recovery cannot stand in for the dates of everything they describe. A final cache remains missing.','United States Holocaust Memorial Museum · Oneg Shabbat','https://encyclopedia.ushmm.org/content/en/article/the-oneg-shabbat-archive']
+]
+function cite20(label,url){return '<a href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a>'}
+function go20(i=0){
+ const [slug,n,j,title,type,t,first,a,u,last,b,read,limit,author,url,profile]=cases20[i]
+ const year=t??u
+ when=year;choose11(profile??-1,year,-1,n)
+ const mapdate=(x,z)=>x===null?'':placeBtn19(n,x,'Explore '+n+' · '+dateText(x)+' →')
+ const placeLabel=k=>k===6?'Bene Israel · Konkan':k===7?'Cochin · Kochi':cases20[k][1]
+ const lanes=cases20.map(([s,p,k,h,y,l,f,,v,r],idx)=>'<button aria-pressed="'+(idx===i)+'" onclick="go20('+idx+')"><span>'+placeLabel(idx)+'<small>'+y+'</small></span><span>'+f+'</span><span>'+r+'</span></button>').join('')
+ const action=button18
+ const html=`<header class=head18><div><small>Historical evidence</small><h1>Two dates, one history</h1></div><label class=pick19>Choose a case<select onchange="go20(+this.value)">${opts8(cases20.map((c,k)=>placeLabel(k)+' · '+c[4]),i)}</select></label></header>
+ <div class=columns18><section><small>${n} · ${type}</small><h2>${title}</h2>
+ <div class=pair20><div><small>${t===null?'Estimated interval':'Historical setting'}</small><h3>${first}</h3><p>${a}</p></div><div><small>${t==null||type==='Ancient DNA'?'Study published':type==='Archive'?'First recovery':'Surviving record'}</small><h3>${last}</h3><p>${b}</p></div></div>
+ ${graph20(i)}<p>${read}</p><div class=limit20><small>What remains uncertain</small><p>${limit}</p></div>
+ <div class=actions18>${j!=null?action('Read the account →','essay('+j+')'):''}${profile!=null?action('Genetic evidence →','audit9('+profile+')'):''}
+ ${mapdate(t)}${u!==t&&t!=null&&u<2000?mapdate(u):''}${t==null?action('Compare '+(i===6?'Cochin':'Bene Israel')+' →','go20('+(i===6?7:6)+')'):''}
+ ${t==null?action('Compare Indian communities →','compareIndia()'):''}${i===7?action('Kerala copper plates →','essay(28)'):''}${langLinks21(n)}</div>
+ <details class=group18 open><summary>Sources</summary>${url?cite20(author,url):''}${j!=null?sources(papers[j].sources.filter(q=>bib[q][1]!==url)):''}</details>
+ </section><section><h2>Compare dates</h2><p class=fine18>Choose a row to read the evidence. Dates are CE unless marked BCE. Generations follow each study’s model.</p>
+ <div class=list20><div><b>Place</b><b>History</b><b>Record or study</b></div>${lanes}</div></section></div>`
+ shell8('dates','#evidence-dates/'+slug,n+' · Two dates','<div id=world18>'+html+'</div>',true)
+}
+function graph20(i){
+ const [slug,n,j,title,type,t,,a,u]=cases20[i]
+ if(t==null)return '<div class=graph20><small>Estimated generations before sampling</small><div class=title18><span>35 earlier</span><span>Present</span></div>'+[[6,'Bene Israel',33,19],[7,'Cochin',22,13]].map(([k,label,from,to])=>'<button aria-pressed="'+(i===k)+'" onclick="go20('+k+')">'+label+' · '+to+'–'+from+'<span><i style="left:'+100*(35-from)/35+'%;width:'+100*(from-to)/35+'%"></i></span></button>').join('')+'<p class=fine18>Overlapping model estimates allow different histories. A generation has no fixed length in calendar years.</p></div>'
+ let points=({erfurt:[[1301,1400],[2022]],norwich:[[1190],[2004],[2022]],persian:[[750,800],[750,800]],worms:[[1272,1273],[1272,1273]]})[slug]||[[t],[u]]
+ let lo=points[0][0],hi=points.at(-1).at(-1),pct=x=>100*(tickYear(x)-tickYear(lo))/(tickYear(hi)-tickYear(lo))
+ const names=({norwich:['Possible link','Discovery','Publication'],erfurt:['Burials','Publication'],warsaw:['Burial','Recovery'],kaifeng:['Recalled date','Stone erected'],elephantine:['Destruction','Petition']})[slug]||['Language use','Manuscript']
+ return '<div class=graph20><div class=title18><span>'+dateText(lo)+'</span><span>'+dateText(hi)+'</span></div>'+points.map(([x,y],p)=>'<div class=line20>'+names[p]+'<span><i style="left:'+pct(x)+'%;width:'+(y?pct(y)-pct(x):0)+'%"></i></span></div>').join('')+'<p class=fine18>'+(t===u?'Both rows refer to the same object. Bars show its dating window.':slug==='erfurt'?'The bar covers the burial century. The point marks publication.':slug==='norwich'?'The attack is a possible historical association. The two later points mark discovery and publication.':'The dates are '+(tickYear(u)-tickYear(t))+' calendar years apart.')+'</p></div>'
+}
+const lex21=[
+['Yiddish','Indo-European','Germanic','Hebrew letters carry a Germanic language with Hebrew, Aramaic and Slavic elements. Compare the blessing at Worms with later accounts of print and migration.','eastern-yiddish'],
+['Judeo-Spanish','Indo-European','Romance','Also called Judezmo or Ladino. Iberian speech took distinctive forms in eastern Mediterranean cities through contact with languages including Turkish and Greek.','judeo-spanish-judezmo-ladino'],
+['Hebrew','Afro-Asiatic','Semitic','A language of prayer, commentary and literature across regions. Look for the other languages writers chose to explain Hebrew words.'],
+['Aramaic','Afro-Asiatic','Semitic','Compare the administrative setting of Egypt with rabbinic texts in Galilee. The shared name covers many varieties and periods.','jewish-aramaic'],
+['Neo-Aramaic','Afro-Asiatic','Semitic','Jewish communities around Zakho used a modern Aramaic vernacular. Literary Aramaic in religious study had a different role.','jewish-aramaic'],
+['Arabic','Afro-Asiatic','Semitic','This broad label covers Arabic in regional life, scholarship and commerce. A record need not identify a specifically Jewish variety.','judeo-arabic'],
+['Judeo-Arabic','Afro-Asiatic','Semitic','Jewish varieties of Arabic differed across regions. Many writers used Hebrew letters, including in the correspondence preserved in Cairo.','judeo-arabic'],
+['Geʽez','Afro-Asiatic','Semitic','The highland records identify a language of prayer. Liturgical use alone tells us little about the language of conversation at home.','jewish-ethiopian'],
+['Old French','Indo-European','Romance','Rashi wrote French words in Hebrew characters. A gloss can reveal how readers spoke even when the surrounding text uses another language.','judeo-french'],
+['Spanish & Portuguese','Indo-European','Romance','A paired atlas label for two distinct languages in western Sephardic networks. A single entry does not demonstrate that every household used both.','judeo-spanish-judezmo-ladino'],
+['Persian','Indo-European','Iranian','Persian circulated well beyond the borders of modern Iran. Compare a broad language label with evidence for particular Jewish writing traditions.','judeo-persian'],
+['Judeo-Persian','Indo-European','Iranian','Persian written in Hebrew characters appears in correspondence as well as literature. A letter can travel farther than its author.','judeo-persian'],
+['Juhuri','Indo-European','Iranian','Also called Judeo-Tat. This Iranian language of Mountain Jews is distinct from Georgian and the Turkic languages of neighboring communities.','judeo-tat-juhuri'],
+['Bukhori','Indo-European','Iranian','Bukharian or Judeo-Tajik belongs to the Persian language group. Different writing systems have served speakers in Central Asia and abroad.','high-holidays'],
+['Greek','Indo-European','Hellenic','Greek translation made scripture accessible to Greek readers in Alexandria. Translation attests to a readership without establishing ancestry.','judeo-greek'],
+['Judeo-Greek','Indo-European','Hellenic','Often called Yevanic, this label describes Greek used by Jewish communities including Romaniotes. Greek and Judeo-Spanish histories overlap in the region.','judeo-greek'],
+['Marathi','Indo-European','Indo-Aryan','Marathi connects Bene Israel to western India. Shared local speech cannot establish when particular ancestors arrived.','jewish-marathi'],
+['Judeo-Malayalam','Dravidian','South Dravidian','Jewish Malayalam in Kerala includes Hebrew vocabulary alongside older local features. Compare the language of neighboring communities with the language of ritual.','jewish-malayalam'],
+['Karaim','Turkic','Kipchak','Karaim is a Turkic language associated with certain Karaite communities. A religious affiliation alone cannot identify a person’s language.','karaim'],
+['Russian','Indo-European','Slavic','Russian appears here in the setting of Soviet and post-Soviet Jewish life. Its use can coexist with other inherited languages.']
+]
+const slug21=i=>lex21[i][0].toLowerCase().replace(/[^a-z]+/g,'-')
+const records21=lex21.map(([name])=>atlas18.filter(o=>o.lang.some(x=>x.split(' + ').some(y=>y.split(' · ')[0]===name))).sort((a,b)=>a.a-b.a))
+function langLinks21(n){
+ return lex21.map(([label],i)=>{let o=records21[i].find(q=>q.point===n);return o?button18(label+' →','go21('+i+',-1,'+o.at+')'):''}).join('')
+}
+function links20(n){return cases20.map((c,i)=>c[1]===n?button18('Compare dates · '+c[4],'go20('+i+')'):'').join('')}
+function go21(i=1,j=6,t=1492,top=true){
+ if(!lex21[i])i=0
+ if(!lex21[j]||i===j)j=-1
+ let ids=j===-1?[i]:[i,j],rows=ids.flatMap(k=>records21[k])
+ let years=unique18(rows.flatMap(o=>[o.a,o.at,o.b])).sort((a,b)=>a-b)
+ if(!Number.isInteger(t)||!t||t< -597||t>2024)t=records21[i][0].at
+ const live=rows.filter(o=>active18(o,t))
+ const issue=(k)=>lex21[k][0],pick=(k,side)=>'<label>'+side+'<select onchange="go21('+(side==='Language'?'+this.value,'+j+','+t:i+',+this.value,'+t)+')">'+(side==='Compare with'?'<option value="-1">One language</option>':'')+lex21.map(([l],x)=>'<option value="'+x+'" '+(x===k?'selected':'')+(side==='Compare with'&&x===i?' disabled':'')+'>'+l+'</option>').join('')+'</select></label>'
+ const jump=(year,label,reset=false)=>year?button18(label,'go21('+i+','+j+','+year+','+reset+')'):'<button disabled>'+label+'</button>'
+ const next=years.find(y=>y>t),prev=years.findLast(y=>y<t)
+ const names=unique18(live.map(o=>o.point))
+ marks18=names;state18={t,i:-1,r:-1,d:3,z:2,m:0}
+ when=t;choose11(-1,t)
+ const family=ids.map((k,pos)=>{
+ let [label,fam,branch,desc,url]=lex21[k],peers=lex21.map((l,x)=>l[2]===branch&&x!==k?button18(l[0],'go21('+k+','+x+','+t+')'):'').join('')
+ return `<article class=lang21><small>${fam}　›　${branch}</small><h3>${label}</h3><p>${desc}</p>
+ ${peers?'<div class=actions18>Same branch '+peers+'</div>':''}${cite20('Jewish Language Project','https://www.jewishlanguages.org/'+(url||'about'))}</article>`
+ }).join('')
+ const lo=Math.min(t,...years),hi=Math.max(t,...years),pct=x=>(tickYear(x)-tickYear(lo))*100/(tickYear(hi)-tickYear(lo)||1)
+ const timeline=ids.map((k,pos)=>'<div class="track21"><b>'+issue(k)+'</b><div>'+records21[k].map(o=>'<i style="left:'+pct(o.a)+'%;width:'+ (pct(o.b)-pct(o.a))+'%"></i>').join('')+'<em style="left:'+pct(t)+'%"></em></div></div>').join('')
+ const lists=ids.map(k=>{let all=records21[k],active=all.filter(o=>active18(o,t)),spots=unique18(active.map(o=>o.point))
+ return '<section><h3>'+issue(k)+'</h3><div class=actions18>'+spots.map(n=>placeBtn19(n,t,(names.indexOf(n)+1)+' · '+name13(n,t))).join('')+'</div>'+(!active.length?'<p class=fine18>No record here for this year.</p>':'')+all.map(o=>'<article class="stop21 '+(active.includes(o)?'on21':'')+'">'+jump(o.at,o.label+' · '+o.point,true)+'<div>'+o.title+'</div>'+(active.includes(o)?'<p>'+o.desc+'</p><div class=actions18>'+placeBtn19(o.point,t,'Place history →')+(o.paper!=null?button18('Read essay →','essay('+o.paper+')'):button18('Chapter →','visit(2,'+o.chapter+')'))+links20(o.point)+'</div>':'')+'</article>').join('')+'</section>'}).join('')
+ const shared=j<0?[]:records21[i].filter(o=>records21[j].includes(o))
+ const tie=j<0?'':lex21[i][2]===lex21[j][2]?'Both labels belong to the '+lex21[i][2]+' branch.':lex21[i][1]===lex21[j][1]?'These languages belong to different branches of the '+lex21[i][1]+' family.':'These languages belong to different language families.'
+ const html=`<header class=head18><div><small>Linguistic history</small><h1>Languages across time</h1></div><div class=actions18>${pick(i,'Language')}${pick(j,'Compare with')}</div></header>
+ <div class=actions18>${button18('Worms · 1272','go21(0,2,1272)')}${button18('Mediterranean · 1492','go21(1,6,1492)')}${button18('India · 1850','go21(16,17,1850)')}${button18('Iranian languages · 1850','go21(12,13,1850)')}</div>
+ <div class=columns18><section><div class=clock18><div>${jump(prev,'‹ Earlier')}<strong>${dateText(t)}</strong>${jump(next,'Later ›')}</div>
+ <select aria-label="Jump to a language record" onchange="go21(${i},${j},+this.value,false)"><option disabled selected>Jump to a record</option>${unique18(rows).sort(byDate18).map(o=>'<option value="'+o.at+'">'+dateText(o.at)+' · '+o.point+'</option>').join('')}</select></div>
+ <div class=title18><span>${dateText(lo)}</span><span>${dateText(hi)}</span></div>
+ <input type=range id=range21 aria-label="Shared year" min="${tickYear(lo)}" max="${tickYear(hi)}" value="${tickYear(t)}" oninput="this.closest('section').querySelector('strong').textContent=dateText(fromTick(+this.value))" onchange="go21(${i},${j},fromTick(+this.value),false)">
+ ${timeline}<p class=fine18>Bars show the periods covered by atlas entries. The red line selects a year. Gaps reflect the limits of the records. A label can describe writing, prayer or everyday speech.</p>
+ <div class=spots21>${ids.map(k=>'<div><b>'+issue(k)+'</b><div class=actions18>'+(unique18(records21[k].filter(o=>active18(o,t)).map(o=>o.point)).map(n=>placeBtn19(n,t,(names.indexOf(n)+1)+' · '+name13(n,t))).join('')||'No entry this year')+'</div></div>').join('')}</div>
+ </section><section><small>Recorded places · ${dateText(t)}</small>${names.length?map18():'<p>No matching record. Choose an earlier or later entry to see its location.</p>'}${button18('Parallel chronology →','section18('+t+',2,-1,3)')}</section></div>
+ <h2>How the languages are related</h2><p class=accent18>${tie} ${shared.length?'The same record mentions both at '+unique18(shared.map(o=>o.point)).join(', ')+'.':''}</p><p class=fine18>Branches group languages by linguistic descent. Shared words can also reflect contact, trade or religious study. Neither identifies a speaker’s genetic ancestry.</p>
+ <div class=twins21>${family}</div><h2>Follow the records</h2><p class=fine18>Choose a period to see the account and its location on the map.</p><div class=twins21>${lists}</div>`
+ shell8('speech','#languages/'+slug21(i)+'/'+(j<0?'solo':slug21(j))+'/'+t,ids.map(issue).join(' & '),'<div id=world18>'+html+'</div>',top)
+ draw18()
+}
+function restore21(){
+ let [mode,a,b,t]=location.hash.slice(1).split('/')
+ if(!['languages','evidence-dates'].includes(mode))return false
+ restoring=true
+ try{if($('movie').open)$('movie').close()
+ if(mode==='languages')go21(a?Math.max(0,lex21.findIndex((_,i)=>slug21(i)===a)):1,b?lex21.findIndex((_,i)=>slug21(i)===b):6,t?+t:1492)
+ else go20(Math.max(0,cases20.findIndex(c=>c[0]===a)))
+ }finally{restoring=false}
+ return true
 }
 
 restore();loadPolities()
