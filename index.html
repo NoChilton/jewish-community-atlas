@@ -508,6 +508,42 @@ button,.mast button{font-variant-emoji:text}
 .choices92 button{width:100%}
 .short8{justify-content:space-between}
 }
+#context11:not([hidden]){display:flex;align-items:center;background:#e8efec;gap:12px;padding:0 max(15px,calc((100% - 1100px)/2));border-bottom:1px solid #c9d6d4}
+#context11 button{min-height:42px;color:#174742;font-size:14px;font-weight:600;padding:4px 0}
+#context11 button:first-child{margin-right:auto;min-width:0;text-align:left;overflow-wrap:anywhere}
+#context11 button+button{flex-shrink:0}
+#pick11,#question11{width:100%;font:16px system-ui;color:var(--ink);background:var(--paper);padding:10px;border:1px solid var(--line);margin:10px 0}
+.menu11,.split11{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.menu11 button{border-top:1px solid var(--line);padding:10px 0;min-height:44px;text-align:left}
+.reader6 #linePick{font:clamp(20px,3vw,34px) Georgia;border:none;padding:8px 0;margin:0 0 8px}
+.split11{gap:32px}
+.split11 h2{margin-top:6px}
+.trunk11{border-left:2px solid #74918b;padding-left:16px}
+.node11{margin-bottom:16px}
+.node11>button{display:block;width:100%;position:relative;padding:12px;background:#f0efe9}
+.node11>button:before{content:'';position:absolute;left:-23px;top:46%;width:12px;height:12px;background:#285e58;border-radius:50%}
+.node11>button[aria-pressed=true]{background:#dcebe6;box-shadow:inset 3px 0 var(--pine)}
+.twig11{border-left:2px solid var(--branch);margin-left:17px;padding:14px 0 6px 20px;position:relative}
+.twig11:before{content:'';position:absolute;left:-1px;top:28px;width:15px;border-top:2px solid var(--branch)}
+.twig11 small{color:var(--branch)}
+.twig11 button{padding:5px 0;min-height:36px}
+.twig11 p{font-size:15px;margin:0}
+.flow11{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.flow11 span{background:var(--wash);padding:6px;font-size:14px}
+@media(max-width:760px){.split11{display:block}.split11>div+div{margin-top:20px}#context11 button{font-size:13px}#context11{max-width:100%}.reader6:has(#linePick) .choice6{grid-template-columns:repeat(3,1fr)}}
+.era11{display:flex;gap:4px;margin:8px 0 16px}
+.reader6 .era11 button{position:relative;flex:1;min-width:0;font-size:13px;text-align:center;padding:16px 0 4px;line-height:1.2}
+.era11 button:before{content:'';position:absolute;top:6px;left:0;width:100%;border-top:2px solid #aabcb8}
+.era11 button:after{content:'';position:absolute;top:2px;left:calc(50% - 5px);width:10px;height:10px;background:#6e8882;border-radius:50%}
+.era11 button[aria-pressed=true]{background:var(--wash)}
+.era11 button[aria-pressed=true]:after{background:var(--rust)}
+#context11 button:first-child{font-size:13px}
+.reader6 .maplinks11{display:flex;justify-content:space-between;gap:8px}
+#context11 button:first-child:after{content:' ▾';white-space:nowrap}
+.flow11{justify-content:center}
+.flow11 span{position:relative;text-align:center;border-radius:3px}
+.flow11+small{margin-top:12px}
+@media(min-width:850px){.split11>div:first-child{position:sticky;top:calc(var(--top) + 10px);align-self:start}}
 </style><body><noscript>Enable JavaScript to explore the maps and timelines of the Jewish Community Atlas.</noscript><a href="#main" class=skip>Skip to content</a><header class=mast><div class=mastin><div class=brand id=brand></div><nav id=nav aria-label="Atlas sections"></nav><div class=tools id=tools></div></div></header>
 <div class=layout><aside><div class=bar><small id=dirName></small><small id=count></small></div><div class=search id=searchBox></div><div id=list class=directory></div></aside><main id=main tabindex=-1></main></div>
 <dialog id=modal><div class=bar><h2 id=dialogTitle></h2><button class=square aria-label="Close" onclick="$('modal').close()" id=close></button></div><div id=inside></div></dialog>
@@ -1566,7 +1602,7 @@ function searchAll(){
  if(!term){r.innerHTML='';return}
  let a=term.match(/^(\d{1,4})\s*(BCE|BC|CE|AD)?$/i),n=a?+a[1]*(/^b/i.test(a[2])?-1:1):0
  let text=n&&n>=-597&&n<=2024?btn('Show histories in '+dateText(n),'goYear('+n+')','globe','primary'):''
- const tools9=[['Guided tour · Start here','tour92()'],['Migration network','net8()'],['World snapshots','snap8(when)'],['Evidence and coverage','audit9()'],['Genetics explorer','lab()'],['Connected histories','journey()'],['Animation','parallel8();movieHere()'],['Parallel chronology','parallel8();document.querySelector(&quot;.tracks&quot;).scrollIntoView()']]
+ const tools9=[['Community lineages','line11()'],['Investigation trail','history11()'],['Guided tour · Start here','tour92()'],['Migration network','net8()'],['World snapshots','snap8(when)'],['Evidence and coverage','audit9()'],['Genetics explorer','lab()'],['Connected histories','journey()'],['Animation','parallel8();movieHere()'],['Parallel chronology','parallel8();document.querySelector(&quot;.tracks&quot;).scrollIntoView()']]
  if(!a&&term.length>=3)text+=tools9.filter(([label])=>words.every(w=>fold(label).includes(w))).map(([label,fn])=>link(label+' →',fn)).join('')
  const relevant=paperHits(term)
  const steps=origins.filter(o=>words.every(w=>fold(P[o.profile].community+' '+o.title+' '+where(o)+' '+o.desc).includes(w)))
@@ -1809,15 +1845,21 @@ function saveState(){
 }
 function remember(push=false){
  if(restoring||!$('main').children.length)return
- if(['lab','walk','snap','net','audit','tour'].includes(pageMode)){
+ if(['lab','walk','snap','net','audit','tour','tree'].includes(pageMode)){
  if(location.hash!==route6||history.state?.top91!==scrollY)history[push&&location.hash!==route6?'pushState':'replaceState']({top91:scrollY},'',route6)
- return
+ save11();return
  }
  let state=saveState(),url='#'+encodeURIComponent(JSON.stringify(state))
  try{history[push?'pushState':'replaceState'](state,'',url)}catch{}
+ save11()
 }
 history.scrollRestoration='manual'
 function restore(){
+ thread11=history.state?.context11||{i:-1,t:1492,n:-1,place:'',mode:0}
+ try{restoreBody11()}finally{save11()}
+}
+function restoreBody11(){
+ if(restore11())return
  if(restore92()||restore9()||restore8())return
  let u=location.hash.match(/^#genetics(?:\/(rank|matrix|models|ancient)\/(\d+)\/(\d+)\/([01])\/([012]))?$/),v=location.hash.match(/^#paths(?:\/(\d+)\/(\d+))?$/)
  if(u||v){
@@ -1962,7 +2004,7 @@ function labelStops(){
 function explore(t=when){
  startPage('home');document.title='Parallel histories · Jewish Histories'
  $('main').innerHTML=`<div class="moment"><div><small>Parallel histories</small><h1>At the same time</h1><button class=jumpTracks onclick="document.querySelector('.tracks').scrollIntoView()">Parallel chronology ↓</button></div><p id=observation></p><div class=dateLine><button id=earlier onclick="jumpPeriod(-1)">−</button><button id=bigYear onclick="editYear()" aria-label="Enter a year"></button><button id=later onclick="jumpPeriod(1)">+</button><select id=moments aria-label="Jump to a historical moment" onchange="if(this.value)parallelAt(+this.value)"><option value="">Jump to a period</option>${moments.map(([d,t])=>'<option value="'+d+'">'+printYear(d)+' · '+t+'</option>').join('')}</select></div></div>
- <div class=short8><button onclick="tour92()">Start here →</button><button onclick="net8()">Network →</button><button onclick="snap8(when)">Snapshots →</button><button onclick="audit9()">Evidence →</button></div><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
+ <div class=short8><button onclick="tour92()">Start here →</button><button onclick="net8(thread11.i)">Network →</button><button onclick="snap8(when)">Snapshots →</button><button onclick="audit9(thread11.i)">Evidence →</button></div><div class=paletteBar><label>Color by ${layerPicker('lens')}</label><span id=keyline></span><button id=keyOpen onclick="showLens()"></button></div><div class=mobileDate id=live></div>
  <div class=opFilter><label><input type=checkbox id=incOrigins ${includeOrigins?'checked':''} onchange="toggleOrigins(this.checked)">Formation histories</label><select id=traceThis aria-label="Trace a formation history in this period" onchange="selectOriginHere(this.value)"></select><button onclick="traceGuide()">Route key ⓘ</button></div>
  <div class=work><div class=geoPanel><div class=glass><canvas id=cv tabindex=0 aria-label="Historical map. Pan with the arrow keys and zoom with plus and minus. Use Places below for a text list."></canvas><div class=controls>${icon('globe','World view','fit(true)')+'<button class=fit91 onclick="fit()">Fit events</button>'+icon('minus','Zoom out','zoom(.67)')+icon('plus','Zoom in','zoom(1.5)')}</div><div id=pin class=pin></div></div><div class=key><label><input type=checkbox id=pol onchange="borders=this.checked;draw();politicalNote()"> Borders</label><button onclick="showKey()" id=politics></button><button id=reset hidden></button><button onclick="placesDialog()">Places <span id=nPlaces></span> →</button></div></div>
  <section class=reader><div class=readerHead><select id=area aria-label="Select region" onchange="chooseArea(+this.value)"><option value=-1>All regions</option>${areas.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('')}</select><button onclick="pinMenu()">+ Pin</button></div><div id=read tabindex=0></div></section></div>
@@ -2209,7 +2251,7 @@ function movieHere(){openFilm();seekFilm(tickYear(when));remember()}
 function resumeMovie(){let [s,t]=filmReturn;openFilm(s);seekFilm(t);remember()}
 function fromFilm(){includeOrigins=true;let n=fromTick(clock);stopFilm();$('movie').close();goYear(n)}
 $('movie').addEventListener('close',()=>remember())
-function help(){modal('Reader’s guide',`<button onclick="$('modal').close();tour92()">Start the guided tour →</button><br><button onclick="$('modal').close();audit9()">Evidence &amp; coverage →</button><h3>How communities formed</h3><p>Select a community and step through its formation map. Use Milestones to see the older event overview. In Explore, formation periods appear beside other histories. The dates on a formation map identify historical context and can predate the community name.</p><button onclick="traceGuide()">Read the route key →</button><h3>Reading the graphics</h3><p>In Explore, choose Parallel chronology. The blue rule marks the selected year. The color label names the category at that date. Open Jurisdictions below a multicolored political bar to read each mapped interval. Compare the rows vertically, or choose All periods in view for the wider regional pattern. Bar length represents time covered in the atlas. Neither the number of rows nor the width of a route measures population. Gaps can reflect missing records.</p><p>Compare uses the same time scale for both communities and keeps loosely dated accounts below the plot. The branching diagram organizes chapters by topic. Its horizontal spacing carries no measure of time, and its forks cannot establish genetic descent.</p><h3>Historical evidence</h3><p>In History, choose Historical evidence to browse 53 accounts. Each includes a source trail, a limit on interpretation and a link back to the map. Periods are reading windows. A mapped point can represent a wider area. Related profiles do not imply descent. Some publishers restrict full-text access.</p><h3>Parallel histories</h3><p>Tap the year to enter a date. The − and + beside it step through chapter reference years and named moments in chronological order. These are reading stops, not precise period boundaries. The Color by menu changes both the map and the chronology. Use ≡ to read a track as a list and open its entries. Use + beside a region to expand it, then pin communities. Arrows on the time slider step one year. Select a row name to keep the date, or select its track to change the date. Blank space indicates limited coverage.</p>${dateMethods}<p>A solid point or dark segment marks a recorded date or bounded interval. Bands show editorial reading periods. Gray signals missing classification. Dashed lines mark centuries and rings mark approximate years. The regional rows combine overlapping records. Simultaneity alone tells us nothing about causation.</p><h3>Reading the map</h3><p>Select a marker or use Places. Arrows trace schematic journeys. Dotted lines on chapter maps indicate contact. Forks in the branching chronology trace traditions. Regional markers are approximate. Drag to pan. Use + and − to zoom. Tap a territory to see its recorded period. A polygon’s period describes the geographic record and can be shorter than a state’s existence.</p><h3>Reading genetic studies</h3><p>Admixture is ancestry from populations that mixed. A founder effect is the lasting influence of a small ancestral group. A bottleneck is a sharp reduction in population size. Reference groups help a model estimate ancestry. They do not establish membership or identity.</p><p>Use Back to restore your reading position. A link fragment stores your selection and requires the same HTML file. Export saves the original research data. External source links require internet access.</p>${credit}${link('Full research notes','oldGuide()')}`)}
+function help(){modal('Reader’s guide',`<h3>Continue your investigation</h3><p>Choose a place or a community. Open its name above the page to switch perspectives. Lineages shows related records. Trail lets you save a question and revisit earlier views in this tab.</p><button onclick="$('modal').close();tour92()">Start the guided tour →</button><br><button onclick="$('modal').close();audit9()">Evidence &amp; coverage →</button><h3>How communities formed</h3><p>Select a community and step through its formation map. Use Milestones to see the older event overview. In Explore, formation periods appear beside other histories. The dates on a formation map identify historical context and can predate the community name.</p><button onclick="traceGuide()">Read the route key →</button><h3>Reading the graphics</h3><p>In Explore, choose Parallel chronology. The blue rule marks the selected year. The color label names the category at that date. Open Jurisdictions below a multicolored political bar to read each mapped interval. Compare the rows vertically, or choose All periods in view for the wider regional pattern. Bar length represents time covered in the atlas. Neither the number of rows nor the width of a route measures population. Gaps can reflect missing records.</p><p>Compare uses the same time scale for both communities and keeps loosely dated accounts below the plot. The branching diagram organizes chapters by topic. Its horizontal spacing carries no measure of time, and its forks cannot establish genetic descent.</p><h3>Historical evidence</h3><p>In History, choose Historical evidence to browse 53 accounts. Each includes a source trail, a limit on interpretation and a link back to the map. Periods are reading windows. A mapped point can represent a wider area. Related profiles do not imply descent. Some publishers restrict full-text access.</p><h3>Parallel histories</h3><p>Tap the year to enter a date. The − and + beside it step through chapter reference years and named moments in chronological order. These are reading stops, not precise period boundaries. The Color by menu changes both the map and the chronology. Use ≡ to read a track as a list and open its entries. Use + beside a region to expand it, then pin communities. Arrows on the time slider step one year. Select a row name to keep the date, or select its track to change the date. Blank space indicates limited coverage.</p>${dateMethods}<p>A solid point or dark segment marks a recorded date or bounded interval. Bands show editorial reading periods. Gray signals missing classification. Dashed lines mark centuries and rings mark approximate years. The regional rows combine overlapping records. Simultaneity alone tells us nothing about causation.</p><h3>Reading the map</h3><p>Select a marker or use Places. Arrows trace schematic journeys. Dotted lines on chapter maps indicate contact. Forks in the branching chronology trace traditions. Regional markers are approximate. Drag to pan. Use + and − to zoom. Tap a territory to see its recorded period. A polygon’s period describes the geographic record and can be shorter than a state’s existence.</p><h3>Reading genetic studies</h3><p>Admixture is ancestry from populations that mixed. A founder effect is the lasting influence of a small ancestral group. A bottleneck is a sharp reduction in population size. Reference groups help a model estimate ancestry. They do not establish membership or identity.</p><p>Use Back to restore your reading position. A link fragment stores your selection and requires the same HTML file. Export saves the original research data. External source links require internet access.</p>${credit}${link('Full research notes','oldGuide()')}`)}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('modal').open||$('movie').open)return;if(!$('globalHits').hidden)clearFind();else if(exploring)chooseArea(-1)})
 function syncSticky(){document.body.classList.toggle('scrolled',exploring&&window.scrollY>105)}
 addEventListener('scroll',syncSticky)
@@ -2270,7 +2312,7 @@ const sites6=[
 ]
 function draw6(){
  const cv=$('map6');if(!cv)return
- let ancient=pageMode==='lab',o=ancient?null:pageMode==='tour'?origins[tourKey92]:origins[walks[book6].ids[stop6]],points=ancient?sites6[site6][7]:nodesOf(o).map(n=>[n,...loc[n]])
+ let ancient=pageMode==='lab',o=ancient?null:pageMode==='tree'?origins[thread11.n]:pageMode==='tour'?origins[tourKey92]:origins[walks[book6].ids[stop6]],points=ancient?sites6[site6][7]:nodesOf(o).map(n=>[n,...loc[n]])
  let w=cv.clientWidth,h=cv.clientHeight,g=cv.getContext('2d')
  cv.width=w*2;cv.height=h*2;g.scale(2,2)
  let xs=points.map(q=>q[1]),ys=points.map(q=>q[2])
@@ -2364,7 +2406,7 @@ const shot8={t:1492,regs:[],list:[],mode:0}
 const opts8=(list,index)=>list.map((l,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+escapeText(l)+'</option>').join('')
 function shell8(type,url,name,content,push){
  const same=pageMode===type,old=document.activeElement?.id
- if(!same){tab=type==='tour'?0:type==='net'||type==='audit'?0:2;startPage(type);document.body.className='index'}
+ if(!same){tab=type==='tree'||type==='tour'?0:type==='net'||type==='audit'?0:2;startPage(type);document.body.className='index'}
  route6=url;document.title=name+' · Jewish Histories'
  $('main').innerHTML='<section class="reader6 edition8">'+content+'</section>'
  if(restoring||!same||push)window.scrollTo(0,0)
@@ -2709,6 +2751,154 @@ function restore92(){
  for(let n of ['modal','movie'])if($(n).open)$(n).close()
  tour92(+m[1]||0,+m[2]||0,+m[3]||0)
  restoring=false;scrollTo(0,0);return true
+}
+
+let thread11={i:-1,t:1492,n:-1,place:'',mode:0},trail11=[],question11='',busy11=false
+try{trail11=JSON.parse(sessionStorage.getItem('atlasTrail')||'[]');question11=sessionStorage.getItem('atlasQuestion')||''}catch{}
+const bar11=document.createElement('div')
+bar11.id='context11';$('main').before(bar11)
+const title11=i=>P[i]?.community||'All communities'
+const perspectives11=['Formation','Genetics','Culture']
+function choose11(i,t,n=-1,place=''){
+ let o=origins[n]
+ if(!o||o.profile!==i||t<o.a||t>o.b)o=strandsOfSafe11(i).find(e=>e.a<=t&&t<=e.b&&(!place||nodesOf(e).includes(place)))
+ thread11={i,t,n:o?.key??-1,place:place||o?.edges[0].nodes.at(-1)||'',mode:thread11.mode}
+}
+function strandsOfSafe11(i){return P[i]?strandsOf(i):[]}
+function sync11(){
+ if(busy11||$('modal').open)return
+ let c=thread11
+ if(pageMode==='article'&&!tab&&second<0){
+ let o=strandsOf(idx)[stage]
+ choose11(idx,year,o?.key,P[idx].events[selected]?.places.at(-1))
+ }else if(pageMode==='home'){
+ let i=focusId
+ if(placeName){
+ let ids=[...new Set(allResults.filter(current).map(q=>q.profile).filter(j=>P[j]))]
+ i=ids.includes(c.i)?c.i:ids.length===1?ids[0]:-1
+ }
+ choose11(i,when,traceTarget,placeName||((i===c.i&&i>=0)?c.place:''))
+ }else if(pageMode==='walk'){
+ let o=origins[walks[book6].ids[stop6]];choose11(o.profile,o.at,o.key)
+ }else if(pageMode==='snap'&&c.t!==when)choose11(c.i,when,-1,c.place)
+ else if(pageMode==='net'||pageMode==='audit'){
+ let i=pageMode==='net'?network8.i:view9.id
+ if(i>=0&&i!==c.i)choose11(i,c.t)
+ }
+}
+function drawBar11(){
+ let {i,t,place}=thread11
+ bar11.hidden=pageMode==='tour'
+ if(bar11.hidden)return
+ let label=[P[i]?.community,place,printYear(t)].filter(Boolean).join(' · ')
+ let html=go6(escapeText(label),'menu11()')+go6('Lineages','line11()')+go6('Trail','history11()')
+ if(bar11.innerHTML!==html&&bar11.dataset.html!==html){bar11.innerHTML=html;bar11.dataset.html=html}
+}
+function save11(){
+ sync11();drawBar11()
+ if(pageMode==='tour'||!location.hash||$('modal').open)return
+ let c={...thread11}
+ try{if(JSON.stringify(history.state?.context11)!==JSON.stringify(c))history.replaceState({...history.state,context11:c},'',location.href)}catch{}
+ let name=({home:'Map',tree:'Lineages · '+perspectives11[c.mode],lab:'Genetics · '+current6,net:'Network',snap:'World snapshots',walk:'Connected history',audit:'Evidence',article:sets[tab]?.[idx]?title(tab,idx):'Profile',index:names[tab],essay:papers[essayId]?.title,collection:'Historical accounts'})[pageMode]||'Atlas'
+ let label=[name,P[c.i]?.community,c.place,printYear(c.t)].filter((s,j,a)=>s&&a.indexOf(s)===j).join(' · ')
+ let last=trail11[0]
+ if(last?.url===location.hash&&last.label===label)return
+ if(last?.label===label)trail11.shift()
+ trail11.unshift({label,url:location.hash,c});trail11.length=Math.min(40,trail11.length)
+ try{sessionStorage.setItem('atlasTrail',JSON.stringify(trail11))}catch{}
+}
+function history11(){
+ modal('Investigation trail','<p>Reopen a view from this tab. Your question stays in this tab and is left out of shared links.</p><label>What are you investigating?<input id=question11 type=text maxlength=180 placeholder="Which communities lived here earlier?" value="'+escapeText(question11)+'"></label>'+go6('Save question','setQuestion11()')+'<div class=directory>'+trail11.map((a,j)=>go6((j===0?'Current · ':'')+escapeText(a.label),'revisit11('+j+')')).join('')+'</div>'+go6('Clear trail and question','clear11()'))
+}
+function setQuestion11(){
+ question11=$('question11').value.trim()
+ try{sessionStorage.setItem('atlasQuestion',question11)}catch{}
+ $('modal').close();menu11()
+}
+function clear11(){trail11=[];question11='';try{sessionStorage.removeItem('atlasTrail');sessionStorage.removeItem('atlasQuestion')}catch{}$('modal').close()}
+function revisit11(j){
+ let e=trail11[j];$('modal').close()
+ if(!e?.url.startsWith('#'))return
+ history.pushState({context11:e.c},'',e.url);restore()
+}
+function menu11(){
+ let {i,t,place}=thread11
+ modal('Continue investigating',(question11?'<p>'+escapeText(question11)+'</p>':'')+'<small>'+escapeText([place,dateText(t)].filter(Boolean).join(' · '))+'</small><label>Community<select id=pick11 onchange="choose11(+this.value,thread11.t);drawBar11();menu11()"><option value=-1>All communities</option>'+opts8(P.map(p=>p.community),i)+'</select></label><div class=menu11>'+['Lineages','Map','Language','Cultural history','Genetic evidence','Migration network','Parallel chronology','World snapshots','Sources','Investigation trail'].map((s,j)=>go6(s+' →','go11('+j+')')).join('')+'</div>')
+}
+function go11(j){
+ $('modal').close()
+ let {i,t,n,place}=thread11,p=P[i],o=origins[n]
+ if(j===0)return line11()
+ if(j===9)return history11()
+ if(j===5){let edge=graph8.find(e=>e.a===n||e.b===n);return net8(i,'a',edge?.id??-1)}
+ if(j===7){snap8(t);let row=shot8.list.findIndex(e=>e.origin===n||e.profile===i&&e.point===place);if(row>=0){let d=$('detail8-'+row);if(d){d.open=true;d.scrollIntoView({block:'nearest'})}}return}
+ if(j===8)return p?modal('Sources · '+p.community,sources([...new Set([...(o?.sources||[]),...p.sources])])):paperIndex()
+ if(j===4||j===3)return p?line11(i,n,j===4?1:2,t):j===4?lab():map11(3)
+ map11(j===2?2:0,j===6)
+}
+function map11(layer,chrono=false){
+ let {i,t,n,place}=thread11
+ includeOrigins=true;lens=layer;areaPick=-1;focusId=i;placeName=i<0?place:'';traceTarget=n
+ if(chrono){reading=true;if(i>=0)pins=[i,...pins.filter(v=>v!==i)].slice(0,2)}
+ explore(t)
+ if(chrono)document.querySelector('.tracks').scrollIntoView()
+}
+function line11(i=thread11.i,n=thread11.n,mode=thread11.mode,t=thread11.t,follow=false){
+ if(!P[i]){
+ let hits=matchesAt(t,true).filter(o=>P[o.profile]&&(!thread11.place||o.point===thread11.place||o.trail?.split(' → ').includes(thread11.place)||o.origin!=null&&nodesOf(origins[o.origin]).includes(thread11.place)))
+ let ids=[...new Set(hits.map(o=>o.profile))]
+ modal('Choose a lineage','<p>'+escapeText([thread11.place,dateText(t)].filter(Boolean).join(' · '))+'</p><div class=directory>'+[...ids,...P.map((_,j)=>j).filter(j=>!ids.includes(j))].map((j,z)=>(z===ids.length?'<h3>Other communities</h3>':'')+go6(P[j].community+' →','pickLine11('+j+')')).join('')+'</div>');return
+ }
+ let p=P[i],seq=strandsOf(i),o=seq.find(e=>e.key===n)||seq.find(e=>e.a<=t&&t<=e.b)||seq.reduce((a,b)=>Math.abs(t-a.at)<=Math.abs(t-b.at)?a:b)
+ if(follow)t=o.at
+ let outside=t<o.a||t>o.b
+ thread11={i,n:o.key,mode,t,place:!follow&&thread11.i===i&&thread11.t===t&&thread11.place?thread11.place:o.edges[0].nodes.at(-1)}
+ let edges=graph8.filter(e=>e.u===i||e.v===i).map(e=>{
+ let local=origins[e.u===i?e.a:e.b],peer=origins[e.u===i?e.b:e.a]
+ return {local,peer,e}
+ }).sort((a,b)=>a.peer.at-b.peer.at)
+ const branch=({local,peer,e})=>{
+ let v=peer.profile,q=P[v],tag=relation8[e.k],text=e.why
+ if(mode===1){
+ let a=pid6.indexOf(i),b=pid6.indexOf(v)
+ text=a>=0&&b>=0?pop6[a]+' × '+pop6[b]+' · FST '+fmt6(a,b,0)+' · shared segments '+fmt6(a,b,1)+' (Atzmon 2010).':scope9[bucket9(v)][0]+' · '+q.limits
+ tag=['Compare samples','#694987']
+ }else if(mode===2){tag=['Compare traditions','#13605b'];text=q.culture}
+ return `<div class=twig11 style="--branch:${tag[1]}"><small>${tag[0]} · ${rangeName(peer)}</small><button onclick="line11(${v},${peer.key},${mode},${peer.at},true)">${q.community} →</button><p>${text}</p>${mode===1&&pid6.includes(i)&&pid6.includes(v)?go6('Inspect pair',"lab('rank',"+pid6.indexOf(i)+","+pid6.indexOf(v)+")"):go6('Compare accounts','compareNow('+i+','+v+')')}</div>`
+ }
+ let story=mode===0?'<p>'+o.desc+'</p>'+traceKey(o):mode===1?'<small>'+scope9[bucket9(i)][0]+'</small><p>'+p.ancestry+'</p><p>'+p.contact+'</p>'+geneticRange(i)+'<p>'+p.limits+'</p>'+go6('Inspect evidence →','audit9('+i+')'): '<p>'+p.culture+'</p><p>'+o.desc+'</p>'+go6('Language map →','map11(2)')
+ if(mode===1){
+ const a=pid6.indexOf(i)
+ if(a>=0)story+=go6('Compare '+pop6[a]+' samples →',"lab('rank',"+a+","+(a===3?6:3)+")")
+ if([0,30,31].includes(i))story+=go6('Compare mixing dates →',"lab('models')")
+ }
+ let lanes=seq.slice().sort((a,b)=>a.at-b.at).map(a=>`<section class=node11><button aria-pressed="${a===o}" onclick="line11(${i},${a.key},${mode},${a.at},true)"><small>${rangeName(a)}</small>${a.title}</button>${edges.filter(b=>b.local===a).map(branch).join('')}</section>`).join('')
+ shell8('tree','#lineages/'+[i,o.key,mode,t].join('/'),'Community lineages',`
+ <div class=utility6>${go6('← Map · '+printYear(t),'go11(1)')}${go6('At the same time →','go11(6)')}</div>
+ <div class=maplinks11><small>Community lineages</small>${go6('Branches ↓',"$('branches11').scrollIntoView()")}</div><select id=linePick aria-label="Choose community" onchange="line11(+this.value,-1,${mode},${t})">${opts8(P.map(p=>p.community),i)}</select>
+ ${controls6(perspectives11,mode,j=>'line11('+i+','+o.key+','+j+','+t+')')}
+ <div class=era11 aria-label="Formation records">${seq.slice().sort((a,b)=>a.at-b.at).map(a=>`<button title="${a.title}" aria-label="${a.title} · ${rangeName(a)}" aria-pressed="${a.key===o.key}" onclick="line11(${i},${a.key},${mode},${a.at},true)">${printYear(a===o&&!outside?t:a.at)}</button>`).join('')}</div>
+ <div class=split11><div>
+ ${outside?'<p class=hint6>Investigation · '+dateText(t)+'. The selected record covers '+rangeName(o)+'. '+go6('Use its map year','line11('+i+','+o.key+','+mode+','+o.at+',true)')+'</p>':''}
+ <small>${outside?'Nearby record':dateText(t)} · ${rangeName(o)}</small><h2>${o.title}</h2>
+ <canvas id=map6 aria-label="${where(o)}"></canvas>
+ <div class=flow11>${o.edges.map(e=>'<span>'+edgeName(e)+'</span>').join('')}</div>
+ ${story}
+ <div class=actions8>${go6('Map · '+printYear(o.at),'traceProfile('+o.key+')')}${go6('Sources','go11(8)')}${go6('Network','net8('+i+')')}</div>
+ </div><div id=branches11><h2>Follow a branch</h2>
+ <p class=hint6>The timeline spaces records equally. The highlighted year follows your selection within the record’s range. Read down the main line for this community’s records. Side branches open related accounts at their own dates. ${['Labels distinguish movement, contact and comparison.','Dates belong to historical records. Sample comparisons cannot establish a family tree.','Parallel customs alone cannot prove direct transmission.'][mode]}</p>
+ <div class=trunk11>${lanes}</div>
+ <details><summary>Continue through later milestones</summary>${p.events.map((e,j)=>go6(e.date+' · '+e.places.join(' → '),'openEvent('+i+','+j+')')).join('')}</details></div></div>`,true)
+ draw6()
+}
+function pickLine11(i){$('modal').close();line11(i,-1)}
+function restore11(){
+ const m=location.hash.match(/^#lineages(?:\/(\d+)\/(\d+)\/([012])\/(-?\d+))?$/)
+ if(!m)return false
+ restoring=true
+ for(let n of ['movie','modal'])if($(n).open)$(n).close()
+ let t=+m[4];line11(P[+m[1]]?+m[1]:0,m[2]==null?2:+m[2],+m[3]||0,t&&t>=-597&&t<=2024?t:1050)
+ restoring=false;return true
 }
 
 restore();loadPolities()
