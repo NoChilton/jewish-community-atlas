@@ -118,6 +118,14 @@ main{min-width:0;padding:30px clamp(24px,3vw,64px) 56px}.heading{display:flex;ga
  #main .cols27 .map18 canvas{height:210px}
 }
 
+#main details.claims29, #inside details.claims29{margin:12px 0 20px;border-block:1px solid var(--line);padding:0;scroll-margin-top:110px;max-width:100%;background:transparent}
+#main .claims29 summary,#inside .claims29 summary,.notes29 summary{cursor:pointer;display:list-item;min-height:44px;padding:13px 0;font:600 14px/1.45 system-ui;color:#155852;white-space:normal}
+#main .notes29,#inside .notes29{min-width:0;max-width:100%;overflow-wrap:anywhere;font:15px/1.52 system-ui;color:#233933;padding-bottom:10px}
+#main .notes29 p,#inside .notes29 p{font:inherit;max-width:none;margin:8px 0}
+.notes29 section{padding:10px 0;border-top:1px solid var(--line)}
+.notes29 aside{background:#f5efe2;color:#594429;padding:12px;font:14px/1.5 system-ui}
+#main .claims29 button,#inside .notes29 button,.indexHead button[onclick="doubts29()"]{display:block;white-space:normal;text-align:left;min-height:44px;color:#165950;font:600 15px/1.35 system-ui;padding:6px 0}
+.citations .sub{overflow-wrap:anywhere;white-space:normal}
 </style>
 <style>html{--ink:#202422;--paper:#f8f7f2;--line:#c9cdc7;--muted:#505d60;--rust:#aa402b;--pine:#2449a0;--wash:#e8edf6;--top:66px;--pad:clamp(18px,3vw,52px);font-variant-numeric:tabular-nums}
 body{font:16px/1.55 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
@@ -1184,7 +1192,7 @@ function pause(){clearInterval(timer);timer=0;if($('play'))$('play').textContent
 function save(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all,null,2)],{type:'application/json'}));a.download='Jewish-Population-Data.json';a.click();status23();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 function oldGuide(){pause();modal('Reader’s guide',"<h3>Exploring the atlas</h3><p>Genetics includes 15 studies and interpretive chapters. Select Language &amp; culture to add historical context. History has 21 episodes and a branching timeline. Select a tradition to restrict playback to its chapters. The optional Migration animation opens from the bottom of any profile or the History view. It starts paused. Guided speed gives dense periods more time. Even pace follows a uniform calendar.</p><h3>Maps and time</h3><p>Drag to pan, pinch or use + and \u2212 to zoom. The globe shows the world. The frame icon fits all places. Select a dated event to focus the map. Arrows connect representative locations, omitting intermediate stops and numbers of people. Dotted lines show comparisons or cultural ties. A dot can refer to a wider area than the city named.</p><p>Historical presence seldom dates a community\u2019s founding. A last dot does not imply extinction. The branches group shared traditions, not biological lineages. The history tour begins with one documented episode in a longer Israelite history.</p><h3>Evidence and interpretation</h3><p>Ancient DNA comes from dated remains. Genome-wide comparisons measure similarities among sampled people. Ancestry models use comparison populations as proxies. Geographic labels may describe a community\u2019s history rather than the place a participant was sampled.</p><p>Admixture describes ancestry from populations that mixed. Genetic drift is change in variant frequencies by chance. Endogamy means marrying within a group. A founder effect can arise when a small number of ancestors contribute disproportionately to later generations. Effective size measures drift under a model and can differ from the number of people alive.</p><p>Mitochondrial DNA traces one maternal line per person. A lineage found in half a sample does not account for half of anyone\u2019s genome. Counts belong to named studies. Some studies reuse participants. Different methods and reference populations can make percentages incomparable.</p><p>Community samples and broader regional panels support different conclusions. Historical evidence means these citations provide no matching genetic estimate. Group averages cannot determine a person\u2019s identity. The 38 profiles overlap and do not exhaust Jewish history. Ethnicity, prayer rite, language and geography can intersect in one family.</p><p>Coastlines from <a href=\"https://www.naturalearthdata.com/\" target=\"_blank\">Natural Earth</a> via World Atlas, 1\u223650m. Political boundaries are reconstructed from the Cliopatria dataset. Open the question mark beside Borders for provenance and limitations. Longitude is scaled to the central latitude.</p><p>Export includes profiles, events, coordinates, study summaries, historical chapters and sources.</p>"+btn('Export full dataset · JSON','save()','save'))}
 const sourceLabels={0:'The diaspora in the Roman period before 70 CE · Cambridge',23:'The formation and character of the Babylonian Talmud · Cambridge',24:'Jewish Morocco · Book preview',25:'The Statute of Kalisz and the first privilege granted to Polish Jews',27:'New perspectives on mass emigration of Jews from Islamic countries',62:'Echoes from Sepharad · Maternal ancestry of crypto-Jewish descendants',63:'Maternal histories of Jewish populations in Yemen and Ethiopia',67:'The Dispersion of Egyptian Jewry · Culture, politics and diaspora',70:'World Jewish Congress · Algeria',95:'World Jewish Congress · Egypt'}
-function sources(ids){return '<div class=citations>'+[...new Set(ids)].map(n=>{let [name,url]=bib[n];name=sourceLabels[n]||name;return '<a target="_blank" rel="noopener" href="'+url+'"><span>'+name+'<span class=sub>'+new URL(url).hostname.replace(/^www\./,'')+'</span></span>'+ic('link')+'</a>'}).join('')+'</div>'}
+function sources(ids){return '<div class=citations>'+[...new Set(ids)].map(n=>{let [name,url]=bib[n];name=sourceLabels[n]||name;return '<a target="_blank" rel="noopener" href="'+url+'"><span>'+name+'<span class=sub>'+type29(n)+' · '+new URL(url).hostname.replace(/^www\./,'')+'</span></span>'+ic('link')+'</a>'}).join('')+'</div>'}
 function related(p){let list=idx>=36?btn('Browse history','visit(2)','globe'):btn('History · '+chapters[historyIndex[idx]][1],'visit(2,'+historyIndex[idx]+')','globe');if(p.study!=null)list+=btn('Genetics · '+G[p.study][1],'choose('+p.study+')','dna');return '<div class=links>'+list+btn('Compare with '+P[compared[idx]].community,'second=compared[idx];render()','compare')+'</div>'}
 function pair(){
 let ps=[P[idx],P[second]],cells=f=>ps.map(f).join('')
@@ -1257,7 +1265,7 @@ function evidence16(n,essay=false){
 function explain16(n,essay){
  if(!essay&&evidence22(n))return
  const o=(essay?papers:origins)[n],codes=(essay?essays16:basis16)[n]
- modal(o.title,'<small>'+(essay?stampPaper(o):rangeName(o))+'</small>'+evidence232(o,essay)+'<h3>Reading the evidence</h3>'+[...codes].map(row16).join('')+(essay?'<details><summary>Limits of this account</summary><p>'+o.limit+'</p></details>':'<p class=sub>'+dateText(o.at)+' is a map reference within the reading window.</p>'))
+ modal(o.title,'<small>'+(essay?stampPaper(o):rangeName(o))+'</small>'+(essay?notes29(n):'')+evidence232(essay?{...o,sources:o.sources.filter(id=>!claims29[n].some(([ids])=>ids.includes(id)))}:o,essay)+'<h3>Reading the evidence</h3>'+[...codes].map(row16).join('')+(essay?'<details><summary>Limits of this account</summary><p>'+o.limit+'</p></details>':'<p class=sub>'+dateText(o.at)+' is a map reference within the reading window.</p>'))
 }
 function period16(o,t){
  const outside=t<o.a||t>o.b
@@ -1708,7 +1716,7 @@ function markedTerritories(){
  return items.length?'<p>Periods in parentheses give the coverage of each mapped shape. Gaps and overlapping claims are possible.</p><h3>At the markers · '+dateText(year)+'</h3><ul>'+items.join('')+'</ul><p class=sub>These matches use the map coordinates, including representative regional points. A coastal marker may fall outside the reconstructed territory.</p>':''
 }
 function showKey(){
- pause();modal('Reading the borders',markedTerritories()+'<p>Choose a date to see political boundaries for one year. When you select another event or chapter, its suggested year takes over. The overview uses one snapshot even if journeys span centuries. A custom year changes only the political layer.</p><p>Political colors follow map labels, with colors reused for different states. In other layers only markers and tracks carry community information. Fine lines are reconstructed boundaries. They do not represent precise surveyed frontiers or a judgment about sovereignty. Coverage varies. Pale or empty areas can indicate missing data. Some polities overlap, and a single year may contain major changes.</p><p>Names follow the source’s terminology and can include dependencies or regional groupings. Place markers keep their atlas names for continuity. Select a region to inspect it, or zoom in to reveal smaller territories. In Genetics, the map gives historical context only.</p>'+credit+btn('Change map year',exploring?'editYear()':'datePicker()'))
+ pause();modal('Reading the borders',markedTerritories()+(placeName?context29(placeName,year):'')+'<p>Choose a date to see political boundaries for one year. When you select another event or chapter, its suggested year takes over. The overview uses one snapshot even if journeys span centuries. A custom year changes only the political layer.</p><p>Political colors follow map labels, with colors reused for different states. In other layers only markers and tracks carry community information. Fine lines are reconstructed boundaries. They do not represent precise surveyed frontiers or a judgment about sovereignty. Coverage varies. Pale or empty areas can indicate missing data. Some polities overlap, and a single year may contain major changes.</p><p>Names follow the source’s terminology and can include dependencies or regional groupings. Place markers keep their atlas names for continuity. Select a region to inspect it, or zoom in to reveal smaller territories. In Genetics, the map gives historical context only.</p>'+credit+btn('Change map year',exploring?'editYear()':'datePicker()'))
 }
 const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
 function pathAt(id){
@@ -1850,7 +1858,7 @@ const pathways=[
 const stampPaper=o=>printYear(o.a)+(o.a===o.b?'':'–'+printYear(o.b))
 function paperButton(j){
  let o=papers[j]
- return link('<span>Read · '+o.title+' →</span><span class=sub>'+o.point+' · '+stampPaper(o)+'</span>','essay('+j+')','paperLink')
+ return link('<span>Read · '+o.title+' →</span><span class=sub>'+o.point+' · '+stampPaper(o)+(issues29[j]?' · '+issues29[j][0]:'')+'</span>','essay('+j+')','paperLink')
 }
 function paperHits(term){
  const terms=fold(term).split(/\s+/)
@@ -1865,7 +1873,7 @@ function paperIndex(topic=-1){
  startPage('collection');tab=2;navBar();libraryTopic=topic
  if(!restoring)filterText=''
  document.title='Historical evidence · Jewish Histories'
- $('main').innerHTML='<div class=backline>'+link('← History','indexPage(2)')+link('Parallel histories · '+dateText(when),'homeAgain()')+'</div><div class=indexHead><div><small>'+papers.length+' accounts · '+pathways.length+' reading paths</small><h1>Historical evidence</h1></div><input type=search id=filter placeholder="Filter accounts…" aria-label="Filter historical accounts" oninput="filterText=this.value;listPapers();delayedSave()"></div><p class=synopsis>How do we know a community was there? Follow the records of a place, the movement of families and the transmission of a tradition. Each account identifies what the evidence leaves unresolved.</p><div class=pathRow><select aria-label="Reading path" id=pathChoice onchange="libraryTopic=+this.value;listPapers();remember(true)"><option value="-1">All accounts by date</option>'+pathways.map(([t],i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select><span id=matchCount></span></div><div class=paperGrid id=paperResults></div>'
+ $('main').innerHTML='<div class=backline>'+link('← History','indexPage(2)')+link('Parallel histories · '+dateText(when),'homeAgain()')+'</div><div class=indexHead><div><small>'+papers.length+' accounts · '+pathways.length+' reading paths</small><h1>Historical evidence</h1><button onclick="doubts29()">Explore unresolved questions →</button></div><input type=search id=filter placeholder="Filter accounts…" aria-label="Filter historical accounts" oninput="filterText=this.value;listPapers();delayedSave()"></div><p class=synopsis>How do we know a community was there? Follow the records of a place, the movement of families and the transmission of a tradition. Each account identifies what the evidence leaves unresolved.</p><div class=pathRow><select aria-label="Reading path" id=pathChoice onchange="libraryTopic=+this.value;listPapers();remember(true)"><option value="-1">All accounts by date</option>'+pathways.map(([t],i)=>'<option value="'+i+'">'+t+'</option>').join('')+'</select><span id=matchCount></span></div><div class=paperGrid id=paperResults></div>'
  $('pathChoice').value=libraryTopic;$('filter').value=filterText;listPapers();remember(true)
 }
 function listPapers(){
@@ -1881,7 +1889,7 @@ function essay(j){
  startPage('essay');tab=2;navBar();essayId=j
  document.title=o.title+' · Jewish Histories'
  let date=when>=o.a&&when<=o.b?when:o.at
- $('main').innerHTML='<div class=backline>'+link('← All accounts','paperIndex()')+(j>=53?link('38 histories','collection25()'):'')+(filmReturn?link('Resume animation →','resumeMovie()'):'')+link('History','indexPage(2)')+link('Parallel histories · '+dateText(date),'section18('+date+')')+'</div><article class=paper><small>'+o.point+'　/　'+stampPaper(o)+'　/　'+(o.a===o.b?'Dated record':'Period context')+'</small><h1>'+o.title+'</h1><div class=paperTools16>'+evidence16(j,true)+links20(o.point)+langLinks21(o.point)+'　'+placeBtn19(o.point,date,'Explore '+o.point+' →')+'</div><p class=storyBody>'+o.body+'</p>'+story24(j,date)+'<section class=boundary><h2>What remains uncertain</h2><p>'+o.limit+'</p></section><div class=quick>'+link('Locate '+o.point+(o.a===o.b?' · ':' · Representative year ')+dateText(date)+' →','locateEssay('+j+','+date+')','btn primary')+link('Follow this reading path','paperIndex('+path+')')+'</div><div class=pathSteps><small>'+title+' · '+(position+1)+' / '+order.length+'</small>'+(prev!=null?link('← '+papers[prev].title,'essay('+prev+')'):'')+(next!=null?link(papers[next].title+' →','essay('+next+')'):'')+'</div><section class=paperRefs><h2>Sources for this account</h2>'+sources(o.sources)+'</section><h2>Read alongside</h2><div class=actions>'+o.chapters.map(i=>link(chapters[i][1],'visit(2,'+i+')')).join('')+o.profiles.map(i=>link(P[i].community,'visit(0,'+i+')')).join('')+o.studies.map(i=>link('Genetics · '+G[i][1],'visit(1,'+i+')')).join('')+'</div></article>'
+ $('main').innerHTML='<div class=backline>'+link('← All accounts','paperIndex()')+(j>=53?link('38 histories','collection25()'):'')+(filmReturn?link('Resume animation →','resumeMovie()'):'')+link('History','indexPage(2)')+link('Parallel histories · '+dateText(date),'section18('+date+')')+'</div><article class=paper><small>'+o.point+'　/　'+stampPaper(o)+'　/　'+(o.a===o.b?'Dated record':'Period context')+'</small><h1>'+o.title+'</h1><div class=paperTools16>'+evidence16(j,true)+links20(o.point)+langLinks21(o.point)+'　'+placeBtn19(o.point,date,'Explore '+o.point+' →')+'</div><p class=storyBody>'+o.body+'</p><details class=claims29><summary>Sources by claim'+(issues29[j]?' · '+issues29[j][0]:'')+'</summary>'+notes29(j)+'<button onclick="doubts29()">Explore unresolved questions →</button></details>'+story24(j,date)+'<section class=boundary><h2>What remains uncertain</h2><p>'+o.limit+'</p></section><div class=quick>'+link('Locate '+o.point+(o.a===o.b?' · ':' · Representative year ')+dateText(date)+' →','locateEssay('+j+','+date+')','btn primary')+link('Follow this reading path','paperIndex('+path+')')+'</div><div class=pathSteps><small>'+title+' · '+(position+1)+' / '+order.length+'</small>'+(prev!=null?link('← '+papers[prev].title,'essay('+prev+')'):'')+(next!=null?link(papers[next].title+' →','essay('+next+')'):'')+'</div><section class=paperRefs><h2>Sources for this account</h2>'+sources([...o.sources,...claims29[j].flatMap(([ids])=>ids)])+'</section><h2>Read alongside</h2><div class=actions>'+o.chapters.map(i=>link(chapters[i][1],'visit(2,'+i+')')).join('')+o.profiles.map(i=>link(P[i].community,'visit(0,'+i+')')).join('')+o.studies.map(i=>link('Genetics · '+G[i][1],'visit(1,'+i+')')).join('')+'</div></article>'
  paint24();remember(true)
 }
 function locateEssay(j,t){
@@ -2442,7 +2450,7 @@ function dna(o){
  return dnaTags16('Modern community sample',[2])
 }
 function geoTags(n,t){
- return (polityData[n]||[]).filter(([a,b])=>a<=t&&t<=b).map(([a,b,name])=>[name,entityInk[entityCodes[name]]||unclear])
+ const rule=localRule29(n,t);if(rule)return [[rule[2],unclear]];return (polityData[n]||[]).filter(([a,b])=>a<=t&&t<=b).map(([a,b,name])=>[name,entityInk[entityCodes[name]]||unclear])
 }
 function keyOf(o){return {...o,id:o.id??o.profile??null}}
 function classify(o,t=when){
@@ -2524,7 +2532,7 @@ function lensMarker(n,a,b){
 }
 function pieces(o){
  if(lens)return [{...o,tags:classify(o)}]
- let spans=polityData[o.point]||[],bounds=[tickYear(o.a),tickYear(o.b)+1]
+ let spans=spans29(o.point),bounds=[tickYear(o.a),tickYear(o.b)+1]
  for(let [a,b] of spans){if(a>o.a&&a<=o.b)bounds.push(tickYear(a));if(b>=o.a&&b<o.b)bounds.push(tickYear(b)+1)}
  bounds=[...new Set(bounds)].sort((a,b)=>a-b)
  return bounds.slice(1).map((v,i)=>({...o,a:fromTick(bounds[i]),b:fromTick(v-1),tags:classify(o,fromTick(bounds[i]))}))
@@ -2587,6 +2595,7 @@ function restore(){
  try{restoreBody11()}finally{save11();restoring27=false}
 }
 function restoreBody11(){
+ if(location.hash==='#evidence'){restoring=true;try{paperIndex();doubts29()}finally{restoring=false}return}
  const readLink=location.hash.match(/^#history[/]([0-9]+)$/)
  if(readLink&&papers[+readLink[1]]){restoring=true;try{when=papers[+readLink[1]].at;essay(+readLink[1])}finally{restoring=false}return}
  if(location.hash==='#community-histories'){restoring=true;try{explore(1492);collection25()}finally{restoring=false}return}
@@ -2998,7 +3007,7 @@ function movieHere(){openFilm();seekFilm(tickYear(when));remember()}
 function resumeMovie(){let [s,t]=filmReturn;openFilm(s);seekFilm(t);remember()}
 function fromFilm(){includeOrigins=true;let n=fromTick(clock);stopFilm();$('movie').close();goYear(n)}
 $('movie').addEventListener('close',()=>remember())
-function help(){modal('Reader’s guide',`<button onclick="traceGuide()">Visual key · Routes and evidence →</button><h3>Continue your investigation</h3><p>Choose a place or a community. Open its name above the page to switch perspectives. Lineages shows related records. Trail lets you save a question and revisit earlier views in this tab.</p><button onclick="$('modal').close();tour92()">Start the guided tour →</button><br><button onclick="$('modal').close();audit9()">Evidence &amp; coverage →</button><h3>How communities formed</h3><p>Select a community and step through its formation map. Use Milestones to see the older event overview. In Explore, formation periods appear beside other histories. The dates on a formation map identify historical context and can predate the community name.</p><button onclick="traceGuide()">Read the route key →</button><h3>Reading the graphics</h3><p>In Explore, choose Parallel chronology. The blue rule marks the selected year. The color label names the category at that date. Open Jurisdictions below a multicolored political bar to read each mapped interval. Compare the rows vertically, or choose All periods in view for the wider regional pattern. Bar length represents time covered in the atlas. Neither the number of rows nor the width of a route measures population. Gaps can reflect missing records.</p><p>Compare uses the same time scale for both communities and keeps loosely dated accounts below the plot. The branching diagram organizes chapters by topic. Its horizontal spacing carries no measure of time, and its forks cannot establish genetic descent.</p><h3>Historical evidence</h3><p>In History, choose Historical evidence to browse 91 accounts. Each includes a source trail, a limit on interpretation and a link back to the map. Periods are reading windows. A mapped point can represent a wider area. Related profiles do not imply descent. Some publishers restrict full-text access.</p><h3>Parallel histories</h3><p>Tap the year to enter a date. The − and + beside it step through chapter reference years and named moments in chronological order. These are reading stops, not precise period boundaries. The Color by menu changes both the map and the chronology. Use ≡ to read a track as a list and open its entries. Use + beside a region to expand it, then pin communities. Arrows on the time slider step one year. Select a row name to keep the date, or select its track to change the date. Blank space indicates limited coverage.</p>${dateMethods}<p>A solid point or dark segment marks a recorded date or bounded interval. Bands show editorial reading periods. Gray signals missing classification. Dashed lines mark centuries and rings mark approximate years. The regional rows combine overlapping records. Simultaneity alone tells us nothing about causation.</p><h3>Reading the map</h3><p>Select a marker or use Places. Arrows trace schematic journeys. Dotted lines on chapter maps indicate contact. Forks in the branching chronology trace traditions. Regional markers are approximate. Drag to pan. Use + and − to zoom. Tap a territory to see its recorded period. A polygon’s period describes the geographic record and can be shorter than a state’s existence.</p><h3>Reading genetic studies</h3><p>Admixture is ancestry from populations that mixed. A founder effect is the lasting influence of a small ancestral group. A bottleneck is a sharp reduction in population size. Reference groups help a model estimate ancestry. They do not establish membership or identity.</p><p>Use Back to restore your reading position. A link fragment stores your selection and requires the same HTML file. Export saves the original research data. External source links require internet access.</p>${credit}${link('Full research notes','oldGuide()')}`)}
+function help(){modal('Reader’s guide',`<button onclick="traceGuide()">Visual key · Routes and evidence →</button><button onclick="doubts29()">Sources and unresolved questions →</button><h3>Continue your investigation</h3><p>Choose a place or a community. Open its name above the page to switch perspectives. Lineages shows related records. Trail lets you save a question and revisit earlier views in this tab.</p><button onclick="$('modal').close();tour92()">Start the guided tour →</button><br><button onclick="$('modal').close();audit9()">Evidence &amp; coverage →</button><h3>How communities formed</h3><p>Select a community and step through its formation map. Use Milestones to see the older event overview. In Explore, formation periods appear beside other histories. The dates on a formation map identify historical context and can predate the community name.</p><button onclick="traceGuide()">Read the route key →</button><h3>Reading the graphics</h3><p>In Explore, choose Parallel chronology. The blue rule marks the selected year. The color label names the category at that date. Open Jurisdictions below a multicolored political bar to read each mapped interval. Compare the rows vertically, or choose All periods in view for the wider regional pattern. Bar length represents time covered in the atlas. Neither the number of rows nor the width of a route measures population. Gaps can reflect missing records.</p><p>Compare uses the same time scale for both communities and keeps loosely dated accounts below the plot. The branching diagram organizes chapters by topic. Its horizontal spacing carries no measure of time, and its forks cannot establish genetic descent.</p><h3>Historical evidence</h3><p>In History, choose Historical evidence to browse 91 accounts. Each includes a source trail, a limit on interpretation and a link back to the map. Periods are reading windows. A mapped point can represent a wider area. Related profiles do not imply descent. Some publishers restrict full-text access.</p><h3>Parallel histories</h3><p>Tap the year to enter a date. The − and + beside it step through chapter reference years and named moments in chronological order. These are reading stops, not precise period boundaries. The Color by menu changes both the map and the chronology. Use ≡ to read a track as a list and open its entries. Use + beside a region to expand it, then pin communities. Arrows on the time slider step one year. Select a row name to keep the date, or select its track to change the date. Blank space indicates limited coverage.</p>${dateMethods}<p>A solid point or dark segment marks a recorded date or bounded interval. Bands show editorial reading periods. Gray signals missing classification. Dashed lines mark centuries and rings mark approximate years. The regional rows combine overlapping records. Simultaneity alone tells us nothing about causation.</p><h3>Reading the map</h3><p>Select a marker or use Places. Arrows trace schematic journeys. Dotted lines on chapter maps indicate contact. Forks in the branching chronology trace traditions. Regional markers are approximate. Drag to pan. Use + and − to zoom. Tap a territory to see its recorded period. A polygon’s period describes the geographic record and can be shorter than a state’s existence.</p><h3>Reading genetic studies</h3><p>Admixture is ancestry from populations that mixed. A founder effect is the lasting influence of a small ancestral group. A bottleneck is a sharp reduction in population size. Reference groups help a model estimate ancestry. They do not establish membership or identity.</p><p>Use Back to restore your reading position. A link fragment stores your selection and requires the same HTML file. Export saves the original research data. External source links require internet access.</p>${credit}${link('Full research notes','oldGuide()')}`)}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('modal').open||$('movie').open)return;if(!$('globalHits').hidden)clearFind();else if(exploring)chooseArea(-1)})
 function syncSticky(){document.body.classList.toggle('scrolled',exploring&&window.scrollY>105)}
 addEventListener('scroll',syncSticky)
@@ -4023,6 +4032,29 @@ function showHub17(h,j){
 
 const spans18=[2621,500,100,25,1],dims18=['All records','Movement','Political setting','Language','Culture & learning','Genetic evidence']
 const ink18=['#185959','#324e96','#865025','#74396e','#425e2e','#146862']
+// Point readings are separate from the generalised polygons used to paint the map.
+const exceptions29={
+ Ioannina:[[1941,1942,'Italian occupation zone in Greece',[151,402]],[1943,1943,'Italian occupation, then German from September',[151,402]],[1944,1944,'German occupation during the March deportation',[151]]],
+ Salonika:[[1941,1944,'German military occupation in Greece, 1941–44',[86,402]]],
+ Kochi:[[1568,1568,'Mattancherry · land grant attributed to the king of Cochin',[333]]],
+ Istanbul:[[1453,1453,'Byzantine capital conquered by the Ottomans',[406]],[1454,1913,'Ottoman capital',[406]]],
+ Lviv:[[1939,1939,'Polish rule, then Soviet occupation',[403]],[1940,1940,'Soviet occupation',[403]],[1941,1941,'Soviet, then German occupation',[403]],[1942,1943,'German occupation',[403]],[1944,1944,'German occupation ends with Soviet entry',[403]]],
+ Jerusalem:[[1948,1948,'End of the British Mandate, war and division',[404]],[1949,1966,'Divided city · Israeli west and Jordanian east',[404]],[1967,1967,'Israeli forces take East Jerusalem in June',[404,405]],[1968,2024,'Israeli control · East Jerusalem under occupation, status contested',[404,405]]]
+}
+function localRule29(n,t){return exceptions29[n]?.find(([a,b])=>a<=t&&t<=b)}
+function spans29(n){
+ let list=polityData[n]||[]
+ for(let [lo,hi,name] of exceptions29[n]||[]){
+  list=list.flatMap(([a,b,label])=>b<lo||a>hi?[[a,b,label]]:[...(a<lo?[[a,lo-1,label]]:[]),...(b>hi?[[hi+1,b,label]]:[])])
+  list.push([lo,hi,name])
+ }
+ return list
+}
+function context29(n,t){
+ const ex=localRule29(n,t),raw=(polityData[n]||[]).filter(([a,b])=>a<=t&&t<=b).map(q=>q[2])
+ return '<details class=claims29><summary>'+(ex?'Local evidence and map limits':'About this name and border')+'</summary><div class=notes29><p>'+dateText(t)+' · '+escapeText(name13(n,t))+' is the atlas display name. Other names may have been in use at the same time.</p><p>Cliopatria at this coordinate · '+(raw.map(escapeText).join(' / ')||'no matching territory')+'. A regional polygon can miss coastal cities or obscure local authority. Borders are reconstructed at yearly resolution.</p>'+(ex?'<p>Local reading · '+ex[2]+'. The map retains the regional outline.</p>'+sources(ex[3]):'')+'<a href="https://doi.org/10.1038/s41597-025-04516-9" target="_blank" rel="noopener">Boundary methods ↗</a></div></details>'
+}
+
 const atlas18=[]
 function collect18(o){
  const q={...o,id:atlas18.length}
@@ -4031,7 +4063,7 @@ function collect18(o){
  q.ids=[...new Set(q.ids||[q.profile])].filter(i=>P[i])
  q.lang=q.lang||[];q.cult=q.cult||[]
  q.dna=q.ids.filter(i=>source9[i]?.length)
- q.dims=[true,!!q.travel,q.points.some(n=>polityData[n]?.length),!!q.lang.length,!!q.cult.length,!!q.dna.length]
+ q.dims=[true,!!q.travel,q.points.some(n=>polityData[n]?.length||exceptions29[n]),!!q.lang.length,!!q.cult.length,!!q.dna.length]
  q.at=q.at??q.a;q.label=q.label||(q.a===q.b?dateText(q.a):dateText(q.a)+' – '+dateText(q.b))
  if(q.points.length)atlas18.push(q)
 }
@@ -4233,7 +4265,7 @@ function profile19(){
  const {i,t,m}=state18,n=sites19[i],list=index19[i],here=list.filter(o=>active18(o,t)),ids=unique18(list.flatMap(o=>o.ids))
  const moves=list.filter(o=>o.points.length>1),lang=unique18(list.flatMap(o=>o.lang)),cult=unique18(list.flatMap(o=>o.cult))
  const aliases=unique18([n,now13[n],...(aka15[n]||[])]).filter(k=>k&&k!==name13(n,t))
- const pol=unique18(geoTags(n,t).map(z=>z[0])),allpol=(polityData[n]||[]).filter(([a,b])=>b>=-597&&a<=2024).sort((a,b)=>a[0]-b[0])
+ const pol=unique18(geoTags(n,t).map(z=>z[0])),allpol=spans29(n).filter(([a,b])=>b>=-597&&a<=2024).sort((a,b)=>a[0]-b[0])
  const kind=regions13.has(n)?'Regional reference':'City or site'
  setMap27(i,t)
  const nearest=list.slice().sort((a,b)=>Math.abs(tickYear(a.at)-tickYear(t))-Math.abs(tickYear(b.at)-tickYear(t)))[0]
@@ -4248,7 +4280,7 @@ function profile19(){
  }else if(m===2){
  body='<p class=fine18>These profiles are associated with records here. Language, practice and genetic findings describe wider communities and may cover several places and dates.</p>'+ids.map(j=>{let p=P[j];return '<article class=entry18><h3>'+p.community+'</h3><p>'+p.culture+'</p><p>'+p.review12.legacy+'</p>'+panel9(j)+'<div class=actions18>'+button18('Profile →','visit(0,'+j+')')+button18('Formation →','formation17('+j+')')+button18('Sources ↗︎','modal(&quot;Community sources&quot;,sources(P['+j+'].sources))')+'</div></article>'}).join('')+(ids.length?'':'<p>No community profile is assigned to this record.</p>')
  }else{
- body='<p class=fine18>Cliopatria boundary matches at the atlas coordinate. A regional point samples one location. Overlapping claims, changing spellings and gaps are possible. Labels identify territorial control at a reference point. Occupation and administration can differ from legal sovereignty. These dates are independent of Jewish settlement.</p>'+allpol.map(([a,b,name])=>button18('<span>'+dateText(Math.max(-597,a))+' – '+dateText(Math.min(2024,b))+'</span><b>'+escapeText(control232(n,a,name))+'</b>','change18({t:'+Math.max(-597,a)+'},true)','pol19 '+(a<=t&&b>=t?'current18':''))).join('')+(allpol.length?'':'<p>No matched territorial periods available.</p>')+credit.replace(/The Nigeria polygon.*?Archives<\/a>\./,'')
+ body='<p class=fine18>Cliopatria matches with selected local corrections. Open the note above the map for the selected year. A regional point samples one location. Overlapping claims, changing spellings and gaps are possible. Regional labels do not establish local jurisdiction. Occupation and administration can differ from legal sovereignty. These dates are independent of Jewish settlement.</p>'+allpol.map(([a,b,name])=>button18('<span>'+dateText(Math.max(-597,a))+' – '+dateText(Math.min(2024,b))+'</span><b>'+escapeText(control232(n,a,name))+'</b>','change18({t:'+Math.max(-597,a)+'},true)','pol19 '+(a<=t&&b>=t?'current18':''))).join('')+(allpol.length?'':'<p>No matched territorial periods available.</p>')+credit.replace(/The Nigeria polygon.*?Archives<\/a>\./,'')
  }
  return `<header class=head18><div><small>${kind} · Place history</small><h1>${name13(n,t)}</h1>${aliases.length?'<p class=fine18>Also known as '+aliases.join(' · ')+'</p>':''}</div>${placePicker19()}</header>
  ${clock18()}
@@ -4261,8 +4293,8 @@ function profile19(){
  <div class=actions18>${button18('Explore connections ↓','reach27()')}${current?.paper!=null?button18('Read essay →','essay('+current.paper+')'):current?.basis!=null?evidence16(current.basis):current?.ev!=null?button18('Event map →','openEvent('+current.profile+','+current.ev+','+t+')'):''}</div>
  <p class=fine18>${list.length} linked ${list.length===1?'entry':'entries'} · ${here.length} covering this year. Names are selected historical conventions. Several names could coexist.</p>
  </section>${panel27(i,t,false)}
- <section class=contextMap27><small>Political setting · ${dateText(t)}</small><h3>${pol.map(v=>escapeText(control232(n,t,v))).join(' / ')||'Boundary unavailable'}</h3><div id=titleMap27>${marks18.length===1?'Selected place':mode27===1?'Places in the same period':'Places in linked accounts'}</div>${map18()}</section></div>
- <div class=actions18>${links20(n)}${langLinks21(n)}</div><div class="nav19">${['History','Movements','Communities','Political control'].map((label,j)=>tab18(label,'change18({m:'+j+'})',j===m)).join('')}</div>
+ <section class=contextMap27><small>Political setting · ${dateText(t)}</small><h3>${pol.map(v=>escapeText(control232(n,t,v))).join(' / ')||'Boundary unavailable'}</h3>${context29(n,t)}<div id=titleMap27>${marks18.length===1?'Selected place':mode27===1?'Places in the same period':'Places in linked accounts'}</div>${map18()}</section></div>
+ <div class=actions18>${links20(n)}${langLinks21(n)}</div><div class="nav19">${['History','Movements','Communities','Political setting'].map((label,j)=>tab18(label,'change18({m:'+j+'})',j===m)).join('')}</div>
  <div class="body19">${body}</div>`
 }
 function directory19(){
@@ -5179,6 +5211,88 @@ function setMap27(i,t){
  marks18=[sites19[i],...names].slice(0,9)
  const title=$('titleMap27')
  if(title)title.textContent=marks18.length===1?'Selected place':mode27===1?'Places in the same period':'Places in linked accounts'
+}
+
+Object.assign(bib,{
+408:['Archivo de la Corona de Aragón · Reg. 3665 BIS, fols. 129v–131r','https://pares.mcu.es/ParesBusquedas20/catalogo/description/2566491/imprimir'],
+409:['The National Archives · Edward I to the sheriff of Gloucester, 18 July 1290','https://www.nationalarchives.gov.uk/image/0e8068f6-f1fa-4994-8957-a25b6ffb05fa/'],
+401:['Princeton Geniza Project · Letter 5417, image and translation','https://geniza.princeton.edu/en/documents/5417/'],
+402:['US Holocaust Memorial Museum · Greece','https://encyclopedia.ushmm.org/content/en/article/greece'],
+403:['US Holocaust Memorial Museum · Lvov','https://encyclopedia.ushmm.org/content/en/article/lvov'],
+404:['United Nations · The status of Jerusalem','https://www.un.org/unispal/en/document/auto-insert-195301'],
+405:['UNRWA · East Jerusalem','https://www.un.org/unispal/en/document/unrwa-installations-and-services-occupied-east-jerusalem'],
+406:['Metropolitan Museum of Art · The Ottoman Empire','https://www.metmuseum.org/it/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two/the-ottoman-empire'],
+407:['US diplomatic records · Iraq, editorial note 2','https://history.state.gov/historicaldocuments/frus1951v05/d340']
+})
+const claims29=[[[[104], "Contracts from Āl-Yāhūdu document Judeans living in Babylonia after exile."]], [[[105], "Aramaic papyri preserve correspondence from the Jewish garrison at Elephantine."]], [[[106], "The Greek translation of the Torah preceded the translation of other books."]], [[[107], "Diplomatic visits and the report of an expulsion in 139 BCE are distinct evidence for a Jewish presence in Rome."]], [[[0, 107], "Captivity and enslavement brought people to Rome after Jewish contacts with the city had already begun."]], [[[23], "Babylonian scholars developed their own body of discussion around the Mishnah."]], [[[108, 109], "Evidence for Jews in late antique Gaul predates medieval Ashkenaz."]], [[[110], "The Dandan Uiliq letter preserves Persian written in Hebrew characters."]], [[[111], "A tradition links the Kalonymos family to Mainz through Lucca. The identity of Charles and the itinerary remain disputed."]], [[[401], "Aden and Mangalore appear at opposite ends of a merchant letter. The catalogue dates it to the 1130s by inference."]], [[[114, 52], "Joint ordinances connect the communities of Speyer, Worms and Mainz through shared institutions."]], [[[115, 116], "Old French glosses in Rashi’s commentary preserve words used to explain Hebrew passages."]], [[[117], "English Heritage describes arrivals from Rouen after the Norman Conquest."]], [[[117], "The York massacre took place in 1190 at Clifford’s Tower."]], [[[119], "A vernacular blessing survives in a Hebrew festival prayer book from Worms."]], [[[202], "English royal records document the expulsion of 1290."]], [[[40], "Among 33 individuals from medieval Erfurt, the authors found differing affinities to eastern European comparison groups."]], [[[121, 122], "The chronology of royal expulsions in France differs from that of the pope’s territories."]], [[[25], "The 1264 privilege set out legal protections and procedures for disputes."]], [[[124], "Brest had an organized Jewish community before Vilna became a major center."]], [[[125], "In 1492 the rulers of Castile and Aragon ordered Jews who remained Jewish to leave their realms."]], [[[126], "Ottoman resettlement brought Jews to Constantinople before the expulsions from Iberia."]], [[[127, 24], "In Morocco, Iberian exiles encountered established Jewish communities with their own customs."]], [[[129, 31], "Some descendants of Iberian converts resumed public Jewish practice in Amsterdam."]], [[[122], "Papal rule gave the Comtat Venaissin a different legal history from neighboring French territories."]], [[[132, 21], "The Roman rite persisted alongside traditions brought to Rome by later arrivals."]], [[[133, 69], "Arabic-speaking Jews and families of Iberian origin shared institutions in Aleppo."]], [[[134], "In 1654 a group of 23 Jewish refugees reached New Amsterdam from Brazil."]], [[[135], "The copper plates record privileges for Joseph Rabban on the Malabar coast. The date is approximate."]], [[[29, 103], "The 1489 inscription looks back to a synagogue foundation in 1163. More than three centuries separate the two dates."]], [[[136, 137], "Accounts of the formation of Beta Israel depend on how historians interpret changing highland identities."]], [[[333], "The Paradesi synagogue at Mattancherry is traditionally dated to 1568."]], [[[139], "Researchers have challenged the identification of a building at Qanīʾ as a synagogue."]], [[[68, 102], "The histories of Jewish life in Tunis and on Djerba center on different local institutions."]], [[[30, 20], "Jewish Neo-Aramaic in Zakho and Judeo-Arabic in Baghdad belong to different language traditions."]], [[[15, 72, 28], "Juhuri, Georgian and Bukharan Jewish speech have distinct linguistic histories."]], [[[141, 100], "The annexation of Galicia changed the state governing its residents in 1772."]], [[[142, 143], "The designation Saturday oil pressers connects occupation and Sabbath observance on the Konkan coast."]], [[[144, 74], "The forced conversion in Mashhad in 1839 led some families to move into Central Asia."]], [[[145], "The Crémieux Decree extended French citizenship to most indigenous Algerian Jews in 1870."]], [[[146], "Hometown associations helped immigrants maintain ties based on their places of origin."]], [[[147, 66], "In Crimea, the name Krymchak distinguished a Rabbanite community from its Karaite neighbors."]], [[[148, 94], "Under Nazi occupation, the classification of Krymchaks as Jews exposed them to mass murder."]], [[[149], "Italian authorities deported Jews from Cyrenaica to Giado in 1942."]], [[[90, 150], "Bulgarian authorities handed over Jews from occupied territories in Greece and Yugoslavia for deportation."]], [[[86], "German authorities began deporting Jews from Salonika in 1943."]], [[[12], "Displaced persons camps continued to house survivors after liberation."]], [[[152], "Iraqi legislation separated registration for loss of nationality from subsequent restrictions on property."]], [[[153, 67], "After Suez, expulsions and property restrictions contributed to departures from Egypt."]], [[[154], "Negotiations over permission to emigrate changed the conditions of departure from Morocco."]], [[[155], "Some Soviet emigrants changed their intended destination while in transit through Europe."]], [[[26], "Operation Moses evacuated Ethiopian Jews who had reached Sudan."]], [[[28, 72, 15], "Bukharan, Georgian and Mountain Jewish histories cannot be distinguished by a shared destination alone."]], [[[117, 300], "Accounts of migration from Rouen and records of English Jewish communities put the Channel crossing in its medieval setting."]], [[[301], "The Worms synagogue, ritual bath and women’s prayer hall reflect successive phases of building after 1096."]], [[[302], "Jewish councils coordinated tax assessments across communities and met at major fairs."]], [[[303], "Brest, Grodno and Pinsk coordinated through a Lithuanian council from 1623."]], [[[349], "Herz Homberg directed German-language Jewish schooling in Habsburg Galicia."]], [[[305, 201], "Separate congregations shared a building in the Roman ghetto."]], [[[61, 222], "Ioannina retained Romaniote practice in a region where Sephardi rites spread widely."]], [[[307, 347], "The Ibn Tibbon family translated Arabic scholarship into Hebrew in Provence."]], [[[308], "Reports from Belmonte describe religious practices transmitted in households."]], [[[309], "Three Portuguese Jewish congregations in Amsterdam merged into one."]], [[[310, 350], "The Nahmias printers brought Hebrew printing to Ottoman Constantinople."]], [[[163], "Cloth production connected Jewish artisans in Salonika across congregations."]], [[[235], "Izmir attracted Jewish migrants from several parts of the Ottoman world."]], [[[164, 165], "Sofia’s congregational names preserved distinctions that outlasted changes in worship."]], [[[314], "Castilian exiles issued their own ordinances in Fez after the expulsion."]], [[[220], "Contact with Arabic and later Spanish shaped Haketia in northern Morocco."]], [[[316, 348], "Refugees from the violence of 1391 reached Algiers before the general expulsion of 1492."]], [[[68, 140], "Grana and Twansa organized separately in Tunis."]], [[[170, 169], "A Hebrew press began operating on Djerba in the early twentieth century."]], [[[77, 172], "Jewish schools and communal leadership changed in Tripoli under late Ottoman rule."]], [[[320], "The Rolo family’s commercial history places Sephardi merchants in nineteenth-century Alexandria."]], [[[321, 23], "The names of the academies of Sura and Pumbedita persisted after their leadership moved to Baghdad."]], [[[322], "Shahin retold biblical stories in Persian verse written in Hebrew letters."]], [[[177], "Reports from 1827 and 1848 give different counts of Jewish families in Zakho."]], [[[324], "Migrants from Aleppo and Damascus built institutions in New York."]], [[[325], "In his 1172 letter Maimonides addressed a request for guidance from Yemen."]], [[[326, 185], "The end of serfdom in Georgia changed where formerly dependent families could settle."]], [[[327], "Jewish families sought refuge in Derbent from rural Dagestan after the Russian conquest."]], [[[328, 88], "Joseph Maman’s arrival in Bukhara linked local worship to practices brought from abroad."]], [[[329], "A group led by Abba Mahari attempted to reach Jerusalem in 1862."]], [[[330], "Samuel Ezekiel Divekar established a Bene Israel synagogue in Bombay in 1796."]], [[[331, 189], "Kerala Jewish families settled in several Israeli communities during the 1950s."]], [[[332], "Galia Hacco carried a repertoire of Malayalam songs from Kerala to Israel."]], [[[333], "Accounts of the synagogue describe restrictions on the participation of freed people and their descendants."]], [[[334, 215], "Merchant families with ties to Iraq and India established a community in Singapore."]], [[[335], "The British Library tentatively dates the Kaifeng scroll Add MS 19250 to 1643–63."]], [[[94, 226], "The name Krymchak came into use after the community it describes had developed."]], [[[337], "A privilege of 1441 documents the legal position of Karaites at Trakai."]]]
+const more29={
+15:[[409,'Edward I’s letter to the sheriff of Gloucester orders safe conduct for departing Jews at their own expense.']],
+8:[[51,'The Rhineland settlements have a history independent of the family tradition.'],[41,'The study models European ancestry in Ashkenazi samples. It cannot trace a particular family to Lucca.']],
+9:[[112,'The larger collection places this letter in a network of Indian Ocean correspondence.']],
+10:[[40,'Medieval DNA from Erfurt provides a later comparison. It cannot identify who drafted the ordinances.']],
+11:[[32,'The development of Yiddish is a separate question from the language of Rashi’s glosses.']],
+12:[[42,'Genomes from Norwich show affinities to Ashkenazi comparison samples. The study cannot establish a route from Rouen.']],
+13:[[42,'Researchers analyzed six people from the Norwich well. They were investigating a different burial site from York.']],
+16:[[40,'The authors infer that a population bottleneck had already occurred by the time these individuals lived.']],
+20:[[408,'The Aragonese register places the decree at Granada on 31 March 1492. The catalogue identifies the relevant folios.'],[31,'The later formation of western Sephardi communities involved descendants of converts as well as routes of exile.']],
+22:[[220,'Haketia preserves contact between Judeo-Spanish and Arabic in northern Morocco.']],
+28:[[46,'A modern Cochin sample cannot date the grant or establish descent from its recipient.']],
+31:[[189,'Jewish life in Kerala predates the synagogue in Mattancherry.']],
+32:[[138,'The exile to Mawza is recorded separately, many centuries later.']],
+37:[[50,'The Bene Israel study estimates admixture from present-day samples. Occupational labels cannot date that process.']],
+45:[[151,'In Ioannina, the deportation followed in March 1944.'],[402,'Germany took over the Italian zone in September 1943.']],
+46:[[13,'Aid organizations helped displaced people arrange onward migration.']],
+47:[[73,'The Farhud occurred in Baghdad in 1941.'],[407,'The diplomatic edition records an asset freeze in March 1951.']],
+53:[[42,'The Norwich study concerns people buried in England. Genetic affinity alone cannot identify their French hometowns.']],
+86:[[333,'The date attributed to the synagogue describes a building. It cannot establish when the first Jewish families arrived.']],
+88:[[29,'Earlier inscriptions preserve retrospective accounts of settlement.']]
+}
+for(const [i,rows] of Object.entries(more29))for(const [id,note] of rows)claims29[i].push([[id],note])
+const issues29={
+8:['Disputed route','A family story names Lucca. Neither a royal order nor an itinerary is established here.'],
+16:['Model estimate','A bottleneck is inferred from patterns in the genomes. Its exact place cannot be read from the cemetery.'],
+28:['Approximate date','The grant is evidence of privileges. The date of settlement remains open.'],
+29:['Later testimony','The inscription is evidence of what the community remembered in 1489.'],
+30:['Contested origins','Definitions of the community change across the written record.'],
+32:['Disputed identification','The function of the excavated building is contested.'],
+41:['Changing terminology','Krymchak is a later collective name. Earlier communities used other terms.'],
+44:['Changing borders','Occupation extended beyond the borders of prewar Bulgaria.'],
+45:['Change of control','A single year can span two occupation regimes.'],
+61:['Household testimony','The survival of a practice in one household cannot establish continuous observance in others.'],
+76:['Conflicting counts','The reports come from different years and may use different definitions of a family.'],
+85:['Personal testimony','One singer’s memories preserve a particular repertoire.'],
+88:['Catalogue estimate','The dating of the manuscript is provisional.'],
+89:['Changing terminology','A name adopted over time cannot date the formation of the community.'],
+90:['Origin tradition','The charter records rights. It cannot establish the route described in the tradition.']
+}
+function type29(n){
+ if(n===408)return 'Archive catalogue'
+ if(n===409)return 'Primary text · facsimile and transcript'
+ if(n===401||n===325)return 'Primary text · translation'
+ if(n===335)return 'Manuscript catalogue'
+ if(n===407)return 'Documentary edition · editorial note'
+ if(n===202)return 'Archive teaching collection'
+ if([96,105,112,113,146,300].includes(n))return 'Archive or collection guide'
+ if(n===152)return 'Legal compilation'
+ if([40,41,42,43,44,45,46,47,48,49,50,60,62,63,120].includes(n))return 'Original genetic research'
+ if([301,114,52].includes(n))return 'Heritage documentation'
+ if([309,132,204].includes(n))return 'Community history'
+ if([308].includes(n))return 'Reporting'
+ return 'Secondary source'
+}
+function notes29(j){
+ const flag=issues29[j]
+ return '<div class=notes29>'+claims29[j].map(([ids,s])=>'<section><p>'+s+'</p>'+sources(ids)+'</section>').join('')+
+ (flag?'<aside><b>'+flag[0]+'</b> · '+flag[1]+'</aside>':'')+'</div>'
+}
+function doubts29(){
+ modal('Questions in the evidence','<div class=notes29><p>These selected accounts show where a date, a name or a journey needs qualification. Each account links specific claims to sources. Other details may rely on the wider reading list.</p><details><summary>How to read source labels</summary><p>Primary texts preserve words from the period, sometimes through translation. A catalogue describes an object. Secondary works interpret earlier evidence. Original genetic research measures samples and may use models to infer past events. These labels describe what you can inspect at the link. They do not rank reliability.</p><p>A missing map record can reflect the atlas’s limited coverage. A gap in the surviving evidence is a separate question.</p></details>'+
+ Object.entries(issues29).map(([j,[tag,reason]])=>'<section><small>'+tag+' · '+stampPaper(papers[j])+'</small><button onclick="open29('+j+')">'+papers[j].title+' →</button><p>'+reason+'</p></section>').join('')+'</div>')
+}
+function open29(j){
+ $('modal').close();essay(j)
+ const box=document.querySelector('.claims29')
+ box.open=true;box.querySelector('summary').focus({preventScroll:true});box.scrollIntoView({block:'start'})
 }
 
 restore();loadPolities()
