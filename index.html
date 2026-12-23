@@ -126,6 +126,25 @@ main{min-width:0;padding:30px clamp(24px,3vw,64px) 56px}.heading{display:flex;ga
 .notes29 aside{background:#f5efe2;color:#594429;padding:12px;font:14px/1.5 system-ui}
 #main .claims29 button,#inside .notes29 button,.indexHead button[onclick="doubts29()"]{display:block;white-space:normal;text-align:left;min-height:44px;color:#165950;font:600 15px/1.35 system-ui;padding:6px 0}
 .citations .sub{overflow-wrap:anywhere;white-space:normal}
+.read26,.guide26{font:15px/1.5 system-ui;color:#213936;border-block:1px solid var(--line);padding:0;margin:15px 0;background:transparent;overflow-wrap:anywhere}
+#main .read26 summary,#inside .read26 summary,#main .guide26 summary,#inside .guide26 summary{cursor:pointer;display:list-item;min-height:44px;padding:12px 0;color:#115952;font:600 15px/1.4 system-ui;white-space:normal}
+.text26,.guide26[open]{padding-bottom:14px}
+#main .text26 p,#inside .text26 p,.guide26 p{font:15px/1.52 system-ui;margin:9px 0;max-width:none}
+#main .patterns26,#inside .patterns26{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#main .patterns26 button,#inside .patterns26 button{font:600 14px/1.3 system-ui;color:#155852;min-height:44px;border:1px solid #a1b5ab;white-space:normal;text-align:center;padding:5px;justify-content:center}
+#main .patterns26 button[aria-pressed=true],#inside .patterns26 button[aria-pressed=true]{background:#155852;color:white}
+.sketch26{max-width:380px;margin:16px auto 10px}
+.sketch26 svg{display:block;width:100%;height:auto}
+.sketch26>div,.plot26 footer{display:flex;justify-content:space-between;font:13px/1.5 system-ui;color:#485d57}
+.guide26 small{font:13px/1.4 system-ui;color:#485d57;letter-spacing:normal;text-transform:none}
+.models26{margin:14px 0 8px;max-width:640px}
+.plot26{margin:15px 0;font:14px/1.45 system-ui}
+.plot26>div{background:#dae3df;height:10px;position:relative;margin:5px 0 12px}
+.plot26 i{position:absolute;height:100%;background:#16665c}
+.duo>.compare26{grid-column:1/-1;max-width:700px}
+#main #culture,#main #evidence,#main #questions12{scroll-margin-top:125px}
+#main .article26{max-width:720px}
+#main .article26 .guide26{max-width:535px}
 </style>
 <style>html{--ink:#202422;--paper:#f8f7f2;--line:#c9cdc7;--muted:#505d60;--rust:#aa402b;--pine:#2449a0;--wash:#e8edf6;--top:66px;--pad:clamp(18px,3vw,52px);font-variant-numeric:tabular-nums}
 body{font:16px/1.55 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
@@ -1196,7 +1215,7 @@ function sources(ids){return '<div class=citations>'+[...new Set(ids)].map(n=>{l
 function related(p){let list=idx>=36?btn('Browse history','visit(2)','globe'):btn('History · '+chapters[historyIndex[idx]][1],'visit(2,'+historyIndex[idx]+')','globe');if(p.study!=null)list+=btn('Genetics · '+G[p.study][1],'choose('+p.study+')','dna');return '<div class=links>'+list+btn('Compare with '+P[compared[idx]].community,'second=compared[idx];render()','compare')+'</div>'}
 function pair(){
 let ps=[P[idx],P[second]],cells=f=>ps.map(f).join('')
-return '<div class=bar><small>Community comparison</small><div class=row>'+btn('Swap','swap()')+btn('Close','visit(0,idx)','close')+'</div></div><div class="duo pair">'+cells((p,i)=>'<button onclick="picker('+(i?2:3)+')">'+p.community+ic('search')+'</button>')+'</div>'+([30,31].includes(idx)&&idx+second===61?indiaStory(true):'')+relationships15(idx,second)+'<div class=duo>'+Object.entries({evidence:'Evidence type',sample:'Study sample or estimate',ancestry:'Ancestry and relatedness',contact:'Mixing and contact',founders:'Founder effects and isolation',limits:'Limits of the evidence',culture:'Language and culture',events:'Historical timeline',sources:'Sources'}).map(([k,t])=>k==='events'?pairGraphic():'<div class=cap>'+t+'</div>'+cells((p,i)=>'<div>'+(k==='sources'?sources(p.sources):p[k])+'</div>')).join('')+'</div>'
+return '<div class=bar><small>Community comparison</small><div class=row>'+btn('Swap','swap()')+btn('Close','visit(0,idx)','close')+'</div></div><div class="duo pair">'+cells((p,i)=>'<button onclick="picker('+(i?2:3)+')">'+p.community+ic('search')+'</button>')+'</div>'+relationships15(idx,second)+([30,31].includes(idx)&&idx+second===61?indiaStory(true):'')+'<div class=duo>'+Object.entries({culture:'Language and culture',events:'Historical timeline',read:'',evidence:'Evidence type',sample:'Study sample or estimate',ancestry:'Ancestry and relatedness',contact:'Mixing and contact',founders:'Founder effects and isolation',limits:'Limits of the evidence',sources:'Sources'}).map(([k,t])=>k==='read'?compare26(idx,second):k==='events'?pairGraphic():'<div class=cap>'+t+'</div>'+cells((p,i)=>'<div>'+(k==='sources'?sources(p.sources):p[k])+'</div>')).join('')+'</div>'
 }
 function swap(){let i=second;second=idx;indices[0]=i;render()}
 let routes=[],points={},selected=-1,cv,ctx,x,y,k,r,w,h,hits=[],labels=[]
@@ -1265,7 +1284,7 @@ function evidence16(n,essay=false){
 function explain16(n,essay){
  if(!essay&&evidence22(n))return
  const o=(essay?papers:origins)[n],codes=(essay?essays16:basis16)[n]
- modal(o.title,'<small>'+(essay?stampPaper(o):rangeName(o))+'</small>'+(essay?notes29(n):'')+evidence232(essay?{...o,sources:o.sources.filter(id=>!claims29[n].some(([ids])=>ids.includes(id)))}:o,essay)+'<h3>Reading the evidence</h3>'+[...codes].map(row16).join('')+(essay?'<details><summary>Limits of this account</summary><p>'+o.limit+'</p></details>':'<p class=sub>'+dateText(o.at)+' is a map reference within the reading window.</p>'))
+ modal(o.title,'<small>'+(essay?stampPaper(o):rangeName(o))+'</small>'+(essay?notes29(n):'')+evidence232(essay?{...o,sources:o.sources.filter(id=>!claims29[n].some(([ids])=>ids.includes(id)))}:o,essay)+(essay?'':stage26(o.profile))+'<h3>Reading the evidence</h3>'+[...codes].map(row16).join('')+(essay?'<details><summary>Limits of this account</summary><p>'+o.limit+'</p></details>':'<p class=sub>'+dateText(o.at)+' is a map reference within the reading window.</p>'))
 }
 function period16(o,t){
  const outside=t<o.a||t>o.b
@@ -1412,8 +1431,8 @@ if(tab===2&&!sourceContext){let target=periodDates[idx],regions=new Set(matchesA
 if(false)html+='<button class="back sub" onclick="visit(0)">'+ic('left')+'Profile · '+P[indices[0]].community+'</button>'
 if(second>=0)html=pair()
 else if(tab===0){
-html+=profileIntro(p)+'<p class=intro>'+p.ancestry+'</p><div class=meta><strong>'+ic('dna')+p.evidence+'</strong><span>'+p.sample+'</span></div>'+panel9(idx)+'<div class=jumps><a href="#map">Formation map</a><a href="#formation-network" onclick="event.preventDefault();formation17(idx,thread11.n)">Formation diagram</a><a href="#questions12" onclick="event.preventDefault();document.getElementById(&quot;questions12&quot;).scrollIntoView()">Ten questions</a><a href="#evidence">Evidence</a><a href="#culture">Culture</a><a href="#sources">Sources ('+p.sources.length+')</a></div>'+mapHTML(p)
-html+=read25(idx)+dossier12(idx)+geneticRange(idx)+'<section class=block id=evidence><div class=bar><h2>Reading the evidence</h2><button class=sub onclick="help()">'+ic('help')+'How to interpret it</button></div><div class=findings>'+[['Mixing and contact',p.contact],['Founder effects and isolation',p.founders],['Limits of the evidence',p.limits],['Language and culture',p.culture]].map(([t,b],i)=>'<div class=entry '+(i===3?'id=culture':'')+'><h3>'+t+'</h3><p>'+b+'</p></div>').join('')+'</div>'+related(p)+'</section>'}
+html+=profileIntro(p)+'<div class=jumps><a href="#map">Formation map</a><a href="#formation-network" onclick="event.preventDefault();formation17(idx,thread11.n)">Formation diagram</a><a href="#questions12" onclick="event.preventDefault();document.getElementById(&quot;questions12&quot;).scrollIntoView()">Ten questions</a><a href="#culture">Culture</a><a href="#evidence">'+(source9[idx].length?'DNA evidence':'Evidence limits')+'</a><a href="#sources">Sources ('+p.sources.length+')</a></div>'+mapHTML(p)
+html+=read25(idx)+'<section class="block article26" id=culture><h2>Language and tradition</h2><p>'+p.review12.legacy+'</p>'+profileLanguages26(idx)+'</section>'+dossier12(idx)+'<section class=block id=evidence><div class=bar><h2>'+questions26[idx]+'</h2><button class=sub onclick="help()">'+ic('help')+'How to interpret it</button></div><div class=article26><p>'+answer26(idx)+'</p><div class=meta><strong>'+(source9[idx].length?ic('dna'):'')+scope9[bucket9(idx)][0]+'</strong><span>'+p.sample+'</span></div><p>'+p.ancestry+'</p>'+panel9(idx)+models26(idx)+(source9[idx].length?guide26(idx===0?3:[30,31].includes(idx)?1:0):'')+'</div><div class=findings>'+[['Mixing and contact',p.contact],['Founder effects and isolation',p.founders]].map(([t,b])=>'<div class=entry><h3>'+t+'</h3><p>'+b+'</p></div>').join('')+'</div>'+related(p)+'</section>'}
 else{
 html+=(tab===1?studyHead(p):'')+'<p class=intro>'+p[tab===1?3:2]+'</p><div class=player><input aria-label="Select episode" type=range min=0 max="'+(seq.length-1)+'" value="'+at+'" oninput="scrub(this)" onchange="visit(tab,seq[+this.value],true)"><span class=sub id=progress>'+(at+1)+' / '+seq.length+'</span>'+(tab===1?'<label><input type=checkbox '+(overlay?'checked':'')+' onchange="overlay=this.checked;render(false)">Language &amp; culture</label>':'')+'</div><p id=preview class=sub></p>'
 if(tab===2)html+='<div class=row><select aria-label="Follow a tradition" onchange="follow(this.value)"><option value="-1">All historical chapters</option>'+rows.map((a,j)=>'<option value="'+j+'" '+(group===j?'selected':'')+'>'+a[0]+'</option>').join('')+'</select><a class=sub href="#branches">Branching timeline ↓</a></div>'
@@ -2595,6 +2614,9 @@ function restore(){
  try{restoreBody11()}finally{save11();restoring27=false}
 }
 function restoreBody11(){
+ if(location.hash==='#two-coasts'){restoring=true;try{compareNow(30,31)}finally{restoring=false}return}
+ const direct26=location.hash.match(/^#community[/](\d+)(?:[/](evidence|culture))?$/)
+ if(direct26&&P[+direct26[1]]){restoring=true;try{visit(0,+direct26[1]);if(direct26[2])$(direct26[2]).scrollIntoView()}finally{restoring=false}return}
  if(location.hash==='#evidence'){restoring=true;try{paperIndex();doubts29()}finally{restoring=false}return}
  const readLink=location.hash.match(/^#history[/]([0-9]+)$/)
  if(readLink&&papers[+readLink[1]]){restoring=true;try{when=papers[+readLink[1]].at;essay(+readLink[1])}finally{restoring=false}return}
@@ -2723,7 +2745,7 @@ return '<p class=opening>'+questions[idx]+'</p>'+link('Open genetics explorer �
 function studyLimit(i){return '<div class=note><h3>Limits of inference</h3>'+(i===2?'Historical accounts describe communities and institutions. They cannot assign ancestry to individual families.':'A sample represents the individuals studied. It cannot define a community or determine cultural affiliation. ')+(i>=13?'Admixture means ancestors from different populations had children together. The estimated timing depends on which populations researchers use for comparison.':'')+' '+link('Terms & methods','help()')+'</div>'}
 function indiaStory(pairMode){
  let ids=pairMode?[idx,second]:[30,31],cols=(a,b)=>ids.map(i=>'<div>'+(i===30?a:b)+'</div>').join('')
- return '<section class=india><h2>Two coasts of western India</h2><div class=actions18><button onclick="go20(6)">Compare ancestry dates →</button><button onclick="go21(16,17,1850)">Marathi and Jewish Malayalam →</button></div>'+(pairMode?'<p>Long shared DNA segments suggest possible recent contact between the two coasts. Shared ancestry also contributes.</p>'+go6('What connects the two communities? ↓','document.getElementById(&quot;relation15&quot;).scrollIntoView()'):'')+'<canvas class=locator width=1100 height=390 role=img aria-label="The Konkan coast lies north of the Malabar coast on the Arabian Sea."></canvas><div class=duo>'+cols('<h3>Bene Israel</h3>Konkan · Marathi','<h3>Cochin Jews</h3>Malabar · Judeo-Malayalam')+'<div class=cap>Recorded presence</div>'+cols('Settlement dates remain uncertain. In the 18th and 19th centuries families moved from coastal villages to Bombay.','Copper plates from around 1000 record privileges for Joseph Rabban. New arrivals joined established congregations in the 16th century.')+'<div class=cap>Genome-wide samples · Waldman and colleagues</div>'+cols(link('18 participants →','visit(1,13)'),link('21 participants →','visit(1,14)'))+'</div><h3>When did ancestors mix?</h3><p>ALDER uses patterns of inherited DNA to estimate how many generations passed since populations mixed. Each bar spans estimates using different reference groups.</p><div class=timebars>'+ids.map((i,j)=>'<div class=bar><b>'+P[i].community+'</b> '+(i===30?'33–19':'22–13')+' generations ago</div><div class=axis><i style="background:'+pair16[j]+';left:'+(i===30?'5.714%;width:40%':'37.143%;width:25.714%')+'"></i></div>').join('')+'<div class=ticks><b>35</b><b>30</b><b>25</b><b>20</b><b>15</b><b>10</b><b>5</b><b>0</b></div><div class=bar><span>Older</span>Sampling</div></div><p>The hatched overlap covers 22–19 generations ago. The ranges describe variation between models. They give neither confidence intervals nor the duration of migration.</p><details><summary>Reference groups and modeled ancestry</summary><p>GLOBETROTTER assigned 55% to Indian and 45% to Jewish reference populations for the Bene Israel sample. The Cochin study reported 79% and 21% respectively. Each estimate depends on its reference populations. They cannot measure cultural identity.</p><p>The model matches stretches of DNA to combinations of sampled groups. For Bene Israel, the Jewish component drew chiefly on Greek, Yemenite and other Middle Eastern Jewish groups. The Indian component favored groups with higher Ancestral South Indian ancestry. The authors caution that some Indian ancestry may be assigned to the Jewish component. In the Cochin model, Yemenite Jews account for about 49% of the Jewish component, with Greek and Moroccan Jews together accounting for about 33% of that component. Those fractions refer to one part of the model, not the whole genome.</p></details>'+(!pairMode?india15():'')+'<p class=note>Both samples show ancestry shared with Indian and Jewish populations. Kerala’s documentary record predates the modeled contact. Neither estimate establishes when a community began or whether the same journeys connected the two coasts.</p>'+(!pairMode?link('Compare full profiles →','compareIndia()'):'')+link('View movements →','indiaFilm()')+$('illustrations').content.querySelector('#indiaPanel p.sub').outerHTML+'</section>'
+ return '<section class=india><h2>Two coasts of western India</h2><div class=actions18><button onclick="go21(16,17,1850)">Marathi and Jewish Malayalam →</button><button onclick="go20(6)">Compare ancestry dates →</button></div>'+(pairMode?'<p>Marathi on the Konkan coast and Malayalam in Kerala preserve two local histories. Shared DNA could reflect common ancestors or later contact between the coasts.</p>':'')+'<canvas class=locator width=1100 height=390 role=img aria-label="The Konkan coast lies north of the Malabar coast on the Arabian Sea."></canvas><div class=duo>'+cols('<h3>Bene Israel</h3>Konkan · Marathi','<h3>Cochin Jews</h3>Malabar · Judeo-Malayalam')+'<div class=cap>Recorded presence</div>'+cols('Settlement dates remain uncertain. In the 18th and 19th centuries families moved from coastal villages to Bombay.','Copper plates from around 1000 record privileges for Joseph Rabban. New arrivals joined established congregations in the 16th century.')+'<div class=cap>Genome-wide samples · Waldman and colleagues</div>'+cols(link('18 participants →','visit(1,13)'),link('21 participants →','visit(1,14)'))+'</div><h3>When did ancestors mix?</h3><p>ALDER uses patterns of inherited DNA to estimate how many generations passed since populations mixed. Each bar spans estimates using different reference groups.</p><div class=timebars>'+ids.map((i,j)=>'<div class=bar><b>'+P[i].community+'</b> '+(i===30?'33–19':'22–13')+' generations ago</div><div class=axis><i style="background:'+pair16[j]+';left:'+(i===30?'5.714%;width:40%':'37.143%;width:25.714%')+'"></i></div>').join('')+'<div class=ticks><b>35</b><b>30</b><b>25</b><b>20</b><b>15</b><b>10</b><b>5</b><b>0</b></div><div class=bar><span>Older</span>Sampling</div></div><p>The hatched overlap covers 22–19 generations ago. The ranges describe variation between models. They give neither confidence intervals nor the duration of migration.</p><details><summary>Reference groups and modeled ancestry</summary><p>GLOBETROTTER assigned 55% to Indian and 45% to Jewish reference populations for the Bene Israel sample. The Cochin study reported 79% and 21% respectively. Each estimate depends on its reference populations. They cannot measure cultural identity.</p><p>The model matches stretches of DNA to combinations of sampled groups. For Bene Israel, the Jewish component drew chiefly on Greek, Yemenite and other Middle Eastern Jewish groups. The Indian component favored groups with higher Ancestral South Indian ancestry. The authors caution that some Indian ancestry may be assigned to the Jewish component. In the Cochin model, Yemenite Jews account for about 49% of the Jewish component, with Greek and Moroccan Jews together accounting for about 33% of that component. Those fractions refer to one part of the model, not the whole genome.</p></details>'+(!pairMode?india15():'')+'<p class=note>Both samples show ancestry shared with Indian and Jewish populations. Kerala’s documentary record predates the modeled contact. Neither estimate establishes when a community began or whether the same journeys connected the two coasts.</p>'+(!pairMode?link('Compare full profiles →','compareIndia()'):'')+link('View movements →','indiaFilm()')+$('illustrations').content.querySelector('#indiaPanel p.sub').outerHTML+'</section>'
 }
 function drawIndia(c){
  let t=c.getContext('2d'),u=c.clientWidth||360,v=215;c.width=u*2;c.height=v*2;t.scale(2,2);t.fillStyle='#dfebef';t.fillRect(0,0,u,v);t.save();t.translate(u/2-75*13,14*13+v/2);t.scale(13,13);t.fillStyle='#e7e5dc';t.fill(land,'evenodd');t.strokeStyle='#889699';t.lineWidth=.07;t.stroke(land);t.restore()
@@ -3052,7 +3074,7 @@ function journey(j=0,k=0){
  ${bridge?`<p class=bridge6><strong>${bridge[0]}</strong> ${bridge[1]}</p>`:''}
  <p>${o.desc}</p>
  <div class=utility6>${go6('Period map · '+dateText(o.at),'traceProfile('+key+')')}${go6('Sources ↗︎','modal(&quot;Evidence for this step&quot;,sources(['+kin+']))')}${go6('World snapshot','snap8('+o.at+')')}${go6('Network','net8('+o.profile+')')}${go6('Parallel histories','explore('+o.at+')')}</div>
- ${evidence6(o.profile)}<details><summary>Genetics, language and culture</summary><p>${p.ancestry}</p><p>${p.limits}</p><p>${p.culture}</p>${p.study!=null?go6('Research chapter →','visit(1,'+p.study+')'):''} ${go6('Community sources','modal(&quot;Sources&quot;,sources(['+p.sources+']))')}</details>
+ ${evidence6(o.profile)}<details><summary>Culture and genetic evidence</summary><p>${p.culture}</p>${stage26(o.profile)}${p.study!=null?go6('Research chapter →','visit(1,'+p.study+')'):''} ${go6('Community sources','modal(&quot;Sources&quot;,sources(['+p.sources+']))')}</details>
  </div><div><small>Steps in this history</small><div class=steps6>${ids.map((id,i)=>`<button aria-current="${i===k}" onclick="journey(${j},${i})"><small>${rangeName(origins[id])}</small>${origins[id].title}</button>`).join('')}</div>
  <p class=hint6>Steps may overlap or revisit a period. Only the movement shown in each step is mapped. A change of scene implies no family connection.</p>
  <h3>Follow another branch</h3>${also.map(id=>go6(origins[id].title+' →','jump6('+id+')')).join('')}
@@ -3402,6 +3424,7 @@ function evidence9(i){
  return '<div class=limit9><small>'+scope9[s][0]+'</small><b>'+p.sample+'</b><p>'+scope9[s][1]+'</p><p>'+p.limits+'</p>'+sources(links)+'</div>'
 }
 function panel9(i){
+ if(pageMode==='article'&&tab===0)return '<details class=scope9><summary>'+(source9[i].length?'Study sources and limits':'Historical sources and gaps')+'</summary>'+evidence9(i)+go6('Compare evidence across communities →','audit9('+i+')')+'</details>'
  return '<details class=scope9><summary>'+mark16(source9[i].length?'G':'H')+'　'+scope9[bucket9(i)][0]+' · What was studied?</summary>'+evidence9(i)+go6('Compare evidence across communities →','audit9('+i+')')+'</details>'
 }
 let view9={id:-1,group:-1,route:-1}
@@ -3637,7 +3660,7 @@ function line11(i=thread11.i,n=thread11.n,mode=thread11.mode,t=thread11.t,follow
  }else if(mode===2){tag=['Compare traditions','#13605b'];text=q.culture}
  return `<div class=twig11 style="--branch:${tag[1]}"><small>${tag[0]} · ${rangeName(peer)}</small><button onclick="line11(${v},${peer.key},${mode},${peer.at},true)">${q.community} →</button><p>${text}</p>${mode===1&&pid6.includes(i)&&pid6.includes(v)?go6('Inspect pair',"lab('rank',"+pid6.indexOf(i)+","+pid6.indexOf(v)+")"):go6('Compare accounts','compareNow('+i+','+v+')')}</div>`
  }
- let story=mode===0?'<p>'+o.desc+'</p>'+traceKey(o)+evidence16(o.key):mode===1?'<small>'+scope9[bucket9(i)][0]+'</small><p>'+p.ancestry+'</p><p>'+p.contact+'</p>'+geneticRange(i)+'<p>'+p.limits+'</p>'+go6('Inspect evidence →','audit9('+i+')'): '<p>'+p.culture+'</p><p>'+o.desc+'</p>'+go6('Language map →','map11(2)')
+ let story=mode===0?'<p>'+o.desc+'</p>'+traceKey(o)+evidence16(o.key):mode===1?'<p>'+p.culture+'</p><small>'+scope9[bucket9(i)][0]+'</small><p>'+p.ancestry+'</p><p>'+p.contact+'</p>'+geneticRange(i)+'<p>'+p.limits+'</p>'+go6('Inspect evidence →','audit9('+i+')'): '<p>'+p.culture+'</p><p>'+o.desc+'</p>'+go6('Language map →','map11(2)')
  if(mode===1){
  const a=pid6.indexOf(i)
  if(a>=0)story+=go6('Compare '+pop6[a]+' samples →',"lab('rank',"+a+","+(a===3?6:3)+")")
@@ -3782,7 +3805,7 @@ function relationships15(a,b){
  html+=common.length?'<h3>Accounts covering both communities</h3>'+common.map(o=>paperButton(o.key)).join(''):'<p>The atlas has no joint historical essay indexed for this pair. Separate accounts can suggest connections to investigate. A shared location or ritual alone cannot establish intermarriage.</p>'
  let shared=[...new Set(A.events.flatMap(e=>e.places))].filter(n=>B.events.some(e=>e.places.includes(n)))
  if(shared.length)html+='<p><b>Places in both milestone lists</b> · '+shared.join(', ')+'. Compare the dates below to check for overlap.</p>'
- return html+(same?'<p>These profiles link to the same study. Counting it twice would overstate the evidence.</p>':'')+'<p>Compare the samples, contact histories and languages below.</p></section>'
+ return html+(same?'<p>These profiles link to the same study. Counting it twice would overstate the evidence.</p>':'')+'<p>Compare language, migration and study samples below.</p></section>'
 }
 function india15(){return `<div class=india15><h3>Teachers between two coasts</h3><p>By roughly the eighteenth century, the history of the Bene Israel on the Konkan coast intersects with that of Kochi. Jews from Kochi taught religious practices and later served as cantors and scribes. The precise circumstances of first contact remain uncertain.</p><p>The Cochin study directly compared inherited DNA segments. When researchers counted only longer shared segments, Bene Israel ranked highest among the other Indian and Jewish groups studied. That is consistent with more recent gene flow between the communities. Shared Indian and Jewish ancestry also contributes to similarity. The evidence cannot identify a founding voyage or tell us which families married.</p><p>Several episodes of mixing could also explain why the genetic estimates are later than the copper plates. A date for mixing cannot date the first settlement.</p><a href="https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/judaism-judaism-asia" target="_blank" rel="noopener">Teaching and community life ↗︎</a> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5020127/" target="_blank" rel="noopener">Cochin study · Discussion ↗︎</a> <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0152056" target="_blank" rel="noopener">Bene Israel study · Fig. 4 ↗︎</a></div>`}
 function read15(id,point,avoid=[]){
@@ -4466,7 +4489,7 @@ function evidence22(n){
  }[n]
  if(!copy)return false
  const o=origins[n]
- modal(o.title,'<small>'+rangeName(o)+'</small><h3>What supports this account?</h3><p>'+copy+'</p>'+(n===34?'<p>'+cite20('Jewish Language Project · Haketia','https://www.jewishlanguages.org/haketia')+'</p>':'')+'<p class=sub>Map reference · '+dateText(o.at)+' is the atlas’s example year within this period. Your selected year may differ. It does not date every movement or cultural change.</p><h3>Historical context</h3>'+sources(o.sources))
+ modal(o.title,'<small>'+rangeName(o)+'</small><h3>What supports this account?</h3><p>'+copy+'</p>'+(n===34?'<p>'+cite20('Jewish Language Project · Haketia','https://www.jewishlanguages.org/haketia')+'</p>':'')+'<p class=sub>Map reference · '+dateText(o.at)+' is the atlas’s example year within this period. Your selected year may differ. It does not date every movement or cultural change.</p><h3>Historical context</h3>'+sources(o.sources)+stage26(o.profile))
  return true
 }
 function resume22(){
@@ -5293,6 +5316,87 @@ function open29(j){
  $('modal').close();essay(j)
  const box=document.querySelector('.claims29')
  box.open=true;box.querySelector('summary').focus({preventScroll:true});box.scrollIntoView({block:'start'})
+}
+
+// Concept sketches use invented lineages, never a population count or a map.
+const ideas26=[
+ ['Shared ancestry','Two groups can inherit DNA from some of the same ancestors while developing different languages and customs. A shared segment alone cannot tell us which route anyone took.'],
+ ['Admixture','People from previously separated populations have descendants together. A model can estimate when their DNA began mixing. Migration and contact may have started much earlier.'],
+ ['Founder effect','When a few people establish a new population, the variants they carry can become unusually common among their descendants. Other branches can continue elsewhere.'],
+ ['Bottleneck','A population passes through a period when fewer people contribute ancestry to later generations. Even after growth, some genetic variation may be lost. A model cannot identify the cause on its own.']
+]
+function sketch26(k){
+ const path=(d,c='#11645e',dash='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="'+dash+'" fill="none"/>'
+ const dot=(x,y,c='#11645e')=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>'
+ const blue='#476681',rust='#a14c2b',grey='#9ba9a8'
+ const branch=(x,y,a,b,c,d)=>path('M'+x+' '+y+' C145 '+y+' 155 '+b+' '+a+' '+b,c,d)
+ let ink=''
+ if(k===0)ink=dot(14,40)+path('M14 40 H110')+[16,64].map(y=>branch(110,40,284,y)+dot(284,y)).join('')
+ if(k===1)ink=[16,64].map((y,i)=>dot(14,y,i?rust:blue)+branch(14,y,159,40,i?rust:blue,i?'5 5':'')).join('')+path('M159 40 H284',blue)+path('M159 40 H284',rust,'7 7')+dot(284,40)
+ if(k===2)ink=[10,30,50,70].map((y,i)=>dot(14,y,i===1?rust:grey)+path('M14 '+y+' H120',i===1?rust:grey)+(i===1?'':dot(120,y,grey))).join('')+[16,40,64].map(y=>branch(120,30,284,y,rust)+dot(284,y,rust)).join('')
+ if(k===3)ink=[10,30,50,70].map((y,i)=>{let c=i===0||i===3?grey:i===1?blue:rust;return dot(14,y,c)+(c===grey?path('M14 '+y+' H86',c):path('M14 '+y+' H152',c))+branch(152,i<2?30:50,284,y,i<2?blue:rust)+dot(284,y,i<2?blue:rust)}).join('')
+ return '<svg viewBox="0 0 300 80" aria-hidden="true">'+ink+'</svg>'
+}
+function profileLanguages26(person){
+ const links=lex21.map(([name],j)=>{
+ const rec=records21[j].find(o=>o.ids.includes(person)&&o.profile===person)
+ return rec?button18(name+' →','go21('+j+',-1,'+rec.at+')'):''
+ }).join('')
+ return links?'<div class=actions18>'+links+'</div>':''
+}
+function guide26(k=0){
+ return '<details class=guide26><summary>Four patterns of inheritance</summary><div class=patterns26>'+ideas26.map(([label],j)=>'<button type=button aria-pressed="'+(j===k)+'" onclick="pattern26(this,'+j+')">'+label+'</button>').join('')+'</div><div aria-live=polite>'+idea26(k)+'</div><small>Illustration only · lines trace selected paths of inheritance. Colors distinguish paths within each sketch.</small></details>'
+}
+function idea26(k){
+ return '<div class=sketch26>'+sketch26(k)+'<div><span>Earlier</span><span>Later</span></div></div><p><b>'+ideas26[k][0]+'.</b> '+ideas26[k][1]+'</p>'
+}
+function pattern26(button,k){
+ const box=button.closest('.guide26')
+ box.querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',i===k))
+ box.querySelector('[aria-live]').innerHTML=idea26(k)
+}
+const questions26=[
+ 'Can we trace a family from Lucca to Mainz?', 'Can the Rhine schools be identified in DNA?', 'Did a single migration create Eastern Ashkenaz?', 'Does a Yiddish dialect identify a genetic branch?', 'Did the partition of Poland divide a population genetically?', 'Did everyone who used the Italian rite share the same ancestry?', 'Can a Greek Jewish sample represent Romaniotes alone?', 'Can modern samples reconstruct Iberia before 1492?', 'Does a shared maternal line prove continuity of religious practice?', 'Can a prayer tradition connect Atlantic families genetically?', 'Did Iberian exiles replace earlier Ottoman communities?', 'Can a Greek sample distinguish Salonika’s congregations?', 'Can a Turkish sample identify a family’s Iberian hometown?', 'How much can a comparison reveal about contact in Bulgaria?', 'Can genetics separate older residents from Iberian exiles?', 'Can Haketia establish a family’s origins?', 'Can ancestry be dated to a change in citizenship?', 'Do genetic clusters correspond to the Grana and Twansa?', 'Can an island sample date the first settlement?', 'Does a national sample distinguish Tripoli from Cyrenaica?', 'Can an Egyptian birthplace establish ancestry?', 'Can the Babylonian exile be measured in a modern sample?', 'Can modern DNA date Jewish settlement in Persia?', 'Can the sample distinguish communities by dialect?', 'Can DNA identify when a family adopted a Sephardi rite?', 'What can maternal lines tell us about contact across the Red Sea?', 'Can a frequent maternal line identify all the founders?', 'Does a sample from Azerbaijan cover every Juhuri speaker?', 'How well does a sample from Uzbekistan represent Bukhara’s diaspora?', 'Can genetics date the origins of Beta Israel religious life?', 'Does the estimate date a landing on the Konkan coast?', 'Does gene flow date the first Jewish settlement in Kerala?', 'Can a pooled sample identify Malabari ancestry separately?', 'Can one assign gene flow to Paradesi newcomers?', 'Can the studies from India identify Baghdadi merchants?', 'Can a surviving family name trace a route into China?', 'Does Turkic speech establish a single origin?', 'Can DNA settle a question of communal identity?'
+]
+function models26(i){
+ if(i===0)return '<section class=models26><h3>One estimate, two readings</h3><p>Xue and colleagues tested how European ancestry entered the population. A single date can average several periods of contact.</p>'+
+ '<div class=plot26><b>One episode · about 30 generations ago</b><div><i style="left:40%;width:3px"></i></div><b>Multiple episodes · earlier contact about 25–50 generations ago</b><div><i style="left:0;width:50%"></i></div><footer><span>50 generations ago</span><span>Sampling</span></footer></div><p><b>The authors favor multiple episodes.</b> The band shows their estimate for the earlier episode only. The Erfurt burials separately show that a founder effect was already visible by the 14th century. Neither finding identifies a particular road across the Alps.</p>'+sources([41,40])+'</section>'
+ if(i===30||i===31)return '<section class=models26><h3>First arrival or later contact?</h3>'+geneticRange(i)+'<p>The study estimates when ancestors of sampled people had children together. A small earlier settlement followed by later arrivals could also leave this signal. The oldest settlement date remains open.</p></section>'
+ return ''
+}
+function stage26(i){
+ let p=P[i],s=bucket9(i)
+ return '<details class=read26><summary>'+questions26[i]+'</summary><div class=text26><small>'+scope9[s][0]+' · '+p.community+'</small><p>'+answer26(i)+'</p>'+(s===4?'<p>'+scope9[s][1]+'</p>':'<b>'+p.sample+'</b><p>'+p.ancestry+'</p><p>'+scope9[s][1]+'</p>'+models26(i)+guide26([30,31].includes(i)?1:i===0?3:0)+sources(source9[i].filter(n=>i!==0||![40,41].includes(n))))+'</div></details>'
+}
+function compare26(a,b){
+ let common=source9[a].filter(n=>source9[b].includes(n)),k=[a,b].map(bucket9)
+ let msg=k.includes(4)?'At least one community lacks a matching genetic sample here. Compare their histories without inferring a genetic distance.':[a,b].every(i=>[31,32,33].includes(i))?'These profiles draw on the same Cochin sample. It cannot measure a difference between congregations.':k.includes(3)?'The Portuguese evidence here traces maternal lines. It cannot measure genome-wide similarity.':k.includes(2)||k.includes(5)?'At least one sample is regional, pooled or very small. Its findings cannot establish a genetic boundary between these communities.':common.length?'The profiles cite some of the same research. Shared citations do not count as independent confirmation.':'These profiles use different studies. Differences in samples and methods can change the results.'
+ return '<div class=cap>How to read the studies</div><div class=compare26>'+msg+' Ethnic identity has no genetic cutoff.'+guide26()+'</div>'
+}
+function answer26(i){
+ return ({
+ 0:'No. A family tradition links Lucca and Mainz. Population studies cannot identify the Kalonymos family, confirm its itinerary or explain how Rhineland schools developed.',
+ 1:'Schools left legal writings and communal rules. Genetic comparisons cannot tell us who studied together or followed those rulings.',
+ 2:'The evidence leaves room for several movements. Differences among people buried at Erfurt cannot be mapped directly onto later Yiddish dialect regions.',
+ 3:'Northeastern Yiddish identifies a speech tradition. Speakers can share it through family life, education and migration.',
+ 4:'The partition changed political borders. No study used here dates a genetic separation of Galician Jews to that event.',
+ 5:'The Italian rite describes a tradition of worship. A study that groups people by Italian Jewish ancestry cannot tell us which prayers their families used.',
+ 6:'The broader Greek Jewish sample includes no separate estimate here for Romaniotes. Greek language and liturgy are better clues to this tradition.',
+ 8:'A maternal line can persist across changes of religion. It cannot tell us what a family practiced in private.',
+ 9:'Congregations shared prayers and institutions across the Atlantic. The atlas has no matching study that could quantify relatedness among those families.',
+ 10:'The modern comparisons cannot resolve replacement or continuity in individual Ottoman towns. Congregational names offer a separate record of migration.',
+ 12:'The sample cannot locate a household in medieval Iberia. The label also leaves out some older Jewish communities in Turkey.',
+ 13:'The comparison suggests possible contact. Its date and scale remain open.',
+ 18:'Similarity to another sample cannot date the arrival of the first families on Djerba.',
+ 20:'Egyptian Jewish communities included families with different migration histories. A birthplace alone cannot connect them to a single ancestral population.',
+ 27:'The study’s geographic label covers only part of the Juhuri-speaking world. Maternal lineages describe one branch of each person’s ancestry.',
+ 30:'The estimate concerns ancestry mixing. It cannot verify a shipwreck tradition or date the first settlement on the coast.',
+ 31:'The copper plates tell us about Jewish life on the Malabar Coast. The genetic estimate addresses later contact among ancestors of study participants.',
+ 32:'The study combines participants under a Cochin label. It provides no separate estimate for Malabari congregations.',
+ 33:'The study cannot separate Paradesi families from other participants. A period of gene flow can overlap an arrival without identifying the newcomers.',
+ 34:'The studies of Bene Israel and Cochin Jews cannot establish the ancestry of Baghdadi families in Asian ports.',
+ 37:'Community membership and self-identification cannot be inferred from DNA. This comparative entry does not classify all Karaim as Jewish.'
+ })[i]||P[i].limits
 }
 
 restore();loadPolities()
