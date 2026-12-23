@@ -33,6 +33,19 @@ main{min-width:0;padding:30px clamp(24px,3vw,64px) 56px}.heading{display:flex;ga
 @media(max-width:370px){.mast nav button{font-size:12px;padding:0 3px}.portals b{font-size:17px}.portals button{padding:9px}.mast nav{justify-content:space-between}.overlook .legend .sub{display:none}}
 .laneNames{display:block;font-weight:400;font-size:13px;line-height:1.4;color:#455b57}.portals b{display:flex;align-items:center;justify-content:space-between}.portals .ico{width:16px}.thread button{font-size:13px}.overlook .map{position:sticky;top:var(--top);align-self:start;width:100%}.overlook{overflow:clip}.overlook .glass{height:clamp(340px,48dvh,540px)}.overlook{background:#f2f5ef}.regionIndex{background:#fffefa}.overlook>.map{align-self:stretch}.overlook .map .legend{background:#e7eee8}.overlook .map .glass{max-height:610px}.overlook .map{height:max-content}.regionIndex{max-height:650px;overflow:auto}.lane{padding:9px 5px}.parallelHint{margin:0}.thread .row{padding-top:12px}.thread .row button{min-height:41px}.mast nav button{white-space:nowrap}
 @media(max-width:760px){.overlook .map{position:relative;top:auto;height:auto}.overlook .glass{height:33svh}.regionIndex{max-height:none}.lane{padding:8px 3px}.portals .ico{width:14px}.portals span{font-size:12px}.portals b{font-size:18px}.portals button{padding:9px}.portals{gap:7px;margin-bottom:15px}.overlook .legend .sub{font-size:11px}.thread .row button{padding:7px 9px}}
+
+.card24{min-width:0;max-width:100%;margin:0 auto 10px;width:100%}
+.card24 canvas{position:static;display:block;width:100%;height:176px;background:#dcebef;margin:9px 0 6px;touch-action:auto}
+.head24,.links24{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.head24 small{white-space:nowrap}
+.head24 select{min-width:0;flex:1;max-width:100%;border:1px solid var(--line);font:600 14px system-ui;color:var(--pine);background:transparent;padding:6px 3px;min-height:38px}
+.head24 b{font:normal 21px Georgia}
+.card24 .links24 button{min-height:40px;padding:0 4px;font:600 13px system-ui;color:var(--pine)}
+.scale24{font:600 12px/1.5 system-ui;color:#465959}
+.pair24{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:0 24px}
+.paper .card24{max-width:550px;border-top:1px solid var(--line)}
+.paper .card24 p,#world18 .card24 p{font:15px/1.45 system-ui;margin:6px 0}
+.rest24 summary{cursor:pointer;padding:12px;color:var(--pine)}
 </style>
 <style>html{--ink:#202422;--paper:#f8f7f2;--line:#c9cdc7;--muted:#505d60;--rust:#aa402b;--pine:#2449a0;--wash:#e8edf6;--top:66px;--pad:clamp(18px,3vw,52px);font-variant-numeric:tabular-nums}
 body{font:16px/1.55 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
@@ -1356,7 +1369,7 @@ $('pin').textContent=selected>=0?routes[selected].name:''
 fit()
 remember();let rect=cv.getBoundingClientRect();if(rect.top<100||rect.bottom>innerHeight)$('map').scrollIntoView({block:'start'})
 }
-function fit(global=false){
+function fit(global=false){leave24();
 let choice=selected<0||global?Object.keys(points):[routes[selected].u,routes[selected].v].filter(Boolean);if(exploring&&!global&&(focusId>=0||placeName||areaPick>=0)&&mapFormation().length)choice=[...new Set(mapFormation().flatMap(nodesOf))];if(originScope()&&!global)choice=nodesOf(strandsOf(idx)[stage]);if(!choice.length){choice=['Jerusalem'];global=true}
 if(!global&&overview232())return mediterranean232()
 if(!global&&exploring&&(placeName||areaPick>=0||focusId>=0)){let local=local232();if(local.length)choice=local}
@@ -1382,11 +1395,20 @@ function coastline91(){
 let labels15=[];function draw(){labels15=[];update13();
 clear91();if($("halo91"))$("halo91").hidden=true
 ctx.setTransform(cv.width/w,0,0,cv.height/h,0,0);ctx.clearRect(0,0,w,h);hits=[]
-coastline91();drawBorders();key23()
+coastline91();if(!enlarged24||k<96)drawBorders();else visible=[];key23()
 ctx.strokeStyle='#4c857519';ctx.lineWidth=.7;ctx.beginPath();let step=k>20?5:k>6?10:30
 for(let i=-180;i<=180;i+=step){ctx.moveTo(...xy([i,-90]));ctx.lineTo(...xy([i,90]));if(Math.abs(i)<=90){ctx.moveTo(...xy([-180,i]));ctx.lineTo(...xy([180,i]))}}ctx.stroke()
 let mapped=mapFormation(),drawn=new Set()
 if(exploring&&$('focusIberia23')){
+ let btn=$('focusIberia23')
+ politicalNote();btn.hidden=!overview232()&&!enlarged24
+ if(enlarged24&&cv===$('cv')){
+ btn.textContent='← Back';btn.setAttribute('aria-label','Back to previous map')
+ marks24(enlarged24.p,when,ctx,w,h,xy,true)
+ if(k<96)drawNames(boxes24)
+ delete $('inline23').dataset.types;$('inline23').textContent=enlarged24.p.title+' · '+key24[enlarged24.p.kind]
+ return
+ }
  const focused=Math.abs(x+5.8)<0.01&&Math.abs(y-39)<0.01
  const text=focused?'Wider view':'Iberia ＋'
  if($('focusIberia23').textContent!==text){$('focusIberia23').textContent=text;$('focusIberia23').setAttribute('aria-label',focused?'Fit all events':'Zoom to Iberia')}
@@ -1543,7 +1565,7 @@ let a=e.offsetX,b=e.offsetY
 let nearest15=displaced23.map(([n,l,t])=>{return [n,Math.hypot(a-l,b-t)]}).sort((p,q)=>p[1]-q[1])
 let label15=labels15.find(([n,l,t,m])=>l<=a&&a<=m&&Math.abs(t-b)<9)
 if(label15)nearest15.unshift([label15[0],0])
-for(let [n,d] of nearest15){if(d<(e.pointerType==='touch'?20:15)){if(exploring){selectPlace(n);return}let country=territoryAt(a,b);$('pin').textContent=n+(country?' · '+country:'');return}}
+for(let [n,d] of nearest15){if(d<(e.pointerType==='touch'?20:15)){if(exploring){if(enlarged24&&(!loc[n]||!points[n])){refs24(enlarged24.p.i);return}selectPlace(n);return}let country=territoryAt(a,b);$('pin').textContent=n+(country?' · '+country:'');return}}
 ctx.save();ctx.resetTransform();ctx.lineWidth=17;let hit=hits.find(([p])=>ctx.isPointInStroke(p,a,b));ctx.restore();if(hit&&exploring)selectPlace(routes[hit[1]].v);else if(hit)focusRoute(hit[1]);else $('pin').textContent=territoryAt(a,b)}
 cv.onkeydown=e=>{let d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(d){e.preventDefault();x+=d[0]*42/k/r;y+=d[1]*42/k;move91()}if(e.key==='+')zoom(1.5);if(e.key==='-')zoom(.67)}
 }
@@ -1564,7 +1586,7 @@ function dateControls(){
  selected=-1;year=autoDate();custom=sourceContext
  return '<div class="borderbar"><label><input id=pol type=checkbox '+(borders?'checked':'')+' onchange="borders=this.checked;syncDate();draw()">Borders</label><button id=yearBtn onclick="datePicker()" aria-label="Choose reference year">'+dateText(year)+' ▾</button><button id=bHelp onclick="showKey()" aria-label="About historical boundaries">'+ic('help')+'</button></div>'
 }
-function syncDate(){
+function syncDate(){if(document.querySelector('.card24')&&document.querySelector('.card24').dataset.borders!==String(borders))paint24();
  if($('ref16')&&originScope())$('ref16').innerHTML=period16(strandsOf(idx)[stage],year)
  if(!$('pol'))return
  if(exploring){$('pol').checked=borders;politicalNote();return}
@@ -1691,7 +1713,7 @@ async function loadPolities(){
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
  ;[records,lines]=await new Response(stream).json()
  }catch(e){failed=true;console.error(e)}
- syncDate();if($("mini18"))draw18();if(pageMode==="snap"){fillShapes8();drawShots8()}if(cv?.isConnected)draw();if($('movie').open)refreshFilm()
+ paint24();syncDate();if($("mini18"))draw18();if(pageMode==="snap"){fillShapes8();drawShots8()}if(cv?.isConnected)draw();if($('movie').open)refreshFilm()
 }
 
 let essayId=-1,libraryTopic=-1
@@ -1739,8 +1761,8 @@ function essay(j){
  startPage('essay');tab=2;navBar();essayId=j
  document.title=o.title+' · Jewish Histories'
  let date=when>=o.a&&when<=o.b?when:o.at
- $('main').innerHTML='<div class=backline>'+link('← All accounts','paperIndex()')+(filmReturn?link('Resume animation →','resumeMovie()'):'')+link('History','indexPage(2)')+link('Parallel histories · '+dateText(when),'homeAgain()')+'</div><article class=paper><small>'+o.point+'　/　'+stampPaper(o)+'　/　'+(o.a===o.b?'Dated record':'Period context')+'</small><h1>'+o.title+'</h1><div class=paperTools16>'+evidence16(j,true)+links20(o.point)+langLinks21(o.point)+'　'+placeBtn19(o.point,date,'Explore '+o.point+' →')+'</div><p class=storyBody>'+o.body+'</p><section class=boundary><h2>What remains uncertain</h2><p>'+o.limit+'</p></section><div class=quick>'+link('Locate '+o.point+(o.a===o.b?' · ':' · Representative year ')+dateText(date)+' →','locateEssay('+j+','+date+')','btn primary')+link('Follow this reading path','paperIndex('+path+')')+'</div><div class=pathSteps><small>'+title+' · '+(position+1)+' / '+order.length+'</small>'+(prev!=null?link('← '+papers[prev].title,'essay('+prev+')'):'')+(next!=null?link(papers[next].title+' →','essay('+next+')'):'')+'</div><section class=paperRefs><h2>Sources for this account</h2>'+sources(o.sources)+'</section><h2>Read alongside</h2><div class=actions>'+o.chapters.map(i=>link(chapters[i][1],'visit(2,'+i+')')).join('')+o.profiles.map(i=>link(P[i].community,'visit(0,'+i+')')).join('')+o.studies.map(i=>link('Genetics · '+G[i][1],'visit(1,'+i+')')).join('')+'</div></article>'
- remember(true)
+ $('main').innerHTML='<div class=backline>'+link('← All accounts','paperIndex()')+(filmReturn?link('Resume animation →','resumeMovie()'):'')+link('History','indexPage(2)')+link('Parallel histories · '+dateText(when),'homeAgain()')+'</div><article class=paper><small>'+o.point+'　/　'+stampPaper(o)+'　/　'+(o.a===o.b?'Dated record':'Period context')+'</small><h1>'+o.title+'</h1><div class=paperTools16>'+evidence16(j,true)+links20(o.point)+langLinks21(o.point)+'　'+placeBtn19(o.point,date,'Explore '+o.point+' →')+'</div><p class=storyBody>'+o.body+'</p>'+story24(j,date)+'<section class=boundary><h2>What remains uncertain</h2><p>'+o.limit+'</p></section><div class=quick>'+link('Locate '+o.point+(o.a===o.b?' · ':' · Representative year ')+dateText(date)+' →','locateEssay('+j+','+date+')','btn primary')+link('Follow this reading path','paperIndex('+path+')')+'</div><div class=pathSteps><small>'+title+' · '+(position+1)+' / '+order.length+'</small>'+(prev!=null?link('← '+papers[prev].title,'essay('+prev+')'):'')+(next!=null?link(papers[next].title+' →','essay('+next+')'):'')+'</div><section class=paperRefs><h2>Sources for this account</h2>'+sources(o.sources)+'</section><h2>Read alongside</h2><div class=actions>'+o.chapters.map(i=>link(chapters[i][1],'visit(2,'+i+')')).join('')+o.profiles.map(i=>link(P[i].community,'visit(0,'+i+')')).join('')+o.studies.map(i=>link('Genetics · '+G[i][1],'visit(1,'+i+')')).join('')+'</div></article>'
+ paint24();remember(true)
 }
 function locateEssay(j,t){
  let o=papers[j]
@@ -2419,7 +2441,7 @@ const link=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
 const camStamp=()=>[x,y,k/w,r].map(v=>+v.toFixed(6))
 function saveState(){
  const movie=$('movie').open
- return {view:pageMode,stage,traceTarget,includeOrigins,reading,essayId,libraryTopic,lens,when,areaPick,focusId,placeName,pins,opened,spanYears,tab,indices,second,group,overlay,borders,sourceContext,resumeId,filmReturn,year,filterText,sel:selected,camera:$('cv')?camStamp():null,film:movie?[modeFilm,clock]:null,scroll:scrollY,pane:$('read')?.scrollTop||0}
+ return {view:pageMode,inset24:enlarged24?.p.i,stage,traceTarget,includeOrigins,reading,essayId,libraryTopic,lens,when,areaPick,focusId,placeName,pins,opened,spanYears,tab,indices,second,group,overlay,borders,sourceContext,resumeId,filmReturn,year,filterText,sel:selected,camera:$('cv')?camStamp():null,film:movie?[modeFilm,clock]:null,scroll:scrollY,pane:$('read')?.scrollTop||0}
 }
 function remember(push=false){
  if(restoring||!$('main').children.length)return
@@ -2437,6 +2459,10 @@ function restore(){
  try{restoreBody11()}finally{save11()}
 }
 function restoreBody11(){
+ let regionLink=location.hash.match(/^#region\/(\d+)$/)
+ if(regionLink&&panels24[+regionLink[1]]){
+ let p=panels24[+regionLink[1]];restoring=true;try{expand24(p.i,p.at,true)}finally{restoring=false}return
+ }
  if(location.hash==='#visual-key'){restoring=true;explore(1492);restoring=false;traceGuide();return}
  if(location.hash==='#investigations'){restoring=true;indexPage(2);restoring=false;catalog12();return}
  if(restore21()||restore18()||restore17()||restore11())return
@@ -2476,6 +2502,7 @@ function restoreBody11(){
  else explore()
  if($('cv')){
  if(s.view==='article'){if(!tab&&Number.isInteger(s.stage)&&(s.stage===-1||strandsOf(idx)[s.stage]))showStage(s.stage,false);if(s.sel>=0&&routes[s.sel])focusRoute(s.sel);year=s.year;when=s.when;custom=year!==autoDate();syncDate()}
+ if(exploring&&Number.isInteger(s.inset24)&&matches24(when).includes(panels24[s.inset24]))enter24(panels24[s.inset24])
  if(Array.isArray(s.camera)&&s.camera.length===4&&s.camera.every(Number.isFinite)&&s.camera[2]>0&&s.camera[2]<=10&&s.camera[3]>0&&s.camera[3]<10){[x,y,k,r]=s.camera;k*=w;draw()}
  }
  if($('read'))$('read').scrollTop=s.pane
@@ -2510,7 +2537,7 @@ let homeState
 function homeAgain(){
  if(homeState&&homeState.when===when){history.pushState(homeState,'','#'+encodeURIComponent(JSON.stringify(homeState)));restore()}else explore()
 }
-function startPage(mode){close13();clear91()
+function startPage(mode){leave24(true);close13();clear91()
  if(exploring&&mode!=='home'&&!restoring)homeState={...saveState(),second:-1,film:null}
  observer?.disconnect();pause();clearFind();pageMode=mode;exploring=mode==='home'
  document.body.className=mode;navBar();if(mode!=='article'){selected=-1;sourceContext=false;second=-1}
@@ -2593,7 +2620,8 @@ function explore(t=when){
  parallelAt(t,false,false);remember(true)
 }
 function branchIndex(){indexPage(2);$('branches').scrollIntoView()}
-function placesDialog(){modal('Places · '+dateText(when),'<p>Locations are representative. Select one to read its history and inspect journeys.</p><div class=directory>'+Object.keys(points).sort().map(n=>link(n,'selectPlace(&quot;'+n+'&quot;)')).join('')+'</div>')}
+function placesDialog(){
+ if(enlarged24){const p=enlarged24.p;modal(p.title,'<p>'+p.caption+'</p>'+p.names.map(n=>points[n]?go6(n,'selectPlace(&quot;'+n+'&quot;)'):'<p>'+n+' · geographic reference</p>').join('')+go6('Sources →','refs24('+p.i+')'));return}modal('Places · '+dateText(when),'<p>Locations are representative. Select one to read its history and inspect journeys.</p><div class=directory>'+Object.keys(points).sort().map(n=>link(n,'selectPlace(&quot;'+n+'&quot;)')).join('')+'</div>')}
 function editYear(){modal('Go to a year','<form class=yearform onsubmit="event.preventDefault();let n=+$(&quot;yr&quot;).value*(+$(&quot;eraChoice&quot;).value);if(n>=-597&&n<=2024&&n){$( &quot;modal&quot;).close();parallelAt(n)}else $(&quot;warn&quot;).hidden=false"><input aria-label="Year" id=yr required type=number min=1 max=2024 value="'+Math.abs(when)+'"><select id=eraChoice aria-label=Era><option value=-1>BCE</option><option value=1 '+(when>0?'selected':'')+'>CE</option></select><button class="btn primary">Go</button></form><p id=warn hidden>Choose 597 BCE through 2024 CE.</p><p>Use − and + to move between the periods in the menu. Use the arrow keys on the time scale for precise steps.</p>');$('yr').select()}
 function shiftDate(n){parallelAt(capYear(tickYear(when)+n))}
 function goYear(n){focusId=areaPick=-1;placeName='';if(exploring){clearFind();parallelAt(n);scrollTo(0,0)}else explore(n)}
@@ -2608,10 +2636,10 @@ function parallelAt(t,reset=false,push=true){
  if(push)remember(true)
 }
 function politicalNote(){
- if($('politics'))$('politics').textContent=failed?'Borders unavailable':!borders?'About borders →':'Reconstruction · '+dateText(year)+' →'
+ if($('politics'))$('politics').textContent=enlarged24&&k>=96?'Local borders omitted →':failed?'Borders unavailable':!borders?'About borders →':'Reconstruction · '+dateText(year)+' →'
 }
 function current(o){if(placeName&&o.origin!=null)return nodesOf(origins[o.origin]).includes(placeName);return placeName?o.point===placeName||o.trail?.split(' → ').includes(placeName):focusId>=0?o.profile===focusId:areaPick===-1||o.reg===areaPick}
-function mapNow(keep=false){hoverPoint=''
+function mapNow(keep=false){leave24(true,false);hoverPoint=''
  points={};routes=[]
  for(let o of allResults){
  if(!showOnParallel(o))continue
@@ -2629,7 +2657,7 @@ function mapNow(keep=false){hoverPoint=''
  cv.onpointerleave=()=>preview('')
 }
 function wrapMove(old){return e=>{old?.(e);if(e.buttons||e.pointerType==='touch')return;let n=labels15.find(([n,l,t,m])=>l<=e.offsetX&&e.offsetX<=m&&Math.abs(t-e.offsetY)<9)?.[0],best=15;if(!n)for(let [k,l,t] of displaced23){let d=Math.hypot(l-e.offsetX,t-e.offsetY);if(d<best){best=d;n=k}}cv.style.cursor=n?'pointer':'';preview(n||'')}}
-function preview(n){if(exploring&&hoverPoint===n)return;document.querySelectorAll('[data-point]').forEach(el=>el.classList.toggle('preview',!!n&&el.dataset.point===n));if(exploring&&hoverPoint!==n){hoverPoint=n;let halo=$('halo91')
+function preview(n){if(n&&extra24[n])n='';if(exploring&&hoverPoint===n)return;document.querySelectorAll('[data-point]').forEach(el=>el.classList.toggle('preview',!!n&&el.dataset.point===n));if(exploring&&hoverPoint!==n){hoverPoint=n;let halo=$('halo91')
  if(!halo){halo=document.createElement('span');halo.id='halo91';cv.after(halo)}
  halo.hidden=!n||!loc[n]||!!motion91
  if(!halo.hidden){let [u,v]=displaced23.find(q=>q[0]===n)?.slice(1)||xy(loc[n]);halo.style.transform='translate('+u+'px,'+v+'px)'}}if(n&&loc[n]){$('pin').textContent=n+' · '+(allResults.find(o=>o.point===n)?.title||'')}else if($('pin'))$('pin').textContent=''}
@@ -2686,7 +2714,7 @@ function fillReader(){
  P.forEach((p,i)=>p.events.forEach((e,j)=>{if(e.places.length>1&&e.places.includes(placeName))paths.push(link((e.places[0]===placeName?'Outgoing':'Incoming')+' · '+e.date+'<br>'+e.places.join(' → ')+' · '+p.community,'openEvent('+i+','+j+')'))}))
  if(paths.length)out+='<h3>Journeys · all periods</h3><div class=journeys>'+paths.join('')+'</div>'
  }
- $('read').innerHTML=lead22(detail,filtered)+out;$('read').scrollTop=0;iberia23()
+ $('read').innerHTML=lead22(detail,filtered)+out;$('read').scrollTop=0;paint24()
 }
 function readAcross(i,m){let o=allResults[i];sourceContext=true;visit(m,m===0?o.profile:m===1?o.gen:o.chapter);if(o.ev!=null&&m===0){focusRoute(o.ev);scrollTo(0,0)}year=when;custom=true;syncDate();draw();remember()}
 function pinMenu(){modal('Pin communities','<p>Keep communities together across periods. Open Compare to use a pinned community.</p><div class=search>'+searchInput('pinFind','pinList()')+'</div><div id=pinList class=directory></div>');pinList();$('pinFind').focus()}
@@ -3921,7 +3949,7 @@ function section18(t=1492,z=2,r=-1,d=0,i=-1,m=0,top=true){
  choose11(-1,t,-1,place||'')
  let html=i<0?cross18():profile19()
  shell8(i<0?'cross':'places',url,place||'Parallel chronology','<div id="world18">'+html+'</div>',top)
- draw18()
+ draw18();paint24()
 }
 function restore18(){
  let a=location.hash.slice(1).split('/')
@@ -4027,6 +4055,7 @@ function cross18(){
  ${timeline18(bands)}
  </section><section><small>Selected places · ${dateText(t)}</small>${marks18.length?map18():'<p>No locations match this year and selection.</p>'}
  <p class=fine18>Markers show ${r<0?'one example per represented region':'up to six locations'}. Open the accounts below for all places.</p></section></div>
+ ${parallel24(t,r,live,d)}
  <div class=title18><h2>${dateText(t)} · ${live.length} ${live.length===1?'account':'accounts'}</h2>${button18('Compare regional maps →','snap8('+t+','+(r<0?'[]':'['+r+']')+','+([0,1,0,2,3,4][d])+')')}</div>
  <p class=fine18>These records include the selected year within their reading windows. Map references place undated accounts in context. Genetic evidence refers to studies of associated communities across periods. The dates do not date the samples or a population split.</p>
  ${details||'<p>No matching account covers this year. Gaps do not establish absence.</p>'}
@@ -4217,7 +4246,7 @@ function restore21(){
 let journey22=null,frame23=[],wide23=false
 function browse22(){
  const groups=[
- ['Follow a history',[['Formation','Trace how communities took shape','enter17()'],['Migration network','Find connections between communities','net8(thread11.i)'],['Place histories','Explore a city under different names and rulers','directory19()'],['Community lineages','Follow branches through time','line11()']]],
+ ['Follow a history',[['Regional maps','Browse In focus by date and place','directory24()'],['Formation','Trace how communities took shape','enter17()'],['Migration network','Find connections between communities','net8(thread11.i)'],['Place histories','Explore a city under different names and rulers','directory19()'],['Community lineages','Follow branches through time','line11()']]],
  ['Compare across time',[['Parallel chronology','Compare nine regions on one timeline','section18(when)'],['Regional snapshots','Read two maps at the same date','snap8(when)'],['Languages','Compare speech, writing and worship','go21(1,6,when)'],['Migration in motion','Watch changes across periods','movieHere()']]],
  ['Examine the evidence',[['Dating the evidence','Nine cases comparing events and surviving records','go20()'],['Genetic studies','Check samples and limits by community','audit9(thread11.i)'],['Historical accounts','Read essays with sources','paperIndex()'],['Your trail','Revisit recent views','history11()']]]
  ]
@@ -4229,7 +4258,7 @@ function lead22(detail,filtered){
  $('title22').textContent=start?'Where did Spain’s Jews go?':detail?placeName||P[focusId]?.community||areas[areaPick]||'Selected histories':topic||first?.title||'Jewish communities around the world'
  let obs=$('observation')
  if(start)obs.innerHTML='In 1492, Spain expelled its Jews. Some families crossed into Portugal. Over the following decades, others settled in Tétouan and Salonika.'
- else if(!detail&&first)obs.textContent=first.fixed||first.approx?first.desc:'Period context · '+first.display+' · '+first.point
+ else if(!detail&&lead24[when]!=null&&(!first?.fixed||first.title!==topic))obs.textContent=papers[panels24[lead24[when]].j].body.split(/(?<=\.) /)[0];else if(!detail&&first)obs.textContent=first.fixed||first.approx?first.desc:'Period context · '+first.display+' · '+first.point
  if(placeName&&!first)obs.textContent='No local entry for '+dateText(when)+'. The map retains other places for context.'
  else if(placeName&&first)obs.textContent=first.display+' · '+first.title+' — '+first.desc
  $('area').options[0].text=placeName?'Place focus':focusId>=0?'Community focus':'All regions'
@@ -4237,29 +4266,10 @@ function lead22(detail,filtered){
  $('count22').textContent=detail?filtered.length+' in focus · '+dated+' dated':dated+' dated · '+(filtered.length-dated)+' contextual'
  $('count22').onclick=()=>modal('Reading '+dateText(when),'<p><b>'+dated+' dated</b> · '+(filtered.length-dated)+' other records</p><p>Some entries cover a period, use an approximate date or refer back to earlier events. Several can describe one development. These counts measure atlas coverage, not the size of a population.</p>'+go6('How to read dates →','dates9()'))
  $('count22').title=filtered.filter(o=>o.fixed).length+' dated entries. Other accounts give context for this year.'
- return start?'<section class=feature23><small>In focus　/　Iberia</small><canvas id=iberia23 role=img aria-label="Movement from Castile to Portugal, with Toledo and Lisbon as reference points"></canvas><p>The dashed arrow shows forced movement from Castile into Portugal. Toledo and Lisbon are reference points. Individual journeys varied.</p>'+go6('Follow the exiles →','essay(20)')+'</section>':''
+ let choices=matches24(when,areaPick,focusId,placeName)
+ return cards24(choices,when,!detail&&topic&&lead24[when]==null?'parallel':'home')
 }
-function iberia23(){
- let c=$('iberia23');if(!c||!c.clientWidth)return
- const w=c.clientWidth,h=c.clientHeight,g=c.getContext('2d'),z=Math.min(w/14,h/8.8)
- c.width=w*2;c.height=h*2;g.scale(2,2)
- const proj=n=>[w/2+(loc[n][0]+6.55)*z,h/2+(39.25-loc[n][1])*z*1.28]
- g.save();g.translate(w/2+6.55*z,h/2+39.25*z*1.28);g.scale(z,z*1.28);g.fillStyle='#e7e3d5';g.fill(land,'evenodd');g.strokeStyle='#748e8d';g.lineWidth=.8/z;g.stroke(land);g.restore()
- paintOrigin(g,{kind:'m',nodes:['Castile','Portugal']},proj)
- for(let n of ['Castile','Portugal']){
- let [u,v]=proj(n)
- g.save();g.translate(u,v);g.rotate(Math.PI/4);g.fillStyle='#fff';g.fillRect(-4,-4,8,8);g.strokeStyle='#9c3d26';g.lineWidth=1.6;g.strokeRect(-4,-4,8,8);g.restore()
- g.font='italic 14px Georgia';g.textAlign=n==='Castile'?'left':'right';g.fillStyle='#793723';g.lineWidth=3;g.strokeStyle='#f7f5ed'
- let x=u+(n==='Castile'?7:-7)
- g.strokeText(n,x,v-4);g.fillText(n,x,v-4)
- }
- for(let n of ['Toledo','Lisbon']){
- let [u,v]=proj(n)
- g.beginPath();g.arc(u,v,4.5,0,7);g.fillStyle=routes16.c[1];g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke()
- g.textAlign='center';g.font='600 13px system-ui';g.lineWidth=4;g.strokeStyle='#faf8ef';g.strokeText(n,u,v+20);g.fillStyle='#163d42';g.fillText(n,u,v+20)
- }
-}
-addEventListener('resize',iberia23)
+
 function compare22(branch){
  return ['The earlier record identifies communities already in Salonika. Names of later congregations preserve links to different Iberian hometowns.','The earlier movement followed Ottoman resettlement. Later arrivals from Iberia built congregations alongside those already in the city.','The date changes the scale of the story. Jewish settlement preceded 1492. Later crossings strengthened links to Iberia, including a Judeo-Spanish tradition shaped by contact with Arabic.'][branch]
 }
@@ -4328,7 +4338,7 @@ function key23(){
  let subset=routes.filter((o,i)=>o.v&&(i===selected||selected<0))
  el.innerHTML=[...new Set(subset.map(o=>route23(o.u,o.v,o.tie)))].map(swatch16).join('')+(subset.some(o=>route23(o.u,o.v,o.tie)==='forced')?'<span>Representative cities · individual journeys varied</span>':'')
 }
-function focusIberia23(){
+function focusIberia23(){if(enlarged24)return return24();
  if(!exploring)return
  if(Math.abs(x+5.8)<0.01&&Math.abs(y-39)<0.01){fit();remember();return}
  x=-5.8;y=39;r=Math.cos(y*Math.PI/180);k=Math.min((w-44)/(14*r),(h-120)/10)
@@ -4454,6 +4464,186 @@ function openingRoute232(e){
  ctx.translate(z*z*a+2*t*z*cx+t*t*d,z*z*b+2*t*z*cy+t*t*f)
  ctx.rotate(Math.atan2(z*(cy-b)+t*(f-cy),z*(cx-a)+t*(d-cx)))
  ctx.beginPath();ctx.moveTo(7,0);ctx.lineTo(-6,5);ctx.lineTo(-6,-5);ctx.fill();ctx.restore()
+}
+
+const extra24={Otranto:[18.49,40.15],Avignon:[4.81,43.95],Cavaillon:[5.04,43.84],"L’Isle":[5.05,43.92],Rhodes:[28.23,36.44],Pen:[73.09,18.74],Panvel:[73.12,18.99]}
+const studies24=[
+ ['ShUM sites · UNESCO nomination dossier','https://whc.unesco.org/document/181057'],
+ ['Otranto · Encyclopaedia Judaica','https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/otranto'],
+ ['Richard Freund · Jewish Rhodes','https://jewishrhodes.org/wp-content/uploads/2020/03/It-Was-Paradise-Jewish-Rhodes-Conversation-with-Prof.-Richard-Freund.pdf'],
+ ['Joan G. Roland · Jewish Communities of India','https://www.perlego.com/book/1546075/jewish-communities-of-india-identity-in-a-colonial-era-pdf'],
+ ['Jewish Ethnographic Photomuseum · Jews of the Caucasus','https://myshtetl.org/en/photos/jews_gor/'],
+ ['Medieval Ethiopia · Antiquity','https://www.cambridge.org/core/journals/antiquity/article/archaeology-of-complexity-and-cosmopolitanism-in-medieval-ethiopia-an-introduction/4F3CD1227F4A53E7732F4DAD9BE21F30'],
+ ['Sura · Encyclopaedia Judaica','https://www.encyclopedia.com/places/commonwealth-independent-states-and-baltic-nations/cis-and-baltic-physical-geography/sura']
+]
+const panels24=[
+ ['Iberia',1492,1492,1492,0,[7,8,9,10,15],20,'Castile Portugal Toledo Lisbon','f','After the expulsion order, families crossed into Portugal. Toledo and Lisbon are reference points. Individual journeys varied.'],
+ ['Babylonia',300,900,500,4,[21],5,'Pumbedita Sura','a','Teachers in Babylonia debated the Mishnah across generations. These approximate locations mark two centers of learning. The schools moved over time.',6],
+ ['Italy and the Rhine',900,1100,1000,2,[0,1,5],8,'Lucca Mainz','u','A later tradition links the Kalonymos family of Lucca to Mainz. The date, route and role of a ruler named Charles remain disputed.'],
+ ['The Rhineland',1000,1083,1000,1,[0,1],10,'Mainz Worms','s','Mainz and Worms were early centers of Ashkenazi life. Speyer’s community followed in 1084.',0],
+ ['The Rhineland',1084,1250,1096,1,[0,1],10,'Mainz Worms Speyer','s','Mainz, Worms and Speyer formed the ShUM communities. Their shared rulings helped shape Ashkenazi practice across a much wider area.',0],
+ ['Northern France',1040,1105,1070,0,[0,1],11,'Troyes Mainz Worms','l','Rashi studied in Mainz and Worms before teaching in Troyes. His Old French glosses bring the language of his students into Hebrew commentary.'],
+ ['Southern Italy',950,1190,1100,2,[5],8,'Rome Bari Otranto','s','Bari and Otranto were centers of Jewish learning in southern Italy. Rome gives the peninsula its scale. The Lucca tradition concerns a separate connection farther north.',1],
+ ['Malabar Coast',1000,1567,1050,7,[31,32],28,'Kodungallur Kochi','a','The copper plates associated with Kodungallur record privileges for Joseph Rabban around 1000. Kochi locates the later center farther south. The plates cannot date the first arrivals.'],
+ ['Malabar Coast',1568,1939,1568,7,[31,32,33],31,'Kodungallur Kochi','s','The Paradesi synagogue opened in Mattancherry, Kochi, in 1568. The copper plates associated with Kodungallur attest to a much older Jewish presence on this coast.'],
+ ['Ethiopian highlands',1300,1699,1450,6,[29],30,'Simien Gondar','a','The Simien mountains and Gondar region help locate Beta Israel history. Medieval religious labels alone cannot identify every community in the highlands.',5],
+ ['Poland–Lithuania',1388,1772,1388,1,[2,3,4],19,'Kalisz Brest Vilna','a','Kalisz in 1264 and Brest in 1388 mark separate grants of protection. Vilna became prominent much later. These dates document legal rights, not first settlement.'],
+ ['Ottoman resettlement',1453,1491,1460,2,[6,10,11,12],21,'Salonika Istanbul','f','After conquering Constantinople, Ottoman authorities compelled Jews from Salonika to resettle in the capital. This movement preceded the Iberian expulsions.'],
+ ['The Maghreb',1492,1600,1550,3,[7,14,15],22,'Tétouan Fez','s','Iberian exiles joined established Jewish communities in Morocco. In Fez, residents and newcomers negotiated religious rules. Tétouan developed its own Sephardi institutions.'],
+ ['Provence and papal towns',1500,1791,1550,0,[1,5,9],24,'Avignon Carpentras L’Isle Cavaillon','s','After expulsions from Provence, Jewish life continued under papal rule. Over time, residence concentrated in Avignon, Carpentras, L’Isle-sur-la-Sorgue and Cavaillon.'],
+ ['Ottoman Aegean',1523,1911,1550,2,[10,11,12],21,'Salonika Istanbul Rhodes','s','Sephardi settlements grew at different times. On Rhodes, Ottoman rule from 1522 opened a new chapter for an island with an older Jewish community.',2],
+ ['Eastern Caucasus',1800,1900,1850,5,[27],35,'Derbent Quba','s','Derbent and the settlement across the river from Quba were centers of Mountain Jewish life. Juhuri connects speakers across the eastern Caucasus.',4],
+ ['Konkan Coast',1800,1939,1850,7,[30,34],37,'Konkan Mumbai Pen Panvel','m','Bene Israel families moved from coastal villages to towns including Pen and Panvel and to Bombay. The arrow summarizes a regional shift over generations.',3],
+ ['Occupied Greece',1943,1944,1943,2,[6,11],45,'Salonika Ioannina','s','German authorities deported Jews from Salonika in 1943. Ioannina, previously in the Italian occupation zone, faced deportation in March 1944.'],
+ ['Judah and Babylonia',-597,-586,-597,4,[21],0,'Jerusalem Babylon','f','Babylonian deportations displaced Judeans in several waves. The arrow connects the two centers schematically. Many descendants remained in Babylonia.'],
+ ['Ethiopia and Sudan',1984,1985,1984,6,[29],51,'Gondar Sudan','m','Many Ethiopian Jews crossed into Sudan before the 1984–85 airlift. Gondar and Sudan indicate a region of departure and a country of refuge.']
+,
+ ['Across the Channel',1066,1190,1100,0,[0,1],12,'Rouen England York Norwich','m','After the Norman Conquest, Jews from Rouen settled in England. York and Norwich show where congregations later developed. The arrow represents the crossing, not a single itinerary.'],
+ ['Medieval England',1191,1290,1290,0,[0,1],15,'York Norwich London','s','England’s Jewish communities included York, Norwich and London. The expulsion of 1290 interrupted that history. Later public Jewish life in London drew on different networks.'],
+ ['Poland',1264,1387,1264,1,[2],18,'Kalisz Kraków','a','The 1264 privilege at Kalisz set out legal protections for Jews. Kraków gives a second geographic reference. Neither the grant nor trade routes establish when families first settled.'],
+ ['Atlantic crossings',1654,1654,1654,8,[9],27,'Recife New_Amsterdam','m','After Portugal took Recife, a group of 23 reached New Amsterdam. They were one part of a much wider dispersal. The line joins endpoints, omitting intermediate stops.'],
+ ['Yemen',1679,1679,1679,4,[25],32,'Sanaa Mawza','f','Authorities expelled Jews from Sanaa and other communities to the coastal lowlands at Mawza. Survivors eventually returned to rebuild.'],
+ ['The first partition',1772,1772,1772,1,[2,4],36,'Lviv Kraków','a','In 1772 Lviv came under Habsburg rule while Kraków remained outside the new province. A change of jurisdiction could alter a family’s history without a move.'],
+ ['Iran and Central Asia',1839,1870,1839,5,[22,28],38,'Mashhad Samarkand','m','After forced conversion in Mashhad in 1839, some families left for Central Asia. Over the following decades, migrants joined existing communities, including Samarkand.']
+].map(([title,a,b,at,reg,ids,j,names,kind,caption,ref],i)=>({title,a,b,at,reg,ids,j,names:names.split(' ').map(n=>n.replace('_',' ')),kind,caption,ref,i}))
+let enlarged24=null,boxes24=[]
+const coord24=n=>extra24[n]||loc[n]
+const key24={s:'● Places',a:'◇ Geographic references',l:'━ Study connections',u:'··· Disputed tradition',f:'⇢ Forced movement',m:'→ Regional movement'}
+const lead24={'-597':18,'-586':18,500:1,900:2,1000:3,1050:3,1070:5,1096:4,1100:20,1163:6,1264:22,1290:21,1388:10,1450:9,1460:11,1492:0,1550:13,1654:23,1679:24,1772:25,1839:26,1850:16,1943:17,1984:19}
+function matches24(t,reg=-1,person=-1,n=''){
+ return panels24.filter(p=>p.a<=t&&t<=p.b&&(reg<0||reg===p.reg)&&(person<0||p.ids.includes(person))&&(!n||p.names.includes(n))).sort((p,q)=>Number(q.i===lead24[t])-Number(p.i===lead24[t])||Math.abs(p.at-t)-Math.abs(q.at-t))
+}
+function cards24(list,t,mode='home',pick=0){
+ if(!list.length)return ''
+ const p=list[pick],opts=list.map((q,i)=>'<option value="'+i+'" '+(pick===i?'selected':'')+'>'+q.title+'</option>').join('')
+ const header=list.length===1?'<b>'+p.title+'</b>':'<select aria-label="Region in focus" onchange="swap24(this)">'+opts+'</select>'
+ return '<section class="feature23 card24" data-options="'+list.map(q=>q.i)+'" data-mode="'+mode+'" data-year="'+t+'"><div class=head24><small>'+(mode==='parallel'?'At this time':'In focus')+' /</small>'+header+'</div><canvas role=img data-map="'+p.i+'" aria-label="'+p.title+' · '+dateText(t)+' · '+p.names.join(', ')+' · '+key24[p.kind]+'"></canvas><div class=scale24>'+dateText(t)+'　'+key24[p.kind]+'</div><p>'+p.caption+'</p><div class=links24>'+go6('Expand on map','expand24('+p.i+','+t+')')+go6('Sources','refs24('+p.i+')')+(mode==='essay'?'':go6((!p.i?'Follow the exiles':'Read history')+' →','essay('+p.j+')'))+'</div></section>'
+}
+function swap24(el){
+ const block=el.closest('.card24'),holder=block.parentElement,index=[...holder.children].indexOf(block)
+ block.outerHTML=cards24(block.dataset.options.split(',').map(j=>panels24[j]),+block.dataset.year,block.dataset.mode,+el.value)
+ holder.children[index].querySelector('select').focus({preventScroll:true});paint24()
+}
+function refs24(i){
+ let p=panels24[i],q=papers[p.j],s=i===25?['History of Kraków · City of Kraków','https://www.krakow.pl/1115%2Cartykul%2Chistoria-krakowa.html']:studies24[p.ref]
+ modal(p.title,'<p>'+p.caption+'</p><p>Symbols show selected places or connections across a period. Lines are schematic. Boundaries are approximate reconstructions for the displayed year. They are omitted at close range because the atlas cannot resolve local jurisdictions reliably. Place labels may refer to earlier or later settlements.</p>'+(s?'<div class=citations><a href="'+s[1]+'" target=_blank rel=noopener>'+s[0]+' ↗</a></div>':'')+'<h3>'+q.title+'</h3>'+sources([...q.sources,...(i===10?papers[18].sources:[]),...(i===14?[86]:[])])+'<p>'+q.limit+'</p>'+go6('About historical borders →','showKey()'))
+}
+function directory24(){
+ modal('Regional maps','<p>Choose a view at a representative date. Dates locate the account in time and may cover a longer history.</p><div class=directory22><section>'+panels24.slice().sort((a,b)=>a.at-b.at).map(q=>go6(dateText(q.at)+' · '+q.title,'expand24('+q.i+','+q.at+',true)')).join('')+'</section></div>')
+}
+function parallel24(t,r,live,d){
+ let list=matches24(t,r).filter(p=>!d||live.some(o=>o.reg===p.reg&&(o.paper===p.j||o.points.some(n=>p.names.includes(n)))))
+ if(!list.length)return ''
+ let j=list.findIndex(q=>q.reg!==list[0].reg)
+ if(j>1)list.splice(1,0,list.splice(j,1)[0])
+ return '<div class=pair24>'+list.map(p=>cards24([p],t,'parallel')).slice(0,2).join('')+'</div>'+(list.length>2?'<details class=rest24 ontoggle="if(this.open)paint24()"><summary>More regional maps · '+(list.length-2)+'</summary><div class=pair24>'+list.slice(2).map(p=>cards24([p],t,'parallel')).join('')+'</div></details>':'')
+}
+function story24(j,t){
+ const p=panels24.find(p=>p.j===j&&t>=p.a&&t<=p.b)||panels24.find(p=>p.j===j)
+ return p?cards24([p],t>=p.a&&t<=p.b?t:p.at,'essay'):''
+}
+function frame24(p,W,H,large){
+ let pts=p.names.map(coord24),a=pts.map(q=>q[0]),b=pts.map(q=>q[1]),l=Math.min(...a),u=Math.max(...a),s=Math.min(...b),n=Math.max(...b)
+ let Y=(s+n)/2,R=Math.cos(Y*Math.PI/180),Z=Math.min((W-100)/Math.max(.25,(u-l)*R),(H-(large?165:66))/Math.max(.18,n-s),large?460:330)
+ return [(l+u)/2,Y,Math.max(1,Z),R]
+}
+function expand24(i,t,reset=false){
+ const p=panels24[i]
+ if($('modal').open)$('modal').close()
+ if(reset||!exploring||when!==t){areaPick=focusId=-1;placeName='';explore(t)}
+ enter24(p)
+ ;[x,y,k,r]=frame24(p,w,h,true)
+ draw();remember();cv.scrollIntoView({block:'center'})
+}
+function return24(){
+ leave24(true);draw();remember()
+}
+function paint24(){
+ document.querySelectorAll('.card24 canvas').forEach(c=>{
+ let W=c.clientWidth,H=c.clientHeight
+ if(!W)return;c.parentElement.dataset.borders=String(borders)
+ let p=panels24[c.dataset.map],t=+c.parentElement.dataset.year,g=c.getContext('2d')
+ c.width=W*2;c.height=H*2;g.scale(2,2)
+ const [X,Y,Z,R]=frame24(p,W,H,false)
+ g.save();g.translate(W/2-X*R*Z,H/2+Y*Z);g.scale(R*Z,Z)
+ g.fillStyle='#ede9dd';g.fill(land,'evenodd');g.strokeStyle='#819896';g.lineWidth=.9/Z;g.stroke(land)
+ if(records&&borders&&Z<96){
+ g.clip(land,'evenodd');g.scale(.01,.01);let parts=[]
+ for(let [a,b,name,parent,shapes] of records){
+ if(a>t||b<t||name.startsWith('('))continue
+ for(let [id,area,l,s,u,n] of shapes)if(u>=X-W/2/R/Z&&l<=X+W/2/R/Z&&n>=Y-H/2/Z&&s<=Y+H/2/Z)parts.push([area,id,name])
+ }
+ for(let [,id,name] of parts.sort((a,b)=>b[0]-a[0])){
+ let path=pathAt(id);g.globalAlpha=.66;g.fillStyle=polityColor(name);g.fill(path,'evenodd');g.strokeStyle='#776e5e';g.lineWidth=80/Z;g.stroke(path)
+ }}
+ g.restore()
+ let km=[.5,1,2,5,10,20,50,100,200,500,1000].filter(q=>q*Z/111<W*.18).at(-1)||.5
+ let len=km*Z/111
+ g.save();g.translate(9,H-8);g.fillStyle='#fffdf4dc';g.fillRect(-4,-16,len+51,21);g.strokeStyle='#3b5352';g.lineWidth=1.3;g.beginPath();g.moveTo(0,-6);g.lineTo(0,0);g.lineTo(len,0);g.lineTo(len,-6);g.stroke()
+ g.fillStyle='#203737';g.font='11px system-ui';g.fillText(km+' km',len+4,0);g.restore()
+ marks24(p,t,g,W,H,([a,b])=>[W/2+(a-X)*R*Z,H/2+(Y-b)*Z],false)
+ })
+}
+function marks24(p,t,g,W,H,project,big){
+ const pts=p.names.map(n=>project(coord24(n))),col={f:'#ab361c',m:'#2449a0',l:'#64467d',u:'#754d21'}[p.kind]||'#135558'
+ g.save();g.strokeStyle=g.fillStyle=col;g.lineWidth=2.2
+ if('fmlu'.includes(p.kind)){
+ for(let j=1;j<=(p.kind==='l'?2:1);j++){
+ let [a,b]=pts[0],[c,d]=pts[j],len=Math.hypot(c-a,d-b)
+ g.save();g.translate(a,b);g.rotate(Math.atan2(d-b,c-a))
+ if(p.kind==='f')g.setLineDash([6,4]);if(p.kind==='u')g.setLineDash([2,4])
+ g.beginPath();g.moveTo(0,0);g.lineTo(len,0);g.stroke()
+ if('fm'.includes(p.kind)){g.translate(len*.64,0);g.beginPath();g.moveTo(6,0);g.lineTo(-5,-5);g.lineTo(-5,5);g.fill()}
+ g.restore()
+ }}
+ let boxes=pts.map(([a,b])=>[a-7,b-7,a+7,b+7])
+ if('fm'.includes(p.kind)){
+ let u=pts[0][0]*.36+pts[1][0]*.64,v=pts[0][1]*.36+pts[1][1]*.64
+ boxes.push([u-6,v-6,u+6,v+6])
+ }
+ if(!big)boxes.push([0,H-25,W*.18+62,H]);if(big){boxes24=boxes;displaced23=[];boxes.push([0,0,W,58],[0,H-54,W,H])}
+ g.textBaseline='middle';g.font='650 '+(big?15:13)+'px system-ui';g.lineJoin='round'
+ pts.forEach(([a,b],j)=>{
+ let n=p.names[j],region=regions13.has(n)||p.kind==='a'||n==='Sudan'
+ g.save();g.translate(a,b);g.beginPath()
+ if(region){g.rotate(Math.PI/4);g.rect(-4,-4,8,8)}else g.arc(0,0,5,0,7)
+ g.fillStyle=region?'white':col;g.strokeStyle=region?col:'white';g.lineWidth=2;g.fill();g.stroke();g.restore()
+ if(big)displaced23.push([n,a,b])
+ const txt=({Lviv:'Lemberg',Mumbai:'Bombay',Istanbul:'Constantinople',Gondar:'Gondar',Salonika:'Salonika',Kochi:'Kochi',Vilna:'Vilna'})[n]||n
+ let len=g.measureText(txt).width
+ for(let [dx,dy] of [[10,0],[-10-len,0],[-len/2,-17],[-len/2,17],[9,16],[-len-9,-16],[9,-16],[-len-9,16],[-len/2,28],[-len/2,-28]]){
+ if(a<0||a>W||b<0||b>H)continue;let L=Math.min(W-len-5,Math.max(5,a+dx)),T=b+dy
+ if(T<10||T>H-10||boxes.some(([l,s,u,d])=>L<u&&L+len>l&&T-8<d&&T+8>s))continue
+ boxes.push([L-3,T-9,L+len+3,T+9]);g.lineWidth=3.7;g.strokeStyle='#fffcf2';g.strokeText(txt,L,T);g.fillStyle='#152f34';g.fillText(txt,L,T)
+ if(big)labels15.push([n,L,T,L+len])
+ break
+ }
+ })
+ g.restore()
+}
+addEventListener('resize',paint24)
+function enter24(p){
+ if(enlarged24)leave24(true)
+ enlarged24={p,old:[x,y,k,r],title:$('title22').textContent,desc:$('observation').innerHTML}
+ $('nPlaces').textContent=p.names.length;$('title22').textContent=p.title
+ $('observation').textContent=p.caption
+ $('scope232').textContent=p.names.length+' references · '+dateText(when)+' · '+Object.keys(points).length+' places in the wider atlas'
+ const node=$('read').querySelector('.card24')
+ if(node&&node.dataset.options.split(',').includes(String(p.i))){
+ const list=node.dataset.options.split(',').map(i=>panels24[i])
+ node.outerHTML=cards24(list,when,'home',list.indexOf(p));paint24()
+ }
+}
+function leave24(restoreCam=false,restoreText=true){
+ if(!enlarged24)return
+ let state=enlarged24;enlarged24=null
+ if(restoreCam){[x,y,k,r]=state.old}
+ if(!$('title22'))return
+ $('nPlaces').textContent=Object.keys(points).length;if(restoreText){
+ $('title22').textContent=state.title
+ $('observation').innerHTML=state.desc
+ }
+ context232()
 }
 
 restore();loadPolities()
