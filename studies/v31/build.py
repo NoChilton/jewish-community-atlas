@@ -1,0 +1,53 @@
+from pathlib import Path
+import subprocess
+s=Path('Atlas-System-Preview.html').read_text()
+def patch(a,b,n=1):
+ global s
+ if s.count(a)!=n:raise ValueError((s.count(a),a[:120]))
+ s=s.replace(a,b)
+patch('const [baseTones,entityCodes]',Path('studies/v31/maps.js').read_text()+'\nconst [baseTones,entityCodes]')
+patch("root30.classList.add('edition30')","root30.classList.add('edition30','v31')")
+patch('<b>System 1.1.0</b>','<b>Map studies</b>')
+patch('onclick="switch30(false)">Original','onclick="style31(false)">V30')
+patch('onclick="switch30(true)">V30','onclick="style31(true)">V31')
+patch('</style><body>','''html.v31 #main :is(.card24 canvas,.glass,.map18 canvas,.mini8,#world8){background-color:var(--at-water31)}
+</style><body>''')
+patch("const atlas31=AtlasTokens.cartography","const atlas31=AtlasTokens.cartography;document.documentElement.style.setProperty('--at-water31',atlas31.water)")
+patch("const polityColor=n=>tones28[entityCodes[n]]||'#eeeadd'","const polityColor=n=>use31?(atlas31.territories[entityCodes[n]]||AtlasGraphics.color('terrain')):(tones28[entityCodes[n]]||'#eeeadd')")
+patch("g.fillStyle='#e7e5dc';g.strokeStyle='#919e9f';g.lineWidth=.7/k","g.fillStyle=use31?AtlasGraphics.color('terrain'):'#e7e5dc';g.strokeStyle=use31?atlas31.coast:'#919e9f';g.lineWidth=(use31?atlas31.shoreWidth:.7)/k")
+patch("g.fillStyle='#ede9dd';g.fill(land,'evenodd');g.strokeStyle='#819896';g.lineWidth=.9/Z","g.fillStyle=use31?AtlasGraphics.color('terrain'):'#ede9dd';g.fill(land,'evenodd');g.strokeStyle=use31?atlas31.coast:'#819896';g.lineWidth=(use31?atlas31.shoreWidth:.9)/Z")
+patch("ctx.fillStyle=exploring&&cv!==filmBackground&&lens?'#e7e5dc':polityColor(o.name)","ctx.fillStyle=exploring&&cv!==filmBackground&&lens?(use31?AtlasGraphics.color('terrain'):'#e7e5dc'):polityColor(o.name)")
+patch("ctx.strokeStyle=exploring&&cv!==filmBackground&&lens?'#6c675f50':'#6c675f85';ctx.lineWidth=(k>12?105:83)/k","ctx.strokeStyle=use31?(exploring&&cv!==filmBackground&&lens?atlas31.secondaryBorder:atlas31.boundary):(exploring&&cv!==filmBackground&&lens?'#6c675f50':'#6c675f85');ctx.lineWidth=(use31?atlas31.borderWidth*100:k>12?105:83)/k")
+patch("g.globalAlpha=.66;g.fillStyle=polityColor(name);g.fill(path,'evenodd');g.strokeStyle='#776e5e';g.lineWidth=80/Z","g.globalAlpha=use31?1:.66;g.fillStyle=polityColor(name);g.fill(path,'evenodd');g.strokeStyle=use31?atlas31.boundary:'#776e5e';g.lineWidth=(use31?100*atlas31.borderWidth:80)/Z")
+patch("g.strokeStyle='rgba(41,90,98,'+(Z>=96?.14:.085)+')'","g.strokeStyle=use31&&Z<96?atlas31.grid:'rgba(41,90,98,'+(Z>=96?.14:.085)+')'")
+patch("ctx.fillStyle='#3d6573'","ctx.fillStyle=use31?atlas31.seaLabel:'#3d6573'")
+patch("let sz=score>60000?17:score>15000?15:13","let sz=use31?(score>40000?atlas31.largeType:atlas31.smallType):score>60000?17:score>15000?15:13")
+patch("ctx.font='italic '+sz+'px Georgia,serif'","ctx.font=use31?AtlasGraphics.font('polity',false,sz):'italic '+sz+'px Georgia,serif'")
+patch("ctx.fillStyle='#41483f';ctx.lineWidth=2.8","ctx.fillStyle=use31?atlas31.polity:'#41483f';ctx.lineWidth=use31?2.1:2.8")
+patch("Math.round(w*h/19000)","Math.round(w*h/(use31?43000:19000))")
+patch("if(!focus23&&exploring)list.sort","if(use31)list.sort((a,b)=>rank31(a[0],focus23,wanted28)-rank31(b[0],focus23,wanted28))\nelse if(!focus23&&exploring)list.sort")
+patch("let city15=n;n=name13(n);ctx.globalAlpha=focus23&&!focus23.includes(city15)?.66:1","""if(use31&&!regions13.has(n))ctx.font=primary?AtlasGraphics.font('place',false,atlas31.largeType):AtlasGraphics.font('place',true,atlas31.smallType)
+let city15=n;n=name13(n);ctx.globalAlpha=!use31&&focus23&&!focus23.includes(city15)?.66:1""")
+patch("ctx.strokeStyle='#fffdf6f2';ctx.lineWidth=3.6","ctx.strokeStyle=use31?atlas31.halo:'#fffdf6f2';ctx.lineWidth=use31?atlas31.haloWidth:3.6")
+patch("regions13.has(city15)?'#514233':'#172f38'","regions13.has(city15)?'#514233':use31?atlas31.label:'#172f38'")
+patch("let score=i+(cross28(route,l,t-8,l+len,t+8)?14:0)+Math.abs(l-a-dx)*.08","""const crosses=cross28(route,l,t-8,l+len,t+8)
+  if(use31&&crosses&&!leader)continue
+  let score=i+(crosses?(use31?36:14):0)+Math.abs(l-a-dx)*(use31?.22:.08)""")
+patch('best=[l,t,i>=8]','best=[l,t,i>=8||(use31&&Math.abs(l-a-dx)>18)]')
+patch("g.strokeStyle='#385860'","g.strokeStyle=use31?atlas31.leader:'#385860'")
+patch("g.lineWidth=3.7;g.strokeStyle='#fffcf2';g.strokeText(txt,L,T);g.fillStyle='#152f34'","g.lineWidth=use31?atlas31.haloWidth:3.7;g.strokeStyle=use31?atlas31.halo:'#fffcf2';g.strokeText(txt,L,T);g.fillStyle=use31?atlas31.label:'#152f34'")
+patch('let km=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000]',"""let scaleBox31=null
+ if(use31)scaleBox31=insetScale31(g,W,H,Z,R,Y,p.i===0)
+ else{
+ let km=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000,2000]""")
+patch('marks24(p,t,g,W,H,([a,b])=>[W/2+(a-X)*R*Z,H/2+(Y-b)*Z],false)','}\n marks24(p,t,g,W,H,([a,b])=>[W/2+(a-X)*R*Z,H/2+(Y-b)*Z],false,scaleBox31)')
+patch('function marks24(p,t,g,W,H,project,big){','function marks24(p,t,g,W,H,project,big,scaleBox31=null){')
+patch('if(!big)boxes.push(p.i===0?', 'if(scaleBox31)boxes.push(scaleBox31);else if(!big)boxes.push(p.i===0?')
+patch("g.lineCap='round'\n if('fucl'.includes(p.kind))","g.lineCap='round'\n if(use31&&p.kind==='m'){g.save();g.globalAlpha=.2;g.lineWidth=AtlasTokens.metrics.band;g.stroke();g.restore()}\n if('fucl'.includes(p.kind))")
+patch('viewBox="0 0 30 14"><path d="M2 7H28"',"""viewBox="0 0 30 14">'+(use31&&kind==='m'?'<path d="M2 7H28" stroke="'+color+'" stroke-width="10" opacity=".2"/>':'')+'<path d="M2 7H28" """)
+patch("let len=km/kmPerPx,tag=km>=1?km.toLocaleString('en-US')+' km':Math.round(km*1000)+' m'","let {len,tag}=use31?distance31(W,z,r,lat):{len:km/kmPerPx,tag:km>=1?km.toLocaleString('en-US')+' km':Math.round(km*1000)+' m'}")
+patch('03　Ashkenaz</option>', '03　Ashkenaz</option><option value="r5">04　Northern France</option><option value="r2">05　Italy and the Rhine</option><option value="r10">06　Poland–Lithuania</option><option value="r16">07　Konkan coast</option><option value="r13">08　Provence</option>')
+patch('function open30(i){', '''function open30(i){
+ if(String(i).startsWith('r')){let j=Number(i.slice(1));expand24(j,panels24[j].at,true);document.getElementById('choose30').value=i;return}''')
+subprocess.run(['node','--check'],input=s.split('<script>')[-1].split('</script>')[0].encode(),check=True)
+Path('Atlas-V31.html').write_text(s)
