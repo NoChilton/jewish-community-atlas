@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+*.pyc
+/dist/
+/Atlas-*.html
+/Atlas-*.zip
+/design-system/atlas.js
+/design-system/atlas.css

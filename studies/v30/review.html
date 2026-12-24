@@ -1,0 +1,129 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Jewish Histories · V30 design review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ebece6;color:#182f2e;font:14px/1.4 system-ui;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header,footer,nav,aside,.labels{display:flex;align-items:center;gap:10px}
+header{background:#193b39;color:#f7f5e9;padding:10px 2vw}
+header strong{font:22px Georgia;letter-spacing:-.8px}header small{font-weight:650;letter-spacing:.14em;color:#c2dcd4}
+nav{margin-left:auto;gap:0}
+button,select{color:inherit;font:600 13px system-ui;background:transparent;border:1px solid #9baea6;border-radius:3px;min-height:34px;padding:5px 11px;cursor:pointer}
+button:hover,select:hover{background:#cadbd533}button:disabled{opacity:.4;cursor:default}
+nav button{border-radius:0;border-color:#829b94}nav button+button{border-left:0}
+nav button[aria-pressed=true]{background:#f7f5e9;color:#193b39}
+section{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 2vw;background:#faf9f3;border-bottom:1px solid #d0d5cb}
+h1{font:normal clamp(22px,2vw,35px)/1.1 Georgia;letter-spacing:-.035em;margin:0 0 4px}
+p{margin:0;font-size:14px;color:#445953}select{max-width:25vw;background:#faf9f3}
+.labels,main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 1vw}
+.labels div{display:flex;align-items:baseline;gap:12px;padding:8px 4px;font-size:13px}
+.labels b{font:700 11px system-ui;letter-spacing:.11em;color:#45615e;text-transform:uppercase;flex-shrink:0}.labels div+div b{color:#96412f}
+main{flex:1;min-height:0}
+article{position:relative;overflow:auto;background:#dce1db;border:1px solid #c3cdc4}
+iframe{border:0;position:absolute;top:0;left:0;transform-origin:0 0;background:#faf9f3}
+footer{padding:8px 1vw;justify-content:space-between}
+footer span{font-variant-numeric:tabular-nums;font-size:13px}footer aside{gap:6px}footer label{display:flex;align-items:center;gap:4px}
+#next{background:#193b39;color:white}#error{color:#8e3121;padding:8px;text-align:center}
+@media(max-width:850px){header strong{font-size:18px}header small,.labels span{display:none}section{display:block;padding:8px 2vw}select{max-width:100%;margin-top:6px}p{font-size:12px}button,select{font-size:12px;padding:4px 7px}footer,header,aside{gap:5px}footer label{font-size:12px}.labels,main{gap:4px}}
+@media(max-width:540px){header strong{display:none}nav{margin:auto}footer{flex-wrap:wrap}#full{display:none}footer aside{gap:3px}h1{font-size:20px}}
+</style>
+<header><strong>Jewish <i>Histories</i></strong><small>V30　/　DESIGN REVIEW</small>
+<nav aria-label="Preview width"><button data-w="1200">Desktop</button><button data-w="820">Tablet</button><button data-w="390">Phone</button><button data-w="0">Actual size</button></nav>
+<button id=full>Full screen</button></header>
+<section><div aria-live=polite><h1 id=title></h1><p id=note></p></div><select id=pick aria-label="Jump to comparison"></select></section>
+<div class=labels><div><b>Original</b><span id=left></span></div><div><b>V30</b><span id=right></span></div></div>
+<div id=error hidden></div>
+<main><article><iframe title="Original atlas"></iframe></article><article><iframe title="V30 atlas"></iframe></article></main>
+<footer><aside><button id=prev aria-label="Previous comparison">←</button><span id=count></span><button id=next>Next →</button></aside>
+<aside><label><input id=sync type=checkbox checked>Scroll together</label><button id=align>Realign</button></aside></footer>
+<script type=text/plain id=payload>PAYLOAD</script>
+<script>
+const slides=[
+[0,'Opening spread','Compare the balance of the question, year and map. The political colors and geographic data are unchanged.','Original headline and period controls','Larger question and year, separated by a fine rule','top'],
+[0,'Navigation and map','The guided tour gains the same visual weight as the other actions. The rule above the controls now separates them from the story.','Filled tour button and light divider','Text actions and darker divider','.tools16'],
+[0,'Reading the routes','Compare how each caption distinguishes the forced crossing in 1492 from movements over the following decades.','Dates condensed into one line','Two dated notes keyed to the map lines','#inline23'],
+[0,'Parallel chronology','Compare the number of entries you can scan at once. The timeline scale and historical intervals stay the same.','Original row spacing','Tighter labels, smaller metadata and less padding','.tracks'],
+[1,'Where the comparison begins','The opening shifts from a discussion of contact and DNA to a question about the two coasts.','Relationship summary and study findings','Question, locator map and languages','top'],
+[1,'Geography and language','Look at the relationship between place names, map markers and the two community names.','Full-width locator with information below','Labeled coastline with a paired language key','.india .locator','.coastGrid'],
+[1,'Recorded presence','Compare the order of evidence after the first historical records. The dates have the same meaning in both versions.','Study samples follow the historical records','Language and culture follow the records','.india .duo .cap','.coast30 > .duo .cap'],
+[1,'Teachers and contact','The same historical account now leads into its supporting source and the shared reading. The DNA interpretation moves later.','Nested introduction with multiple kinds of evidence','Dedicated historical section with its source','.india15','.essay30'],
+[1,'Parallel milestones','The chronology moves ahead of the genetic discussion. Scroll below the milestones to see what follows in each version.','Milestones after the genetic chart','Milestones before the genetic interpretation','.sCompare'],
+[1,'Interpreting DNA','V30 brings the study findings, limitations and links together in one later section.','Genetic interpretation in the introduction','Genetic interpretation after the histories','.india15 p:nth-of-type(2)','.essay30.india'],
+[1,'Study estimates','Both charts use the same estimates. Compare their headings, sample labels and surrounding explanation.','Within the geographic comparison','Within the genetic evidence section','.india .timebars','.essay30.india .timebars',145],
+[2,'The formation of Ashkenaz','Compare how each version introduces the community and establishes the relationship between cultural history and geography.','Community name, geographic index and summary','Community name, editorial question and cultural summary','top'],
+[2,'Five formation accounts','The five bars share a linear scale. Their lengths describe the accounts’ time spans. They do not establish a family lineage.','Place list and counts above the map','Five dated entries that open the map','.orient','.axis30'],
+[2,'From the Rhineland to the map','Both maps open to the same third account. V30 also lets you reach this stage directly from its dated row.','Original formation map controls','The same map reached from the overview','#map','#map',0,2],
+[2,'Long-form reading','Compare the hierarchy of the historical essay and the language section, including the spacing and scale of their headings.','Original section headings','Shared serif scale across reading sections','.bridge25']
+]
+const names=['Spain, 1492','Western India','Ashkenaz'],el=id=>document.getElementById(id),frames=[...document.querySelectorAll('iframe')]
+let current=0,width=innerWidth<700?390:1200,ready=false,epoch=0,locked=true,positions=[0,0],ignore=[null,null]
+const num=x=>String(x).padStart(2,'0')
+slides.forEach(([s,t],i)=>el('pick').add(new Option(num(i+1)+'   '+names[s]+' / '+t,i)))
+function label(){
+ const [s,t,n,l,r]=slides[current]
+ el('title').textContent=names[s]+'  /  '+t;el('note').textContent=n;el('left').textContent=l;el('right').textContent=r;el('pick').value=current;el('count').textContent=num(current+1)+' / '+slides.length
+ el('prev').disabled=current===0;el('next').disabled=current===slides.length-1
+}
+function layout(){
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===width))
+ frames.forEach(f=>{
+ const box=f.parentElement,w=width||box.clientWidth,scale=Math.min(1,box.clientWidth/w)
+ Object.assign(f.style,{width:w+'px',height:Math.ceil(box.clientHeight/scale)+'px',transform:'scale('+scale+')',left:Math.max(0,(box.clientWidth-w*scale)/2)+'px'})
+ })
+}
+function report(e){el('error').hidden=false;el('error').textContent='Could not align this view. '+e.message}
+function jump(i,reset=false){
+ current=Math.max(0,Math.min(slides.length-1,i));label();layout()
+ if(!ready)return
+ const serial=++epoch,[s,,,,,a,b=a,offset=0,stage=-1]=slides[current]
+ locked=true;el('error').hidden=true
+ try{
+ frames.forEach(f=>f.contentWindow.prepareReview(s,stage,reset))
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+ if(serial!==epoch)return
+ try{
+ frames.forEach((f,k)=>{
+ const d=f.contentDocument,w=f.contentWindow,q=k?b:a,t=q==='top'?null:d.querySelector(q)
+ if(!t&&q!=='top')throw Error('Section missing in '+f.title)
+ const mast=d.querySelector('.mast').offsetHeight,pair=d.querySelector('.pair')?.offsetHeight||0
+ const y=t?Math.max(0,t.getBoundingClientRect().top+w.scrollY-mast-pair-12-offset):0
+ w.scrollTo(0,y);positions[k]=w.scrollY;ignore[k]=null
+ })
+ }catch(e){report(e)}
+ requestAnimationFrame(()=>{if(serial===epoch)locked=false})
+ }))
+ }catch(e){locked=false;report(e)}
+}
+function scrollPair(k){
+ const y=frames[k].contentWindow.scrollY,delta=y-positions[k];positions[k]=y
+ if(!delta){ignore[k]=null;return}
+ if(locked||!el('sync').checked||Math.abs(y-ignore[k])<.5&&ignore[k]!==null){ignore[k]=null;return}
+ const j=1-k,w=frames[j].contentWindow;w.scrollBy(0,delta);positions[j]=ignore[j]=w.scrollY
+}
+function keys(e){
+ if(e.target.closest('input,select,textarea,[contenteditable]')||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();jump(current+(e.key==='ArrowRight'?1:-1))}
+}
+el('prev').onclick=()=>jump(current-1);el('next').onclick=()=>jump(current+1)
+el('pick').onchange=e=>jump(+e.target.value);el('align').onclick=()=>jump(current,true)
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+if(!document.fullscreenEnabled)el('full').hidden=true
+document.onfullscreenchange=()=>el('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen'
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{width=+b.dataset.w;jump(current)})
+window.addEventListener('keydown',keys)
+let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>jump(current),150)}
+label();layout()
+const source=new TextDecoder().decode(Uint8Array.from(atob(el('payload').textContent),c=>c.charCodeAt(0)))
+let loaded=0
+frames.forEach((f,k)=>{
+ f.onload=async()=>{
+ try{
+ const w=f.contentWindow
+ if(!w.prepareReview&&f.contentDocument.URL==="about:blank")return
+ if(!w.prepareReview)throw Error('Open the downloaded HTML in a browser with JavaScript enabled.')
+ await w.reviewReady
+ w.addEventListener('scroll',()=>scrollPair(k),{passive:true})
+ w.addEventListener('keydown',e=>{if(!e.target.closest('canvas,dialog'))keys(e)})
+ if(++loaded===2){el('error').hidden=true;ready=true;jump(current)}
+ }catch(e){report(e)}
+ }
+ f.srcdoc=source.replace('/*EDITION*/',k?'':"root30.classList.remove('edition30')")
+})
+</script></html>

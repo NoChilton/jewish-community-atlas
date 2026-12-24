@@ -1,0 +1,20 @@
+/* Existing V30 views. The Original comparison stays unchanged. */
+html.edition30{--paper:var(--at-surface);--ink:var(--at-text);--pine:var(--at-action);--line:var(--at-divider);--muted:var(--at-secondary);--wash:var(--at-hover);--display30:var(--at-serif);--rust:var(--at-coercion)}
+.edition30 #main :is(.coast30 h1,.heading h1,#title22){font:var(--at-question);letter-spacing:var(--at-question-tracking)}
+.edition30 #main :is(.coast30,.ash30,.tracks,.bridge25,.block) h2{font:var(--at-section);letter-spacing:var(--at-section-tracking)}
+.edition30 #main .ash30 h2{font-style:italic}
+.edition30 #main .intro22 #observation{font:var(--at-summary)}
+.edition30 #main .tracks .sInfo,.edition30 #main .row30{font:var(--at-row)}
+.edition30 #main .tracks .sInfo strong{font:var(--at-label)}
+.edition30 #main :is(.caption30,#trackSummary){font:var(--at-caption);color:var(--at-secondary)}
+.edition30 #main :is(.ash30,.coast30) small{font:var(--at-kicker);letter-spacing:var(--at-kicker-tracking)}
+.edition30 #main .essay30 p{font:var(--at-prose);max-width:var(--at-reading)}
+.edition30 #main .routeStudy30 h3{font:var(--at-subhead)}
+.edition30 .routeStudy30 h3:before{border-color:var(--at-coercion)}
+.edition30 .routeStudy30 div+div h3:before{border-color:var(--at-movement)}
+.edition30 #main :is(.row30,.pair button){min-height:var(--at-control)}
+.edition30 #main .row30[aria-pressed=true] i b{background:var(--at-active)}
+.edition30 #main .row30[aria-pressed=true] strong{text-decoration:underline;text-underline-offset:.2em}
+.edition30 #main .pair button:first-child,.edition30 #main .paired.r0 .sInfo strong{color:var(--at-series-a)}
+.edition30 #main .pair button:last-child,.edition30 #main .paired.r1 .sInfo strong{color:var(--at-series-b)}
+@media(min-width:800px){.edition30 #main .intro22 #bigYear{font:var(--at-year);letter-spacing:var(--at-year-tracking)}}

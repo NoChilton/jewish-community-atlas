@@ -1,0 +1,20 @@
+name: Atlas validation
+on:
+  push:
+    branches: [develop, 'feature/**']
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: make check
+      - name: Require release parity for main
+        if: github.base_ref == 'main'
+        run: cmp index.html dist/index.html

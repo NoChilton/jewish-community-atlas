@@ -1,0 +1,130 @@
+# Editorial direction
+An atlas should answer a question in thirty seconds and reward an hour of reading. Every composition must make the community, place, period and strength of evidence recoverable. Give language, ritual, institutions and lived experience first claim on the reader’s attention.
+## The order of inquiry
+Opening|Start with a named community, place or historical question. Answer in one or two sentences. Show a working map or relevant figure within the first screen wherever space permits.
+Parallel history|Keep the current date visible as the geographic focus changes. Offer one contemporary elsewhere and a direct return. Separate events dated to the year from accounts spanning it.
+Culture|Show the community’s own names, vernaculars and rites with period and locality. Allow multiple affiliations. Let changes of language and custom unfold in time.
+Evidence|Attach a claim to its source and its limits. Place disputed interpretations beside the affected claim. Keep specialist methods within reach after the cultural account.
+Agency|Name coercion, expulsion and refuge where documented. Distinguish movements of people, movement of borders, trade and transmission of learning. Never animate death as onward migration.
+Editorial cuts|Remove repeated headings, duplicate navigational paths in the same view and decorative data marks. Keep essential qualifications visible without hover or a modal.
+## Composition library
+Explore|Eight columns of map and four of period reading. Keep question and year on one baseline when feasible. Use a single row of primary actions. Defer export and specialist settings.
+Community|Directory and article share a grid. Begin with the name, a cultural account and a formation overview. Continue through map, readings, evidence, disagreements and sources. Keep an index link.
+Compare|Equal columns, shared row headings and identical units. Keep names visible. Pair equivalent evidence and allow reversal. On narrow screens, stack within each subject row and repeat names.
+Place|Pair a local map with dated names and aliases. Distinguish a city from its region and its rulers. Explain missing jurisdiction coverage. Keep the selected year when following a place.
+Essay|One 60–67 character column with an optional margin for source notes. Let a map or diagram span the full grid. Return readers to the paragraph they left.
+Chronology|Reserve one axis for calendar time. Provide a compact overview, persistent selected year and expandable accounts. Preserve chronological scale while filtering or pinning.
+Genetics|Start with the study question, sampled population, method and limitations. Place specimen counts and units close to estimates. Link back to culture and historical documentation.
+Evidence index|Organize by claim, place, date and source type. Distinguish direct testimony, later accounts, reconstructions and analytical models. Keep a route back to each originating view.
+Guided tour|Lead with one question per step. Label progress, next destination, exit and return. Never block direct search or restart a completed tour without an explicit action.
+# Typography
+Use the serif for historical questions, large years and reading landmarks. Use the sans serif for continuous explanation, controls and data. Keep both locally available. A third family is justified by script coverage. The live specimens show the actual role definitions.
+@type
+## Typesetting rules
+Hierarchy|Use one h1 and a logical sequence of headings. Visual size follows the role, independent of heading depth. Balance short titles. Never truncate a community name, date, uncertainty label or quotation.
+Numerals|Align tabular lining figures in columns and dynamic years. Right-align quantities. Align decimals within a measure. Keep units attached with a nonbreaking space. Use a true minus for negative values and an en dash for ranges.
+Historical time|Write 597 BCE, 1492 CE or 1492 when its era is clear. Repeat the era across BCE–CE transitions. Never insert a historical year zero. Use c. only for approximation. Separate a source date, an event date and a model interval.
+Reading measure|Target 60–67 characters for prose and 35–50 for compact commentary. Limit an opening to two short sentences. Use 1.5–1.6 leading for reading and at least 1.35 for compact rows. Expand the container before shrinking text.
+Emphasis|Use one strong phrase per short passage. Reserve italics for publication titles, interpretive questions or geographic context. Keep small capitals to short Latin labels. Avoid faux weights, outlines and decorative historical lettering.
+Names and scripts|Use UTF-8, declared language and isolated direction for each unfamiliar script. Supply a searchable Latin spelling and relevant aliases. Preserve diacritics in display. Avoid tracking and forced case in Hebrew, Yiddish and Arabic. Test marks above and below the baseline.
+Translations|Show original and translation together, identify translator or editorial translation and distinguish transcription from reconstruction. Check punctuation and citation ordering in mixed-direction lines.
+@script
+# Color and material
+Warm paper, dark ink and a deep green action color carry the interface. Let a small number of analytical hues carry the argument. A color always has a named purpose within the current view.
+@color
+## Color contracts
+Interaction|Green identifies controls. Combine it with a verb, underline, caret or button shape. Use the dark selection fill with light type. A visible keyboard outline has both an inner separation and an outer stroke.
+Paired series|Blue and violet denote the first and second positions only. Swap names, marks, text, legends and tooltips together. Direct labels persist in grayscale. Outside the comparison, release the assignment.
+Political lens|Restrained neighboring fills, legible shared boundaries, italic jurisdiction names. Never imply historical precision through modern outlines. Provide a neutral fallback and dated coverage note.
+Population lens|Use a single ordered luminance scale or proportional circles with area proportional to counts. Keep bins and units stable across years. Distinguish unknown, unmeasured and zero. No interpolation across gaps without disclosure.
+Language and culture|Use direct names, keyed patterns and multiple memberships. Distinguish vernacular, script, liturgy and language family. Never give a people a permanent color or treat a territory as culturally uniform.
+Genetic lens|Map study locations and explicitly named sampled groups. No ethnic gradients, DNA flags, biological boundary polygons or unsourced ancestry proportions. Keep the legend local to the study.
+Contrast|Require 4.5 to 1 for ordinary text and 3 to 1 for meaningful graphics and control boundaries. The pale divider is decorative. Use a solid backing or halo over variable map fills. Check final composites, forced colors and print.
+# Layout and rhythm
+Use a four-pixel rhythm with two-pixel optical corrections. Align titles, chart origins, labels and captions to shared edges. Use whitespace before rules, rules before containers. Prefer a flat page with one dominant figure.
+@space
+## Responsive frames
+320–479 px|Four columns, 16 px outer margins, 12 px gutters. Stack the year and question. Keep the map full width. Allow a local horizontal scroll area only for an inherently two-dimensional figure or table.
+480–760 px|Four columns, 20 px margins and 16 px gutters. Keep paired labels aligned if each side has room for a complete name. Move long evidence into full-width rows.
+761–1119 px|Eight columns, 24 px margins and 20 px gutters. A split of five and three works when the reading pane retains 300 px. Otherwise stack. Use compact controls with full labels.
+1120–1719 px|Twelve columns, 3% outer margins and 24 px gutters. Prefer eight and four for map and reading, six and six for comparisons. Cap ordinary prose independently of the figure width.
+1720 px and above|Center a 1720 px frame. Expand figures before prose. Avoid spreading a short sentence across the entire screen. Recheck labels when a larger map reveals more places.
+Vertical rhythm|4–8 px within a label group, 12–16 px between controls, 20–24 px between paragraphs or figures, 32–48 px between arguments, 64–96 px between major editorial divisions. Use smaller intervals in tools.
+Surfaces|Single-pixel decorative rules, two-pixel active rules, square or 2 px corners. No card around every paragraph. Shadows only for a genuinely floating layer. One nesting level for notes.
+Stacking|Map labels sit inside their drawing surface. Use a sticky reading header below the masthead, then floating controls, then the active dialog. Measure actual heights for scroll offsets. Never obscure a focused link.
+@layout
+# Cartography
+Draw from water to land, jurisdiction fills, borders, terrain labels, routes, sites, selected labels and controls. When space runs out, remove lower-priority context before shrinking or obscuring a historical claim.
+@routes
+## Drawing rules
+Geography|Preserve the existing projection and aspect ratio across a comparison. Record the year and reconstruction source. A blank polygon means unavailable coverage only when the key says so.
+Labels|Prioritize selected endpoints, then relevant communities, context cities, jurisdictions and water. Try alternate offsets, then a leader line, then hide lower priority labels. Test against routes, controls, scale and neighboring type.
+Symbols|Use small dots for sites, diamonds for regional references and rings for local or unknown arrival accounts. Give coincident records a list. Symbols of fixed size never encode population.
+Paths|Arrow direction requires evidence. A wide regional band conveys geographic generalization. Do not scale widths by an invented number of travelers. Explain missing stops and representative endpoints.
+Layer conflicts|A coerced event can have an uncertain path. Name both in the caption. Keep the documented cause and mark an inferred route separately. Avoid inventing a composite dash pattern.
+Insets|Show the period, local question, scale, labels and one finding. Keep route semantics identical to the main map. Support pinch, keyboard zoom, reset and expansion. Restore the local camera on return.
+Zoom|Anchor to the pointer or touch centroid. Permit ordinary page scrolling outside gestures. Cache static geography. Redraw text and scale at final resolution. Recompute distances with latitude. Keep labels screen-sized.
+Detail limits|Retire political polygons when the spatial precision no longer supports the zoom. Explain the omission. Avoid boundaries exact to a street when only a regional reconstruction exists.
+Map alternative|Supply an equivalent list with date, place, aliases, relationship, direction, evidence and link. Make map-only information accessible from the keyboard and the reading pane.
+# Analytical graphics
+Choose a figure by the comparison the reader needs to make. Lead with a question, place units and scope on the figure, and end with one interpretation and its limit.
+@figures
+## Figure selection
+Time|Linear positions on one shared axis. Dot for a dated event, bar for the interval covered by an account, broken edge for approximate extent, open end for an unresolved limit. Label editorial reading windows explicitly.
+Parallel chronology|Lock the year cursor across lanes. Keep pinned subjects distinct from contextual ones. A point falling inside a bar implies temporal overlap only. Avoid rearranging lanes during playback.
+Formation|Use contact lines for study, correspondence or exchange. A branching diagram requires explicit branch meanings. Allow convergence and multiple affiliations. Never draw an ethnic family tree from chronology alone.
+Quantity|Use zero-based bars and direct values. Use aligned dots for narrow differences on a clearly labeled scale. Keep the same axis for related panels. Show a denominator with every share.
+Change|Use lines only for a comparable sequence. Gaps remain visible. Label changed definitions, breaks in borders or missing censuses. Pair two endpoints with a slope chart only when a common unit exists.
+Composition|A 100% chart requires exclusive, exhaustive categories and a named denominator. Show overlap in a matrix. Do not stack languages or cultural affiliations into a fictitious whole.
+Population flows|Use a flow width only with compatible source, destination, year and volume data. Otherwise use equal-width routes or a dated table. Distinguish losses, departures and arrivals.
+Study intervals|Show method, sample, reference groups, estimate and interval definition. Separate model sensitivity from sampling uncertainty. Keep generations distinct from calendar years. Never use an admixture date as a settlement date.
+Matrix|Use one named measure per cell. State whether high means near or far. Label noncomparable cells. Preserve meaningful row order and provide an accessible table with row and column headers.
+Relationships|Position has meaning only when defined. Label edges as movement, scholarship, kinship or hypothesis. A missing edge never establishes absence. Avoid decorative network clouds and ambiguous ribbon widths.
+Uncertainty|Pair the visual cue with a phrase such as earliest surviving record, proposed connection or date unknown. No universal confidence percentage. Provide the strongest competing reading and a link to the underlying source.
+Small multiples|Lock scale, units, periods and comparison colors. Keep identical framing for the same place. Indicate different geographic scales with visible scale bars. Use separate panels when overlay would hide a minority series.
+# Controls and states
+A control earns its place by answering the reader’s next likely question. Distinguish actions that change the view, links that navigate and annotations that explain. Preserve ordinary browser behavior.
+@controls
+## Interaction contracts
+Masthead|Keep the five existing destinations stable. Name the current destination. Search retains place aliases, community names, subjects and years. Show the current investigation separately from global navigation.
+Search|Use a visible label or accessible name, clear affordance and keyboard results. Group exact matches before related matches. Separate places, people and topics. Announce counts without moving focus.
+Period selector|Show the year, era and adjacent historical stops. Previous and next move by authored periods. Direct entry supports individual years. Reject zero with a specific explanation. Keep a list alternative to dragging.
+Filters and pins|Display the scope and count. Offer reset nearby. Keep a visible distinction between an active filter, a highlighted item and a pinned subject. Announce a changed result count.
+Comparison picker|Show the first community while choosing the second. Exclude duplicates, preserve the date and return path. Swap updates both columns, markers, keys, captions and alternative text.
+Maps and diagrams|Provide pan, zoom in, zoom out and fit with accessible labels. Preserve native scrolling. In a full-screen map keep an obvious exit. Keep selection and camera when the user opens a note.
+Legend|Only show encodings visible in the figure. Use the same drawing routine or data as the marks. Put key qualifications beside the marks. Keyboard or tap opens longer definitions.
+Drawer and dialog|Title the surface, put focus on its first meaningful element, contain the tab order, close on Escape and restore focus. Do not trap readers in nested dialogs. A permanent side pane remains in document order.
+Details and sources|Use descriptive summaries with counts. Identify the claim supported, source type, author, title, year, page or figure, stable URL and translation when applicable. A source must remain reachable without hover.
+Buttons|One dominant action per task. Idle uses a visible label. Hover adds contrast or underline. Pressed changes shape or text as well as color. Disabled remains legible and accompanied by a reason. Use aria-pressed only for toggles.
+Form fields|Keep labels visible, units adjacent and errors associated through aria-describedby. Preserve entered values on failure. Show an example for unfamiliar formats. Prevent ambiguous submission.
+Icons|Draw on a 24-unit grid with two-unit strokes and rounded joins. Use a consistent optical center. Plus and minus mean zoom inside a map. Use labeled arrows for periods. Hide decorative SVG from assistive technology.
+Target size|Aim for 44 px touch targets. Dense desktop tools can use 36 px with separation. Maintain 8 px between unrelated actions. A small visible glyph may sit in a larger hit area.
+Keyboard|Use a skip link and logical headings. Tab follows reading order. Enter activates links, Space toggles controls and arrows operate focused maps or sliders. Do not intercept browser zoom, typing or navigation shortcuts.
+## System feedback
+Loading|Reserve figure height and mark the region busy. Keep the previous result until replacement is ready. Announce completion once. Avoid decorative shimmer.
+No matches|Repeat the query and current scope. Offer a concrete way back, such as widening the period or clearing a region.
+Unknown|Say which date, origin or value is unknown. Keep the rest of the evidence. Never let a blank, zero, or estimated date stand in for missing evidence.
+Unavailable|Explain which layer or source could not load. Preserve the geographic list and reading. Offer retry. Never claim an empty map proves absence.
+Conflicting|Name both readings and their sources in the relevant panel. Avoid implying that the more visually prominent interpretation is more certain.
+Error and recovery|Keep the selected year, community and scroll position. State the failed operation and one recovery action. Failed exports must remain distinguishable from successful downloads.
+# Motion, access and output
+Motion communicates travel, passage of time or a change of focus. The resting frame must communicate the same claim. Preserve the original cultural and geographic context on every return journey.
+## Runtime rules
+Motion|120 ms for local feedback, 200 ms for a panel, up to 320 ms for a short camera transition. Start animation only on request. No decorative loops or automatic page movement.
+Playback|Show current period, pause, resume, step, speed, restart and exit. Distinguish even calendar pace from guided stops. Pause on hidden tabs. Never require animation to understand multiple destinations.
+Reduced motion|Check the media preference in CSS and JavaScript. Jump directly to the selected frame. Offer a step-based reading order and a text account instead of animated migration.
+Rendering|Measure and draw once per animation frame. Cache geography separately from type. Invalidate on year, lens, viewport, scale or font changes. Keep hit tests in CSS pixels and scale the drawing buffer for pixel density.
+Performance|Measure the same desktop and phone journeys before and after. Target feedback within 100 ms, no new long tasks over 50 ms during gestures and no sustained dropped frames. Record hardware, browser and failures. These are targets, not benchmark results.
+Accessibility|Test keyboard-only navigation, screen reader labels, visible focus, reduced motion, forced colors and 200% text enlargement. Check reflow at 320 CSS px. Give interactive SVG and canvas an equivalent ordered account.
+Print|Use a white ground, dark type and direct labels. Hide transient controls. Preserve dates, scales, uncertainty, attribution, active filters and version. Expand essential notes. Check both A4 and US Letter in grayscale.
+Export|Retain Unicode, stable identifiers, historical year convention, units, null meanings, sources, study scope and version. Include the selected filters in the export description. Prevent clipping of legends and captions.
+# Release discipline
+The executable source is design-system/tokens.json. Maintain roles, components and the nine route definitions there. The stylesheet, chart library, visual reference and local integration preview are generated together.
+## Before a change ships
+Scope|Name the reader question and the existing composition. Extend a component before creating a new variant. Record a genuine exception in design-system/exceptions.json with its reason, owner, affected view and review date.
+Implementation|Run make check. Use generated CSS variables and AtlasGraphics for new work. Keep literal design choices out of new views. Preserve raw data and geographic records during visual changes.
+Visual regression|Compare Spain in 1492, both orders of the India comparison and all five Ashkenaz stages. Add a crowded political map, long multilingual names, missing evidence and an empty search. Check 320, 390, 760, 820, 1120, 1280 and 1720 px.
+Interaction regression|Check pin, swap, geography, year entry, zoom, reset, back, direct link, play and pause. Test focus restoration and previous reading position. Inspect source links, chart units and distinctions between approximation and uncertainty.
+Review record|Record the build, device, view, prior and proposed captures, finding and resolution. A passed code check cannot certify browser rendering. Mark untested cases explicitly.
+Versioning|Patch for an implementation correction, minor for an additive role or component, major for a changed meaning or removed API. Update the change log and migrate all consumers together when a meaning changes.
+Legacy boundary|The V30 study is frozen. The integration preview binds core type, controls, route data, paired colors and selected canvas labels. Earlier hand-coded styles remain inventoried. Remove an old override when its view migrates. Never enlarge the baseline to silence a failure.
